@@ -5,7 +5,7 @@
    În doi: GAZDA rulează simularea și trimite starea; OASPETELE își trimite rapoartele și desenează ce primește (js/session.js).
    Cine e în cameră și cum se ține legătura e în js/camera.js; aici se leagă mesajele de joc de sesiune și de ecrane. */
 (async function () {
-  const VER = 'p3b';
+  const VER = 'p3c';
   const $ = (s) => document.querySelector(s);
   const canvas = $('#c'), g = canvas.getContext('2d'), scenaEl = $('#scena');
   const Q = new URLSearchParams(location.search);
@@ -14,7 +14,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let eu = 0;                   // jucătorul de pe dispozitivul acesta: 0 singur sau gazdă, 1 oaspete
   let S = null, Vz = null, ctx = null, mod = 'start', tPrev = 0, gata = false;
-  let pauza = null, inDoi = false, turaNr = 0, turaO = -1, inAsteptare = [], vreaIar = false, colegVreaIar = false, gazdaAscunsa = false, ceasAnunt = 0;
+  let pauza = null, inDoi = false, turaNr = 0, turaO = -1, inAsteptare = [], vreaIar = false, colegVreaIar = false, gazdaAscunsa = false, ceasAnunt = 0, singurInapoi = false;
 
   /* salvarea jocului: numai sub cheia lui */
   function citeste() { try { const o = JSON.parse(localStorage.getItem('garda.v1') || 'null'); if (o && o.v === 1) return o; } catch (e) { /* fără stocare */ } return { v: 1, niveluri: {}, sunet: true }; }
@@ -200,7 +200,9 @@
     else if (st === 'reluat') { anunt('Legătura a revenit'); if (Camera.lobby && Camera.lobby.faza === 'start') inapoi(); }
     else if (st === 'pierdut') { if (!Camera.deschis) Camera.deschide(); }
     else if (st === 'iesit') inapoi();
+    else if (st === 'esec' && singurInapoi) anunt('Camera în care erai nu mai e deschisă', 4500);         // reintratul de după reîncărcare n-a găsit camera: fără fereastră, doar o vorbă
     else if (st === 'inchis' || st === 'refuzat' || st === 'esec') { inapoi(); if (!Camera.deschis) Camera.deschide(); }
+    if (st !== 'reiau') singurInapoi = false;
   }
   function peMesaj(m) {
     if (Camera.rol === 'gazda') {
@@ -329,7 +331,10 @@
   requestAnimationFrame(cadru);
 
   // ?cam=ABCD în adresă: intră direct în camera aceea
-  const camLink = Retea.codBun(Q.get('cam')); if (camLink.length === 4) { Camera.deschide(); Camera.intra(camLink); }
+  const camLink = Retea.codBun(Q.get('cam')), cv = salvat.retea;
+  if (camLink.length === 4) { Camera.deschide(); Camera.intra(camLink); }
+  // pagina s-a reîncărcat cât eram într-o cameră (și telefoanele o fac singure): reintru, fără să mai întreb
+  else if (cv && cv.cod && Date.now() - cv.t < 5 * 60e3) { singurInapoi = true; if (cv.rol === 'gazda') Camera.faCamera(cv.cod); else Camera.intra(cv.cod); }
 
   /* pentru teste: conduce jucătorul spre un punct prin aceeași cale ca maneta de pe ecran */
   function mergiLa(x, y, tol = 30) {

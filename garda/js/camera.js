@@ -7,7 +7,7 @@
    ce a ales) sau „refuz” (altă versiune a jocului, camera plină). Pulsul: „p” la o secundă, cu răspuns „q”; 5 secunde de tăcere = legătură căzută. */
 const Camera = (() => {
   let o, rol = null, cod = '', transport = null, L = null, stare = 'nimic', coleg = null, legat = false, lobby = null, eroare = '', deschis = false;
-  let ultimPrimit = 0, ceasReia = 0, ceasBun = 0, panaLa = 0, ping = null, semnal = true, refacere = 0, codScris = '', cheie = '', codVechi = null, nrReluari = 0;
+  let ultimPrimit = 0, ceasReia = 0, ceasBun = 0, panaLa = 0, ping = null, semnal = true, refacere = 0, codScris = '', cheie = '', codVechi = null, nrReluari = 0, nrPuls = 0;
   const acum = () => performance.now();
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ERORI = {
@@ -54,8 +54,8 @@ const Camera = (() => {
       peEroare(fel) {
         if (rol !== 'gazda' || cod !== codMeu) return;
         if (stare !== 'deschid') { if (fel === 'server') { semnal = false; schimbat(); } return; }        // camera merge deja: doar intratul celor noi are de suferit
-        if ((fel === 'cod-luat' || fel === 'server') && ++refacere <= 5) {
-          if (fel === 'cod-luat' && (!codVechi || refacere > 2)) { cod = Retea.codNou(); codVechi = null; }     // cod luat de altcineva: altul; la redeschidere mai aștept puțin să se elibereze cel vechi
+        if ((fel === 'cod-luat' || fel === 'server') && ++refacere <= 7) {
+          if (fel === 'cod-luat' && (!codVechi || refacere > 4)) { cod = Retea.codNou(); codVechi = null; }     // cod luat de altcineva: altul; la redeschidere mai aștept câteva secunde să se elibereze cel vechi
           setTimeout(() => { if (rol === 'gazda' && stare === 'deschid') deschideGazda(); }, fel === 'server' ? 2500 : codVechi ? 1500 : 60); schimbat(); return;
         }
         const e = ERORI[fel] || ERORI.server; curata(); eroare = e; tineMinte(); schimbat();
@@ -141,6 +141,7 @@ const Camera = (() => {
     }
   }
   function puls() {
+    if (rol && (stare === 'legat' || stare === 'astept') && ++nrPuls % 20 === 0) tineMinte();        // camera e „proaspătă”: după o reîncărcare a paginii se reintră singur (vezi main.js)
     if (!L || !L.deschisa) return;
     L.trimite('{"t":"p","c":' + Math.round(acum()) + '}');
     if (legat && acum() - ultimPrimit > 5000) cazut();
