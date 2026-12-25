@@ -1,6 +1,7 @@
 'use strict';
 /* COPERTA: cei doi doctori, mari, cu titlul jocului (fundalul ecranului de start). */
-function drawCover(g, T) {
+function drawCover(g, T, o = {}) {
+  const eu = o.eu || { look: 'ondulat', col: C.albastru }, al = o.coleg || { look: 'lateral', col: C.portocaliu };
   g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
   g.save(); g.translate(960, 800); g.rotate(T * 0.03);
   for (let i = 0; i < 28; i++) { if (i % 2) continue; const a0 = i * Math.PI * 2 / 28 - 0.03, a1 = (i + 1) * Math.PI * 2 / 28 - 0.03; g.fillStyle = '#0F0F0F'; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a0) * 1800, Math.sin(a0) * 1800); g.lineTo(Math.cos(a1) * 1800, Math.sin(a1) * 1800); g.closePath(); g.fill(); }
@@ -16,6 +17,8 @@ function drawCover(g, T) {
   TX(g, 'joc co-op în doi  ·  gărzi cu materia de la facultate', W / 2, 322, { size: 40, w: 600, al: 'center', c: C.alb });
   g.save(); g.translate(960, 1070); g.scale(2.5, 2.5); cart(g, 0, 0, T, { on: true }); g.restore();
   const clip = (T % 4.1) < 0.12;
-  bust(g, { look: 'ondulat', kind: 'doc', col: C.albastru, x: 600, y: 650 + b(7) * 0.5, s: 1.5, turn: 0.3, gaze: 0.6, mouth: 'grin', brow: -0.2, hold: 'box', side: -1, boxCol: C.galben, eyes: clip ? 'closed' : 'open' });
-  bust(g, { look: 'lateral', kind: 'doc', col: C.portocaliu, x: 1320, y: 650 + b(8) * 0.5, s: 1.5, turn: -0.3, gaze: -0.6, mouth: 'grin', hold: 'thumb', side: 1, eyes: (T % 5.3) < 0.12 ? 'closed' : 'open' });
+  bust(g, { look: Look.bust(eu.look), kind: 'doc', col: eu.col, x: 600, y: 650 + b(7) * 0.5, s: 1.5, turn: 0.3, gaze: 0.6, mouth: 'grin', brow: -0.2, hold: 'box', side: -1, boxCol: C.galben, eyes: clip ? 'closed' : 'open' });
+  bust(g, { look: Look.bust(al.look), kind: 'doc', col: al.col, x: 1320, y: 650 + b(8) * 0.5, s: 1.5, turn: -0.3, gaze: -0.6, mouth: 'grin', hold: 'thumb', side: 1, eyes: (T % 5.3) < 0.12 ? 'closed' : 'open' });
+  if (eu.nume) pill(g, 600, 388, eu.nume, { size: 30, w: 800, f: FT, fill: eu.col, c: '#000', ow: 5, padX: 18, h: 46, ls: 0.5 });
+  if (al.nume) pill(g, 1320, 388, al.nume, { size: 30, w: 800, f: FT, fill: al.col, c: '#000', ow: 5, padX: 18, h: 46, ls: 0.5 });
 }

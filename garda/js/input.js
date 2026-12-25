@@ -1,5 +1,5 @@
 'use strict';
-/* „Gardă în haos” · COMENZI: tastatură (W A S D sau săgeți, E, Q, Spațiu, Shift) și atingere (manetă în stânga, butoane în dreapta).
+/* „Gardă în haos” · COMENZI: tastatură (W A S D sau săgeți, E, Q, Spațiu, Shift, 1–5 strigări, Esc pauză) și atingere (manetă în stânga, butoane în dreapta).
    Tot ce apeși devine aceeași intrare pe care o produce un bot sau, mai târziu, un jucător din rețea: { mx, my, sprint, acts }. */
 const Input = (() => {
   const taste = {}; let acts = [];
@@ -13,6 +13,8 @@ const Input = (() => {
       const k = e.key.toLowerCase();
       if (MISCARE.includes(k)) e.preventDefault();
       if (e.repeat) return;
+      if (/^[1-5]$/.test(k)) { if (o.peStrigat) o.peStrigat(+k - 1); return; }        // strigările rapide către coleg
+      if (k === 'escape') { if (o.pePauza) o.pePauza(); return; }
       taste[k] = true;
       if (k === 'e' || k === 'enter') acts.push({ t: 'E' }); else if (k === ' ') acts.push({ t: 'arunca' });
     });

@@ -3,10 +3,9 @@
    Harta vine din date (ctx.harta); nimic de aici nu schimbă starea. Efectele (scântei, confetti, cifre care sar)
    pornesc din evenimentele simulării: Ward.eveniment(e, T). */
 const Ward = (() => {
-  const CHIP = {
-    ondulat: { skin: '#FFD2A8', hair: '#4A2E20', hs: 'ondulat', fh: 'ondulat' },
-    lateral: { skin: '#FFDCC2', hair: '#A67C52', hs: 'lateral', fh: 'lateral' },
-  };
+  // numele de deasupra capului: cel scris de jucător sau, fără nume, „TU” și „COLEG” (fiecare dispozitiv îl vede pe al lui ca „TU”)
+  const nume = (P, eu) => (P.nume ? P.nume + (P.bot ? ' · bot' : '') : P.id === eu ? 'TU' : 'COLEG');
+  const numeProp = (P, eu) => (P.nume ? P.nume : P.id === eu ? 'Tu' : 'Colegul');
   const CUL_PAC = [C.violet, C.roz, C.verde, C.galben, C.albastru];
   const PAR_COPIL = ['#F0C75E', '#8A5A2B', '#3B2A20', '#C96A2B'];
   let fx = [], tremur = 0, tremurT = -9, scorT = -9, alb = -9;
@@ -114,7 +113,32 @@ const Ward = (() => {
     bar(g, 16, 72, 144, 11, o.frac, o.urgent ? C.rosu : patCol(o.frac));
     g.restore();
   }
-  function hud(g, S, ctx, T) {
+  /* cererile dintre cei doi: cine ce a cerut și cine vine; cel căruia i se cere răspunde cu tasta 1 (sau din „Zi-i”, la atingere) */
+  function cereri(g, S, T, o) {
+    const eu = o.eu || 0, x0 = o.xCereri || 40; let y = 144, n = 0;
+    S.cer.forEach((c) => {
+      const D = S.juc[c.de], Hh = c.luat != null ? S.juc[c.luat] : null; if (!D || n >= 3) return;
+      const d = c.tip === 'aparat' ? S.ap.find((a) => a.tip === c.ap) : null, ce = c.tip === 'aparat' ? (d ? d.scurt : 'aparatul') : 'cutia', unde = ' la patul ' + (c.pat + 1);
+      let text, col = D.col, tasta = false;
+      if (c.de === eu) text = Hh ? numeProp(Hh, eu) + ' aduce ' + ce + unde : 'Ai cerut ' + ce + unde + '…';
+      else if (c.luat === eu) { text = 'Tu duci ' + ce + unde; col = C.verde; }
+      else if (Hh) return;
+      else { text = numeProp(D, eu) + ' cere ' + ce + unde; tasta = true; }
+      const k = outBack(seg(S.t - c.t, 0, 0.25)), pu = tasta ? 0.5 + 0.5 * Math.sin(T * 7) : 0, cuTasta = tasta && !o.atingere;
+      g.save(); g.translate(x0, y); g.scale(k, k);
+      pill(g, cuTasta ? 50 : 0, 0, text, { al: 'left', size: 21, w: 700, f: FX, fill: '#111', c: C.alb, ow: 3.5 + pu * 2.5, out: col, h: 40, padX: 16 });
+      if (cuTasta) keycap(g, 20, 0, '1', 0.8);
+      g.restore(); y += 50; n++;
+    });
+    return n;
+  }
+  function legatura(g, r) {
+    const bun = r.stare === 'legat', txt = bun ? (r.ping != null ? Math.round(r.ping) + ' ms' : 'legat') : r.stare === 'reiau' ? 'fără legătură' : r.stare === 'astept' ? 'fără coleg' : '…';
+    const col = bun ? (r.ping != null && r.ping > 180 ? C.galben : C.verde) : C.rosu, w = TW(g, txt, { size: 18, w: 700, f: FX }) + 46, x = 1560 - w;
+    paint(g, RR(x, 50, w, 32, 16), '#111', null, null, 2.5, C.gri2); paint(g, CIRC(x + 17, 66, 6), col, null, null, 0); TX(g, txt, x + 31, 72.5, { size: 18, w: 700, f: FX, c: C.gri });
+  }
+  function hud(g, S, ctx, T, o = {}) {
+    cereri(g, S, T, o); if (o.retea) legatura(g, o.retea);
     let x = 40;
     S.pac.forEach((q) => {
       if (q.st !== 'asteapta' && q.st !== 'vine') return;
@@ -187,8 +211,8 @@ const Ward = (() => {
     });
     const acts = [];
     S.juc.forEach((P) => {
-      const ch = CHIP[P.chip] || CHIP.ondulat;
-      const A = { x: P.x, y: P.y, kind: 'doc', col: P.col, name: P.nume, skin: ch.skin, hair: ch.hair, hs: ch.hs, fh: ch.fh, face: P.moving ? P.face : (P.consult != null ? 1 : P.face), walk: P.walk, moving: P.moving, run: P.run, t: T, seed: P.id * 1.3 + 1,
+      const ch = Look.mic(P.chip);
+      const A = { x: P.x, y: P.y, kind: 'doc', col: P.col, name: nume(P, eu), skin: ch.skin, hair: ch.hair, hs: ch.hs, fh: ch.fh, face: P.moving ? P.face : (P.consult != null ? 1 : P.face), walk: P.walk, moving: P.moving, run: P.run, t: T, seed: P.id * 1.3 + 1,
         carry: P.carry ? { label: cap(P.carry.nume), col: P.carry.col } : null, busy: P.consult != null && !P.moving ? 'chat' : null, armsUp: win(S.t, P.arunc - 0.02, P.arunc + 0.42, 0.08, 0.25), mouth: 'smile' };
       acts.push(A); L.push({ y: P.y, f: () => { dust(g, A); person(g, A); } });
     });
@@ -214,10 +238,28 @@ const Ward = (() => {
         else { keycap(g, px - 62, py, 'E'); pill(g, px - 30, py, pr.text, { al: 'left', size: 22, w: 800, fill: '#111', ow: 3.5, h: 40 }); }
       } else if (P && P.carry && !o.atingere) { const py = P.y - 270; pill(g, clamp(P.x, 200, W - 200), py, 'Spațiu: aruncă', { size: 19, w: 700, fill: '#111', c: C.gri, ow: 2.5, out: C.gri2, h: 34 }); }
     }
+    // strigările rapide, când colegul e om: ce spune fiecare tastă acum
+    const strig = !o.pip && !o.atingere && S.faza === 'joc' && S.juc.some((x) => x.id !== eu && !x.bot) && S.juc[eu] ? Strigari.lista(S, ctx, eu) : null;
+    if (strig) {
+      const lat = strig.map((x) => TW(g, x.scurt, { size: 18, w: 600 })); let x = W - 44 - lat.reduce((a, b) => a + b + 62, -22);
+      strig.forEach((st, i) => { keycap(g, x + 15, 1046, String(i + 1), 0.62, C.gri); TX(g, st.scurt, x + 36, 1052.5, { size: 18, w: 600, c: C.gri }); x += lat[i] + 62; });
+    }
+    // cererea pe care am luat-o eu: o săgeată verde pe ce am de luat, apoi pe patul la care îl duc
+    if (!o.pip && S.faza === 'joc') {
+      const P = S.juc[eu], k = P && P.consult == null ? S.cer.find((c) => c.luat === eu) : null;
+      if (k) {
+        let tx = null, ty = 0; const b = G.paturi[k.pat];
+        if (k.tip === 'aparat') { const d = S.ap.find((a) => a.tip === k.ap); if (d && P.push === d.id) { tx = b.ax; ty = b.ay - 310; } else if (d && d.de == null) { tx = d.x; ty = d.y - 200; } }
+        else if (P.carry && P.carry.id === k.rx) { tx = b.sx; ty = b.sy - 250; }
+        else if (S.farm.tava.some((c) => c.id === k.rx) && G.tava) { tx = G.tava.x; ty = G.tava.y - 130; }
+        else { const j = S.cutii.find((c) => c.id === k.rx && c.st === 'jos'); if (j) { tx = j.x; ty = j.y - 110; } }
+        if (tx != null) { const yy = Math.max(120, ty) + Math.sin(T * 6) * 9; paint(g, POLY([[tx - 22, yy - 26], [tx + 22, yy - 26], [tx, yy + 6]]), C.verde, null, null, 4.5); }
+      }
+    }
     if (!o.pip && S.faza === 'joc' && ctx.nivel.ghid) {
       const P = S.juc[eu], gh = P && P.consult == null ? ghid(S, ctx, P) : null;
       if (gh) {
-        pill(g, W / 2, 1046, gh.text, { size: 25, w: 700, f: FX, fill: '#111', c: C.alb, ow: 3.5, out: C.galben, h: 46, padX: 22 });
+        pill(g, strig ? 500 : W / 2, 1046, gh.text, { size: 25, w: 700, f: FX, fill: '#111', c: C.alb, ow: 3.5, out: C.galben, h: 46, padX: 22 });
         if (gh.x != null && Math.hypot(P.x - gh.x, P.y - (gh.y + 250)) > 230) { const yy = Math.max(120, gh.y) + Math.sin(T * 6) * 9; paint(g, POLY([[gh.x - 22, yy - 26], [gh.x + 22, yy - 26], [gh.x, yy + 6]]), C.galben, null, null, 4.5); }
       }
     }
@@ -232,11 +274,11 @@ const Ward = (() => {
     });
     if (!o.pip) {
       const da = T - alb; if (da >= 0 && da < 0.22) { g.save(); g.globalAlpha = 0.4 * (1 - da / 0.22); g.fillStyle = '#FFFFFF'; g.fillRect(-40, -40, W + 80, H + 80); g.restore(); }
-      S.juc.forEach((P) => { if (!P.zice) return; const age = S.t - P.zice.t; if (age < 0 || age > 2.8) return; bubble(g, P.x, P.y - 226, P.zice.text, age, { tag: P.nume, mic: true, col: '#000', a: clamp((2.8 - age) / 0.2), maxW: 380 }); });
+      S.juc.forEach((P) => { if (!P.zice) return; const age = S.t - P.zice.t; if (age < 0 || age > 2.8) return; bubble(g, P.x, P.y - 226, P.zice.text, age, { tag: nume(P, eu), mic: true, col: '#000', a: clamp((2.8 - age) / 0.2), maxW: 380 }); });
     }
     g.restore();
-    if (!o.pip) hud(g, S, ctx, T);
+    if (!o.pip) hud(g, S, ctx, T, o);
   }
 
-  return { deseneaza, eveniment, hud, lookPac, CHIP, cap };
+  return { deseneaza, eveniment, hud, lookPac, cap, nume, numeProp };
 })();

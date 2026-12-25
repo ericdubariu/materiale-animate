@@ -6,7 +6,7 @@
    (fără `niv` pentru un LP, ajunge LP-ul). Cazurile cu `gata: false` nu intră.
    „Ce am terminat pe site” citește jurnalul site-ului de materiale (cheia `materiale.v1`). Jocul NU scrie niciodată acolo. */
 const Alegere = (() => {
-  let el, M, cazuri, liste, salvat, salveaza, peSchimbare, sel, deschis = false, mesaj = '', desf = {};
+  let el, M, cazuri, liste, salvat, salveaza, peSchimbare, colegF, sel, deschis = false, mesaj = '', desf = {};
   const PUTINE = 4;                                    // sub atâtea cazuri, pacienții se repetă des
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const cate = (n, unu, multe) => (n === 1 ? '1 ' + unu : n + ((n % 100 >= 20 || (n % 100 === 0 && n > 0)) ? ' de ' : ' ') + multe);
@@ -21,7 +21,7 @@ const Alegere = (() => {
     return { v: 1, niv, listeToate: !!a.listeToate };
   }
   function init(o) {
-    el = o.el; M = o.materie; cazuri = o.cazuri; liste = o.liste; salvat = o.salvat; salveaza = o.salveaza; peSchimbare = o.peSchimbare;
+    el = o.el; M = o.materie; cazuri = o.cazuri; liste = o.liste; salvat = o.salvat; salveaza = o.salveaza; peSchimbare = o.peSchimbare; colegF = o.coleg || null;
     sel = curata(salvat.alegere) || tot();
     el.addEventListener('click', peClick);
   }
@@ -45,6 +45,7 @@ const Alegere = (() => {
     for (const k in out) { const ord = new Map(liste.liste[k].map((n, i) => [n, i])); out[k].sort((a, b) => ord.get(a) - ord.get(b)); }
     return out;
   }
+  function pentru(a) { const v = sel; sel = curata(a) || tot(); try { return { cazuri: cazuriAlese(), liste: listeFiltrate() }; } finally { sel = v; } }
   // „LP 1–3, 5” din numerele LP-urilor alese
   function siruri(nr) {
     const out = []; let a = null, b = null;
@@ -82,6 +83,12 @@ const Alegere = (() => {
       if (!t || !t.n) { mesaj = 'Pe dispozitivul acesta nu am găsit niciun nivel terminat pe site la Fiziologie sau Farmacologie. Alegerea a rămas cum era.'; return randeaza(); }
       sel.niv = t.niv; mesaj = 'Am ales ' + cate(t.n, 'nivel terminat', 'niveluri terminate') + ' pe site.';
     }
+    else if (a === 'amandoi' || a === 'macar') {
+      const c = colegF && colegF(), cs = c && c.site ? curata({ niv: c.site.niv }) : null, eu = (terminatPeSite() || { niv: {} }).niv, al = cs ? cs.niv : {}, niv = {}; let n = 0;
+      toateLp().forEach((l) => { const A = eu[l.id] || [], B = al[l.id] || [], v = l.niveluri.map((x) => x.id).filter((id) => (a === 'amandoi' ? A.indexOf(id) >= 0 && B.indexOf(id) >= 0 : A.indexOf(id) >= 0 || B.indexOf(id) >= 0)); if (v.length) { niv[l.id] = v; n += v.length; } });
+      if (!n) { mesaj = a === 'amandoi' ? 'Nu am găsit niciun nivel terminat pe site de amândoi. Alegerea a rămas cum era.' : 'Niciunul dintre voi nu are niveluri terminate pe site. Alegerea a rămas cum era.'; return randeaza(); }
+      sel.niv = niv; mesaj = 'Am ales ' + cate(n, 'nivel terminat', 'niveluri terminate') + (a === 'amandoi' ? ' de amândoi.' : ' de măcar unul dintre voi.');
+    }
     else if (a === 'mat') { const m = M.materii.find((x) => x.k === d.k), toateAlese = m.lp.every((l) => areLp(l.id) && sel.niv[l.id].length === l.niveluri.length); m.lp.forEach((l) => { if (toateAlese) delete sel.niv[l.id]; else sel.niv[l.id] = l.niveluri.map((n) => n.id); }); }
     else if (a === 'lp') { const l = toateLp().find((x) => x.id === d.id); if (areLp(l.id) && sel.niv[l.id].length === l.niveluri.length) delete sel.niv[l.id]; else sel.niv[l.id] = l.niveluri.map((n) => n.id); }
     else if (a === 'doar') { const l = toateLp().find((x) => x.id === d.id); sel.niv = {}; sel.niv[l.id] = l.niveluri.map((n) => n.id); desf = {}; desf[l.id] = true; }
@@ -98,7 +105,7 @@ const Alegere = (() => {
     const R = rezumat(), toate = toateLp();
     const totAles = toate.every((l) => areLp(l.id) && sel.niv[l.id].length === l.niveluri.length);
     let h = `<div class="al-cutie" role="dialog" aria-label="Din ce vin pacienții"><div class="al-sus"><h1>Din ce vin pacienții</h1><div class="al-pre">`;
-    h += `<button class="al-p ${totAles ? 'da' : ''}" data-a="tot" data-f="tot">Tot</button><button class="al-p" data-a="site" data-f="site">Ce am terminat pe site</button><button class="al-p" data-a="nimic" data-f="nimic">Golește</button></div></div>`;
+    h += `<button class="al-p ${totAles ? 'da' : ''}" data-a="tot" data-f="tot">Tot</button><button class="al-p" data-a="site" data-f="site">Ce am terminat pe site</button>${colegF && colegF() ? '<button class="al-p" data-a="amandoi" data-f="amandoi">Ce am terminat amândoi</button><button class="al-p" data-a="macar" data-f="macar">Ce a terminat măcar unul</button>' : ''}<button class="al-p" data-a="nimic" data-f="nimic">Golește</button></div></div>`;
     h += `<p class="al-msg" ${mesaj ? '' : 'hidden'}>${esc(mesaj)}</p><div class="al-corp">`;
     M.materii.forEach((m) => {
       const al = m.lp.filter((l) => areLp(l.id)), plin = al.length === m.lp.length && al.every((l) => sel.niv[l.id].length === l.niveluri.length);
@@ -132,5 +139,5 @@ const Alegere = (() => {
     else if (kk === 'e') { if (i >= 0) B[i].click(); e.preventDefault(); }
     return true;
   }
-  return { init, deschide, inchide, tasta, cazuriAlese, listeFiltrate, rezumat, intra, terminatPeSite, get deschis() { return deschis; }, get sel() { return sel; } };
+  return { init, deschide, inchide, tasta, cazuriAlese, listeFiltrate, rezumat, intra, terminatPeSite, pentru, get deschis() { return deschis; }, get sel() { return sel; } };
 })();

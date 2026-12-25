@@ -67,7 +67,7 @@ const Sim = (() => {
     };
     (opt.jucatori || [{ nume: 'TU' }, { nume: 'COLEG', bot: true }]).forEach((j, i) => {
       const st = h.start[i % h.start.length];
-      S.juc.push({ id: i, nume: j.nume, col: j.col || ['#00B7FF', '#FF8A00'][i % 2], chip: j.chip || ['ondulat', 'lateral'][i % 2], bot: !!j.bot,
+      S.juc.push({ id: i, nume: j.nume == null ? '' : String(j.nume).slice(0, 14), col: j.col || ['#00B7FF', '#FF8A00'][i % 2], chip: j.chip || ['ondulat', 'lateral'][i % 2], bot: !!j.bot,
         x: st.x, y: st.y, vx: 0, vy: 0, face: i ? -1 : 1, dx: i ? -1 : 1, dy: 0, walk: 0, moving: false, run: false,
         carry: null, push: null, consult: null, arunc: -9, zice: null });
     });
@@ -185,6 +185,8 @@ const Sim = (() => {
           if (!p.rx || S.cer.some((c) => c.tip === 'cutie' && c.rx === p.rx.id)) return;
           S.cer.push({ id: S.urmId++, tip: 'cutie', rx: p.rx.id, nume: p.rx.nume, pat: p.pat, pid: p.id, de: P.id, luat: null, t: S.t });
         }
+        { const k = S.cer[S.cer.length - 1], d = k.tip === 'aparat' ? S.ap.find((x) => x.tip === k.ap) : null;      // cererea se și aude: colegul o vede deasupra capului tău
+          P.zice = { text: 'Adu ' + (k.tip === 'aparat' ? (d ? d.scurt : 'aparatul') : 'cutia') + ' la patul ' + (p.pat + 1) + '!', t: S.t }; }
         S.ev.push({ t: 'cerere', de: P.id, ce: a.ce, pat: p.pat }); break;
       }
       case 'iau': { const k = S.cer.find((c) => c.id === a.id); if (k && k.luat == null) k.luat = P.id; break; }
@@ -233,6 +235,18 @@ const Sim = (() => {
         P.vx = P.vy = 0; P.run = false; P.dx = 1; P.dy = 0; return;
       }
     }
+    if (I.pos) return dinRetea(g, P, I.pos);        // jucător de pe alt dispozitiv: unde e hotărăște el (vezi session.js); aici doar se verifică
+    if (I.tine) { if (I.opreste) { P.vx = P.vy = 0; P.moving = false; P.run = false; } return; }     // niciun raport la pasul acesta: rămâne unde era
+    mers(g, P, I);
+  }
+  function dinRetea(g, P, p) {
+    const n = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
+    P.x = clamp(n(p[0], P.x), g.x0, g.x1); P.y = clamp(n(p[1], P.y), g.y0, g.y1); P.vx = n(p[2], 0); P.vy = n(p[3], 0); P.face = Math.sign(n(p[4], P.face));
+    const dx = n(p[5], P.dx), dy = n(p[6], P.dy), m = Math.hypot(dx, dy); if (m > 0.01) { P.dx = dx / m; P.dy = dy / m; }
+    P.walk = n(p[7], P.walk); P.moving = !!(p[8] & 1); P.run = !!(p[8] & 2);
+  }
+  // mersul liber al unui jucător, din intrarea lui; nu atinge nimic altceva din stare
+  function mers(g, P, I) {
     let mx = clamp(+I.mx || 0, -1, 1), my = clamp(+I.my || 0, -1, 1); const m = Math.hypot(mx, my); if (m > 1) { mx /= m; my /= m; }
     const vmax = P.push ? V.impins : (I.sprint ? V.fuga : V.mers), k = Math.min(1, 15 * DT);
     P.vx += (mx * vmax - P.vx) * k; P.vy += (my * vmax - P.vy) * k;
@@ -300,11 +314,12 @@ const Sim = (() => {
   function aparate(S, g) {
     for (const d of S.ap) {
       let tx = d.x, ty = d.y, k = 0.2;
-      if (d.de != null) { const P = S.juc[d.de]; if (!P || P.push !== d.id) d.de = null; else { tx = P.x + P.dx * 80; ty = P.y + P.dy * 46 + 4; k = 0.34; } }
+      if (d.de != null) { const P = S.juc[d.de]; if (!P || P.push !== d.id) d.de = null; else { trage(d, P); continue; } }
       else if (d.pat != null) { tx = g.paturi[d.pat].dx; ty = g.paturi[d.pat].dy; }
       d.x += (tx - d.x) * k; d.y += (ty - d.y) * k;
     }
   }
+  function trage(d, P) { d.x += (P.x + P.dx * 80 - d.x) * 0.34; d.y += (P.y + P.dy * 46 + 4 - d.y) * 0.34; }
   function farmacie(S) {
     const c = S.farm.coada[0]; if (!c) return;
     c.ramas -= DT; if (c.ramas > 0) return;
@@ -364,6 +379,6 @@ const Sim = (() => {
     return S;
   }
 
-  return { DT, V, creeaza, pas, indemn, geo, fold, punctAparat, pacLaPat };
+  return { DT, V, creeaza, pas, indemn, geo, fold, punctAparat, pacLaPat, mers: (ctx, P, I) => mers(geo(ctx.harta), P, I), trage };
 })();
 if (typeof module !== 'undefined') module.exports = Sim;

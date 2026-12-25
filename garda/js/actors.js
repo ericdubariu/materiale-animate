@@ -108,9 +108,11 @@ function person(g, o) {
   hairFront(g, o.hs || 'short', hy, hair);
   if (o.fh) {
     const fc = o.fh === 'ondulat' ? mix(hair, skin, 0.1) : mix(hair, '#000000', 0.05);
-    g.save(); g.beginPath(); g.arc(0, hy, 27.5, 0, 7); g.clip(); g.fillStyle = o.fh === 'ondulat' ? mix(hair, skin, 0.42) : fc; g.beginPath();
-    if (o.fh === 'ondulat') g.ellipse(fx * 0.5, hy + 39, 23, 16, 0, 0, 7); else g.ellipse(fx, hy + 25.5, 5, 4, 0, 0, 7);
-    g.fill(); g.restore();
+    if (o.fh !== 'mustata') {
+      g.save(); g.beginPath(); g.arc(0, hy, 27.5, 0, 7); g.clip(); g.fillStyle = o.fh === 'ondulat' ? mix(hair, skin, 0.42) : fc; g.beginPath();
+      if (o.fh === 'ondulat') g.ellipse(fx * 0.5, hy + 39, 23, 16, 0, 0, 7); else g.ellipse(fx, hy + 25.5, 5, 4, 0, 0, 7);
+      g.fill(); g.restore();
+    }
     g.save(); g.strokeStyle = fc; g.lineWidth = 2.8; g.lineCap = 'round'; g.beginPath(); g.moveTo(fx - 9, hy + 11); g.quadraticCurveTo(fx - 4, hy + 7.5, fx, hy + 9); g.quadraticCurveTo(fx + 4, hy + 7.5, fx + 9, hy + 11); g.stroke(); g.restore();
   }
   const ey = o.eyes || 'open';

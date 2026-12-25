@@ -41,7 +41,7 @@ const Consult = (() => {
 
   function cheieDe(S, q) {
     const pr = Object.keys(q.probe).map((n) => n + ':' + q.probe[n].st).join(','), cer = S.cer.filter((c) => c.pid === q.id).map((c) => c.tip + (c.luat != null ? 'L' : '')).join(',');
-    return [V.ecran, V.materie, V.proba, q.st, q.gres, pr, q.rx ? q.rx.id + q.rx.st : '-', cer].join('|');
+    return [V.ecran, V.materie, V.proba, q.st, q.gres, pr, q.rx ? q.rx.id + q.rx.st : V.trimisT ? 'pe-drum' : '-', cer].join('|');
   }
 
   /* ---------- panoul ---------- */
@@ -49,7 +49,7 @@ const Consult = (() => {
   const kbd = (k) => `<kbd>${k}</kbd>`;
   function randeaza(S, q) {
     const caz = ctx.cazuri[q.caz]; let h = '';
-    const C_ = coleg(S), numeColeg = C_ ? esc(C_.nume[0] + C_.nume.slice(1).toLowerCase()) : 'Colegul';
+    const C_ = coleg(S), numeColeg = C_ && C_.nume ? esc(C_.nume[0] + C_.nume.slice(1).toLowerCase()) : 'Colegul', luiColeg = C_ && C_.nume ? 'lui ' + numeColeg : 'colegului';
     if (V.ecran === 'radacina') {
       const semneR = (caz.semne || []).join(' · '), areRep = !!(caz.pacient && caz.pacient.replica);
       h += `<div class="p-sus"><h2>Ce faci?</h2><span class="cipuri">${caz.fel === 'urgenta' ? '<span class="cip urg">URGENȚĂ</span>' : ''}${cip(q)}</span></div>`;
@@ -84,7 +84,7 @@ const Consult = (() => {
       h += `<button class="inapoi" data-act="radacina" ${p.st === 'cer' ? '' : 'data-q'}>‹ materii</button><div class="p-sus"><h2 class="mic">${esc(V.proba)}</h2></div>`;
       if (p.st === 'cer') {
         h += `<div class="card"><p class="mare">Îți trebuie ${esc(ap ? ap.nume : 'aparatul')} la pat.</p><p class="gri">E unul singur pe secție.</p></div>`;
-        h += cer ? `<div class="astept"><i class="rot"></i>${numeColeg} îl aduce…</div>` : `<button class="btn plin" data-act="cere-aparat" data-e>${kbd('E')} Cere-i colegului să-l aducă</button>`;
+        h += cer ? `<div class="astept"><i class="rot"></i>${cer.luat != null ? numeColeg + ' îl aduce…' : 'I-ai cerut ' + luiColeg + '. Aștepți să răspundă…'}</div>` : `<button class="btn plin" data-act="cere-aparat" data-e>${kbd('E')} Cere-i ${luiColeg} să-l aducă</button>`;
         h += `<button class="btn" data-act="iesi" data-q>${kbd('Q')} Mă duc eu după el</button>`;
       } else if (p.st === 'merge') {
         h += `<div class="card"><p class="mare">Se face proba…</p><div class="bara"><i id="prog"></i></div></div>`;
@@ -99,10 +99,11 @@ const Consult = (() => {
     } else if (V.ecran === 'reteta') {
       const cer = q.rx ? S.cer.find((c) => c.pid === q.id && c.tip === 'cutie') : null;
       h += `<button class="inapoi" data-act="radacina">‹ materii</button><div class="p-sus"><h2>Rețeta</h2>${cip(q)}</div>`;
-      if (!q.rx) h += `<div class="card"><p class="mare">Nu ai nicio rețetă în lucru.</p></div><button class="btn plin" data-act="radacina" data-e data-q>${kbd('E')} înapoi la materii</button>`;
+      if (!q.rx && V.trimisT) h += `<div class="card"><p class="mare">Rețeta pleacă la farmacie…</p></div>`;        // comanda e pe drum spre gazdă
+      else if (!q.rx) h += `<div class="card"><p class="mare">Nu ai nicio rețetă în lucru.</p></div><button class="btn plin" data-act="radacina" data-e data-q>${kbd('E')} înapoi la materii</button>`;
       else {
         h += `<div class="rp"><small>Rp/</small><b>${esc(cap(q.rx.nume))}</b></div><div class="card"><p class="mare">${q.rx.st === 'farm' ? 'Farmacia pregătește cutia.' : q.rx.st === 'gata' ? 'Cutia e pe tejghea, la farmacie.' : 'Cutia e pe drum.'}</p><p class="gri">Pacientul o primește când ajunge cutia la pat.</p></div>`;
-        h += cer ? `<div class="astept"><i class="rot"></i>${numeColeg} o aduce…</div>` : (q.rx.st === 'dus' ? '' : `<button class="btn plin" data-act="cere-cutie" data-e>${kbd('E')} Cere-i colegului s-o aducă</button>`);
+        h += cer ? `<div class="astept"><i class="rot"></i>${cer.luat != null ? numeColeg + ' o aduce…' : 'I-ai cerut ' + luiColeg + '. Aștepți să răspundă…'}</div>` : (q.rx.st === 'dus' ? '' : `<button class="btn plin" data-act="cere-cutie" data-e>${kbd('E')} Cere-i ${luiColeg} s-o aducă</button>`);
         h += `<button class="btn" data-act="iesi" data-q>${kbd('Q')} ${cer ? 'Înapoi pe secție' : 'Mă duc eu după ea'}</button>`;
       }
     } else if (V.ecran === 'fisa') {
@@ -147,7 +148,7 @@ const Consult = (() => {
     if (!b || b.classList.contains('facut')) return;
     const m = materie(V.materie), nume = b.dataset.n;
     if (m.fel === 'proba') { trimite({ t: 'proba', nume }); V.ecran = 'proba'; V.proba = nume; }
-    else if (m.fel === 'medicament') { trimite({ t: 'rx', nume }); V.ecran = 'reteta'; }
+    else if (m.fel === 'medicament') { trimite({ t: 'rx', nume }); V.ecran = 'reteta'; V.trimisT = brutT; }
     else if (m.fel === 'concluzie') trimite({ t: 'concl', nume });
     cheie = '';
   }
@@ -175,6 +176,7 @@ const Consult = (() => {
       else if (k.length === 1 || k === 'Backspace') { const inp = el.querySelector('#cauta'); if (inp && document.activeElement !== inp) inp.focus({ preventScroll: true }); }
       return true;
     }
+    if (/^[1-5]$/.test(k)) return false;
     if (kk === 'w' || k === 'ArrowUp') marcheaza(V.sel - 1);
     else if (kk === 's' || k === 'ArrowDown') marcheaza(V.sel + 1);
     else if (kk === 'e' || k === 'Enter' || k === ' ') { const B = butoane(), b = B[V.sel] || el.querySelector('[data-e]'); if (b) b.click(); }
@@ -190,7 +192,7 @@ const Consult = (() => {
     if (!q) { if (deschis) inchide(); return; }
     if (!deschis || V.pid !== q.id) deschide(S, q, T);
     if (q.st === 'bine' && V.ecran !== 'fisa') V.ecran = 'fisa';
-    if (V.ecran === 'proba' && !q.probe[V.proba]) { /* comanda e pe drum */ }
+    if (V.trimisT && (q.rx || T - V.trimisT > 2.5)) V.trimisT = 0;        // rețeta a ajuns (sau n-a fost primită)
     const k = cheieDe(S, q); if (k !== cheie) { cheie = k; randeaza(S, q); }
     const pg = el.querySelector('#prog'); if (pg && q.probe[V.proba]) { const p = q.probe[V.proba]; pg.style.width = Math.round(100 * (1 - p.ramas / p.total)) + '%'; }
     const cv = el.querySelector('#brut');
@@ -236,7 +238,7 @@ const Consult = (() => {
   }
   function radio(g, xr, y, O, text, age) {
     const k = outBack(seg(age, 0, 0.22)); if (k <= 0) return;
-    const ch = Ward.CHIP[O.chip] || Ward.CHIP.ondulat, w = TW(g, text, { size: 26, w: 700 }) + 150, h = 76, x = xr - w;
+    const ch = Look.mic(O.chip), w = TW(g, text, { size: 26, w: 700 }) + 150, h = 76, x = xr - w;
     g.save(); g.translate(xr, y + 38); g.scale(k, k); g.translate(-xr, -(y + 38));
     paint(g, POLY([[x + w - 4, y + 22], [x + w + 18, y + 38], [x + w - 4, y + 54]]), C.alb, null, null, 0);
     paint(g, RR(x, y, w, h, 22), C.alb, null, null, 0);
@@ -246,7 +248,7 @@ const Consult = (() => {
     icoMic(g, x + 92, y + 38, 0.62, '#000'); TX(g, text, x + 112, y + 48, { size: 26, w: 700, c: '#000' });
     g.restore();
   }
-  function scena(g, S, T) {
+  function scena(g, S, T, o = {}) {
     const P = S.juc[eu], q = pac(S); g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
     if (!q || !P) return;
     const caz = ctx.cazuri[q.caz], lk = Ward.lookPac(q, caz), pr = V.ecran === 'proba' ? q.probe[V.proba] : null, def = V.ecran === 'proba' ? (caz.probe || {})[V.proba] : null;
@@ -262,8 +264,8 @@ const Consult = (() => {
     const pm = mod === 'bine' ? { eyes: 'happy', mouth: 'grin' } : mod === 'rau' ? { eyes: clip ? 'closed' : 'open', mouth: 'sad', brow: 0.8 }
       : criza ? { eyes: 'stare', mouth: 'o' } : { eyes: clip ? 'closed' : 'open', brow: 1, mouth: vorbeste && caz.pacient.replica ? 'talk' : 'neutral', gaze: -1 };
     const dm = mod === 'bine' ? { mouth: 'grin', eyes: 'happy' } : mod === 'rau' ? { mouth: 'sad', brow: -0.6 } : brut ? { mouth: 'neutral', brow: -0.3 } : { mouth: 'smile' };
-    bust(g, { look: P.chip, kind: 'doc', col: P.col, x: D.x, y: D.y, turn: 0.7, gaze: 1, hold: 'tablet', ...dm });
-    bust(g, { look: { skin: lk.skin, hair: lk.hair, brow: mix(lk.hair, '#000000', 0.35), browW: 7, wx: 0.97, par: 'teen' }, kind: 'pat', col: lk.col, x: Pp.x, y: Pp.y, turn: -0.7, eeg: aparat, ...pm });
+    bust(g, { look: Look.bust(P.chip), kind: 'doc', col: P.col, x: D.x, y: D.y, turn: 0.7, gaze: 1, hold: 'tablet', ...dm });
+    bust(g, { look: { skin: lk.skin, hair: lk.hair, brow: mix(lk.hair, '#000000', 0.35), browW: 7, wx: 0.97, par: Look.dinMic(lk.hs), fh: '' }, kind: 'pat', col: lk.col, x: Pp.x, y: Pp.y, turn: -0.7, eeg: aparat, ...pm });
     if (aparat) {
       const mxr = 1318 + 46 * 2.05, myr = 852 - 112 * 2.05;
       [[-60, -110, C.albastru], [0, -128, C.galben], [60, -110, C.verde]].forEach(([ax, ay, c], i) => {
@@ -272,7 +274,7 @@ const Consult = (() => {
         paint(g, CIRC(Pp.x + ax, Pp.y + ay, 12), '#FFFFFF', null, null, 5, C.inl);
       });
     }
-    pill(g, D.x, D.y - 204, P.nume, { size: 26, w: 800, f: FT, fill: P.col, c: '#000', ow: 4, padX: 16, h: 40, ls: 0.5 });
+    pill(g, D.x, D.y - 204, Ward.nume(P, eu), { size: 26, w: 800, f: FT, fill: P.col, c: '#000', ow: 4, padX: 16, h: 40, ls: 0.5 });
     if (mod === 'bine') {
       const a = (T - dlg.t0) % 2.4; sparkles(g, Pp.x, Pp.y - 10, a, 12, 250, C.verde, 0.9); sparkles(g, Pp.x + 20, Pp.y + 30, a - 0.15, 9, 330, C.galben, 0.9);
       const k = outBack(seg(T - dlg.t0, 0.05, 0.4)); g.save(); g.translate(1316, 392); g.rotate(-0.1); g.scale(k, k); paint(g, RR(-170, -58, 340, 116, 22), '#000', null, null, 9, C.verde); TX(g, concl ? 'LĂMURIT' : 'TRATAT', 0, concl ? 24 : 30, { size: concl ? 64 : 84, w: 800, f: FT, al: 'center', c: C.verde, ls: 3 }); g.restore();
@@ -286,9 +288,9 @@ const Consult = (() => {
     else dialog(g, 'CE VEZI', C.alb, semne || caz.context || '…', T);
     g.restore();
     fereastra(g, S, T);
-    const O = coleg(S); if (O && O.zice) { const age = S.t - O.zice.t; if (age >= 0 && age < 3) { g.save(); g.globalAlpha = clamp((3 - age) / 0.25); radio(g, 1496, 170, O, O.zice.text, age); g.restore(); } }
-    Ward.hud(g, S, ctx, T);
+    const O = coleg(S); if (O && O.zice) { const age = S.t - O.zice.t; if (age >= 0 && age < 3) { g.save(); g.globalAlpha = clamp((3 - age) / 0.25); radio(g, 1496, 170 + (portret ? 0 : 50 * Math.min(2, S.cer.length)), O, O.zice.text, age); g.restore(); } }
+    Ward.hud(g, S, ctx, T, Object.assign({}, o, { eu, xCereri: portret ? 40 : 812 }));
   }
 
-  return { init, sync, tasta, eveniment, scena, get deschis() { return deschis; } };
+  return { init, sync, tasta, eveniment, scena, inchide, get deschis() { return deschis; }, get eu() { return eu; }, set eu(v) { eu = v | 0; } };
 })();
