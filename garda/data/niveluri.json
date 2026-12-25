@@ -1,5 +1,5 @@
 {
- "_citeste": "Nivelurile și hărțile sunt date. Coordonatele sunt în spațiul desenului (1920×1080). Un nivel alege o hartă, câți pacienți vin și cât de repede. Din ce cazuri vin pacienții hotărăște ecranul de alegere a materiei (js/alegere.js): jocul pornește cu `ctx.nivel.cazuri` = cazurile alese. Câmpul `cazuri` de aici rămâne doar ca rezervă pentru uneltele care rulează simularea fără ecran. `ghid: true` arată pe secție, jos, ce ai de făcut acum (pentru primul nivel). `in_doi` = ce se schimbă la nivel când cei doi jucători sunt amândoi oameni (se pune peste restul câmpurilor; `pacienti` se completează, nu se înlocuiește).",
+ "_citeste": "Nivelurile și hărțile sunt date. Coordonatele sunt în spațiul desenului (1920×1080). Un nivel alege o hartă, câți pacienți vin și cât de repede. Din ce cazuri vin pacienții hotărăște ecranul de alegere a materiei (js/alegere.js): jocul pornește cu `ctx.nivel.cazuri` = cazurile alese. Câmpul `cazuri` de aici rămâne doar ca rezervă pentru uneltele care rulează simularea fără ecran. `ghid: true` arată pe secție, jos, ce ai de făcut acum (pentru primul nivel). `in_doi` = ce se schimbă la nivel când cei doi jucători sunt amândoi oameni (se pune peste restul câmpurilor; `pacienti` se completează, nu se înlocuiește). Un nivel se deschide când cel dinaintea lui are măcar o stea (de unul singur sau în doi).",
  "niveluri": [
   {
    "id": "n1",
@@ -38,6 +38,45 @@
      450,
      1000,
      1450
+    ]
+   }
+  },
+  {
+   "id": "n2",
+   "nr": 2,
+   "nume": "Secția se umple",
+   "idee": "Patru paturi și pacienți care se suprapun. Căruciorul de EEG e tot unul singur: hotărăște cine îl primește întâi.",
+   "harta": "h2",
+   "durata_s": 300,
+   "pacienti": {
+    "total": 6,
+    "deodata": 2,
+    "primul_la_s": 1.2,
+    "pauza_s": 6,
+    "rabdare_s": 110
+   },
+   "farmacie_s": 3,
+   "proba_s": 2.6,
+   "cazuri": [
+    "absenta-eeg-etosuximida"
+   ],
+   "stele": [
+    450,
+    1000,
+    1450
+   ],
+   "in_doi": {
+    "idee": "Patru paturi, până la trei pacienți odată și un singur cărucior de EEG. Împărțiți-vă paturile și strigați-vă ce vă trebuie.",
+    "durata_s": 330,
+    "pacienti": {
+     "total": 9,
+     "deodata": 3,
+     "pauza_s": 4
+    },
+    "stele": [
+     700,
+     1500,
+     2200
     ]
    }
   }
@@ -88,6 +127,89 @@
     },
     {
      "x": 1150,
+     "y": 800
+    }
+   ],
+   "decor": {
+    "plante": [
+     [
+      130,
+      330
+     ],
+     [
+      1790,
+      760
+     ]
+    ],
+    "scaune": [
+     [
+      150,
+      975
+     ],
+     [
+      250,
+      975
+     ],
+     [
+      350,
+      975
+     ]
+    ]
+   }
+  },
+  "h2": {
+   "camera": {
+    "x": 70,
+    "y": 250,
+    "w": 1780,
+    "h": 760
+   },
+   "usa": {
+    "y": 745
+   },
+   "paturi": [
+    {
+     "x": 300,
+     "top": 262
+    },
+    {
+     "x": 620,
+     "top": 262
+    },
+    {
+     "x": 940,
+     "top": 262
+    },
+    {
+     "x": 1260,
+     "top": 262
+    }
+   ],
+   "farmacie": {
+    "x": 1470,
+    "y": 150
+   },
+   "laborator": {
+    "x": 1500,
+    "y": 862
+   },
+   "aparate": [
+    {
+     "id": "eeg",
+     "tip": "eeg",
+     "nume": "căruciorul de EEG",
+     "scurt": "EEG-ul",
+     "x": 1090,
+     "y": 930
+    }
+   ],
+   "start": [
+    {
+     "x": 620,
+     "y": 800
+    },
+    {
+     "x": 900,
      "y": 800
     }
    ],

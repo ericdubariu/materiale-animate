@@ -55,7 +55,7 @@ const Ward = (() => {
     pill(g, x0 + 166, uy - 39, 'INTRARE', { size: 22, w: 800, fill: '#111', c: C.alb, ow: 3.5, ls: 2, h: 38 });
     h.paturi.forEach((b, i) => bedPlaque(g, b.x, y0 - 50, i + 1));
     h.aparate.forEach((ap) => {
-      pill(g, ap.x, y0 - 50, 'APARATE', { size: 22, w: 800, fill: C.albastru, c: '#000', ow: 4, ls: 2, h: 40 });
+      pill(g, ap.x, ap.y > y0 + 400 ? ap.y + 48 : y0 - 50, 'APARATE', { size: 22, w: 800, fill: C.albastru, c: '#000', ow: 4, ls: 2, h: 40 });      // aparat parcat jos: eticheta e sub el, nu pe peretele de sus
       g.save(); g.strokeStyle = C.albastru; g.globalAlpha = 0.7; g.lineWidth = 4; g.setLineDash([14, 10]); g.strokeRect(ap.x - 56, ap.y - 64, 112, 84); g.restore();
     });
     const d = h.decor || {};

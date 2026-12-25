@@ -1,4 +1,4 @@
-@import url(fonts.css?v=p3a);
+@import url(fonts.css?v=p3b);
 :root{--u:1px;--ox:0px;--oy:0px;--gri:#9A9A9A;--gri2:#5E5E5E}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
@@ -260,3 +260,11 @@ body.portret .pa-cutie,body.portret .final-cutie{font-size:17px}
 @media (pointer:coarse){#b-iar,.btn-mare{min-height:48px}}
 #legatura{pointer-events:auto;display:flex;align-items:center;gap:.8em} #legatura button{background:#fff;color:#000;border:0;border-radius:99px;padding:.3em .9em;font:800 .9em Inter,sans-serif;cursor:pointer;min-height:36px}
 @media (pointer:coarse){#legatura button{min-height:48px;min-width:64px}}
+/* ---------- alegerea nivelului pe ecranul de start ---------- */
+.niv-rand{display:flex;align-items:center;justify-content:center;gap:.6em;margin:0 0 .5em} .niv-rand .nivel{margin:0;display:flex;align-items:center;gap:.5em;flex-wrap:wrap;justify-content:center}
+.niv-sag{width:2em;height:2em;min-width:40px;min-height:40px;border-radius:50%;background:#161616;color:#fff;border:max(2px,calc(3*var(--u))) solid #fff;font:800 1.2em/1 Inter,sans-serif;cursor:pointer;padding:0 0 .12em}
+.niv-sag:disabled{opacity:.25;cursor:default} .niv-sag[hidden]+.nivel{margin:0}
+.niv-stele{display:inline-flex;gap:.1em} .niv-stele svg{width:1em;height:1em} .niv-stele path{fill:#232323;stroke:#5E5E5E;stroke-width:3;stroke-linejoin:round} .niv-stele .plina path{fill:#FFD600;stroke:#fff}
+.niv-inchis{color:var(--gri);font-weight:600;font-size:.82em} .f-deschis{color:#FFD600;font-weight:700;margin:.4em 0 0}
+@media (pointer:coarse){.niv-sag{min-width:48px;min-height:48px}}
+@media (max-height:560px) and (orientation:landscape){.start-jos{padding-top:8px;padding-bottom:8px}.niv-rand{margin-bottom:.25em}.cam-rand{margin-bottom:.3em}.btn-alegere{margin-bottom:.4em}.cum{margin:.45em 0 .1em}.start-jos .nota{margin-top:.3em}}
