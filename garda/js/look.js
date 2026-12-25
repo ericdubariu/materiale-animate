@@ -1,5 +1,5 @@
 'use strict';
-/* „Gardă în haos” · ÎNFĂȚIȘAREA unui personaj: { piele, par, hs (coafura), fh (barbă și mustață) }.
+/* „Gardă în haos” · ÎNFĂȚIȘAREA unui personaj: { piele, par, hs (coafura), fh (barbă și mustață), acc (accesoriul), halat (culoarea) }.
    Aceeași înfățișare se desenează mic (pe secție, actors.js) și mare (față în față și pe copertă, bust.js).
    Două presetări, fără nume: „ondulat” și „lateral”. Un text (numele unei presetări) e primit oriunde se cere o înfățișare. */
 const Look = (() => {
@@ -12,20 +12,22 @@ const Look = (() => {
   const HEX = /^#[0-9A-Fa-f]{6}$/, MIC = { ondulat: 'ondulat', lateral: 'lateral', scurt: 'short', tepi: 'teen', lung: 'long', coc: 'bun', cret: 'curly' };
   const tinut = new Map();
   function norm(x) {
-    if (typeof x === 'string') return Object.assign({}, PRESETARI[x] || PRESETARI.ondulat);
+    if (typeof x === 'string') return Object.assign({ acc: '', halat: '#FFFFFF' }, PRESETARI[x] || PRESETARI.ondulat);
     const p = PRESETARI.ondulat; x = x && typeof x === 'object' ? x : {};
-    return { piele: HEX.test(x.piele) ? x.piele : p.piele, par: HEX.test(x.par) ? x.par : p.par, hs: COAFURI.some((c) => c[0] === x.hs) ? x.hs : p.hs, fh: BARBI.some((b) => b[0] === x.fh) ? x.fh : '' };
+    return { piele: HEX.test(x.piele) ? x.piele : p.piele, par: HEX.test(x.par) ? x.par : p.par, hs: COAFURI.some((c) => c[0] === x.hs) ? x.hs : p.hs, fh: BARBI.some((b) => b[0] === x.fh) ? x.fh : '',
+      acc: Acc.LISTA.some((a) => a[0] === x.acc) ? x.acc : '', halat: Acc.HALATE.some((h) => h[0] === x.halat) ? x.halat : '#FFFFFF' };
   }
   function desen(x) {
     const k = typeof x === 'string' ? x : JSON.stringify(x || null); let d = tinut.get(k);
     if (!d) {
       const n = norm(x), inchis = n.hs === 'ondulat' ? 0.4 : n.hs === 'lateral' ? 0.17 : 0.35;
-      d = { mic: { skin: n.piele, hair: n.par, hs: MIC[n.hs] || 'short', fh: n.fh || null }, bust: { skin: n.piele, hair: n.par, brow: mix(n.par, '#000000', inchis), browW: n.hs === 'ondulat' ? 10 : 8, wx: n.hs === 'lateral' ? 0.95 : 1, par: n.hs, fh: n.fh || '' } };
+      d = { mic: { skin: n.piele, hair: n.par, hs: MIC[n.hs] || 'short', fh: n.fh || null, acc: n.acc, halat: n.halat }, bust: { skin: n.piele, hair: n.par, brow: mix(n.par, '#000000', inchis), browW: n.hs === 'ondulat' ? 10 : 8, wx: n.hs === 'lateral' ? 0.95 : 1, par: n.hs, fh: n.fh || '', acc: n.acc, halat: n.halat } };
       if (tinut.size > 60) tinut.clear(); tinut.set(k, d);
     }
     return d;
   }
-  const eCa = (a, b) => JSON.stringify(norm(a)) === JSON.stringify(norm(b));
+  // aceeași față (accesoriul și halatul nu contează: sunt haine)
+  const eCa = (a, b) => { const x = norm(a), y = norm(b); return x.piele === y.piele && x.par === y.par && x.hs === y.hs && x.fh === y.fh; };
   // coafura unui pacient (cheile din actors.js) pentru desenul mare
   const dinMic = (hs) => ({ short: 'scurt', long: 'lung', bun: 'coc', curly: 'cret', teen: 'tepi' }[hs] || 'tepi');
   return { PIELE, PAR, COAFURI, BARBI, CULORI, PRESETARI, norm, eCa, dinMic, mic: (x) => desen(x).mic, bust: (x) => desen(x).bust };

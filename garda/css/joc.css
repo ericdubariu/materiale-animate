@@ -1,4 +1,4 @@
-@import url(fonts.css?v=p3c);
+@import url(fonts.css?v=p4a);
 :root{--u:1px;--ox:0px;--oy:0px;--gri:#9A9A9A;--gri2:#5E5E5E}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
@@ -118,7 +118,6 @@ body.atingere.in-joc:not(.in-consult) #atingere{display:block}
 #b-act.gol{opacity:.3}
 #b-arunca{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 104px);min-width:96px;height:60px;background:#FFD600}
 #b-sunet{position:fixed;right:max(8px,env(safe-area-inset-right));top:calc(var(--oy) + 112*var(--u));z-index:9;width:max(34px,calc(54*var(--u)));height:max(34px,calc(54*var(--u)));border-radius:50%;background:#0D0D0D;border:max(2px,calc(3.5*var(--u))) solid #fff;font:800 max(15px,calc(26*var(--u)))/1 Inter,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
-#b-sunet.mut{color:var(--gri2);border-color:var(--gri2);text-decoration:line-through}
 body.in-consult #b-sunet{display:none}
 #roteste{display:none;position:fixed;inset:0;z-index:20;background:#000;place-items:center;text-align:center;padding:24px}
 #roteste b{display:block;font:800 26px "Bricolage Grotesque",Inter,sans-serif;margin-bottom:8px} #roteste span{color:var(--gri)}
@@ -268,3 +267,13 @@ body.portret .pa-cutie,body.portret .final-cutie{font-size:17px}
 .niv-inchis{color:var(--gri);font-weight:600;font-size:.82em} .f-deschis{color:#FFD600;font-weight:700;margin:.4em 0 0}
 @media (pointer:coarse){.niv-sag{min-width:48px;min-height:48px}}
 @media (max-height:560px) and (orientation:landscape){.start-jos{padding-top:8px;padding-bottom:8px}.niv-rand{margin-bottom:.25em}.cam-rand{margin-bottom:.3em}.btn-alegere{margin-bottom:.4em}.cum{margin:.45em 0 .1em}.start-jos .nota{margin-top:.3em}}
+/* ---------- laboratorul și însemnele de caz ---------- */
+#c{touch-action:none}
+.cip.rev{background:#FF8A00;color:#000}
+.ob-rand{display:flex;align-items:center;gap:.45em} .ob-rand kbd{margin-left:.15em;font-size:.72em;min-width:3.1em}
+.ob{flex:1;background:#161616;color:#fff;border:max(2px,calc(3*var(--u))) solid #5E5E5E;border-radius:99px;padding:.42em .6em;font:700 1em Inter,sans-serif;cursor:pointer} .ob.da{background:#FF4FA3;color:#000;border-color:#fff;font-weight:800}
+.ales-deja{display:flex;align-items:center;gap:.5em;margin:0;font-weight:500} .ales-deja b{font-weight:700} .ales-deja span{color:#00E676;font-weight:700}
+.bifa.mica{position:static;flex:none;width:1.35em;height:1.35em;margin:0;border-width:2px}
+@media (pointer:coarse){.ob{min-height:46px}}
+body.compact .ob{padding:.3em .4em;font-size:.92em}
+#b-sunet svg{width:70%;height:70%;display:block} #b-sunet path{display:none} #b-sunet[data-t="0"] .s-nota,#b-sunet[data-t="1"] .s-dif,#b-sunet[data-t="1"] .s-val,#b-sunet[data-t="2"] .s-dif,#b-sunet[data-t="2"] .s-nu{display:block} #b-sunet[data-t="2"]{color:var(--gri2);border-color:var(--gri2)}

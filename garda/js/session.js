@@ -14,7 +14,7 @@
    doi pași (30 de pași pe secundă, desen la 60); la oaspete, ultima stare primită, cu pozițiile celor care se mișcă duse lin
    între ultimele stări (cu o mică întârziere), cu personajul propriu acolo unde l-a dus el și cu cutiile aruncate pe arcul lor. */
 const Sesiune = (() => {
-  const DT = Sim.DT, CHEI = ['juc', 'pac', 'ap', 'farm', 'cutii', 'cer', 'fise'], FIX = ['nume', 'col', 'chip'];
+  const DT = Sim.DT, CHEI = ['juc', 'pac', 'ap', 'farm', 'cutii', 'cer', 'fise', 'stat', 'curent'], FIX = ['nume', 'col', 'chip'];
   const MISC = ['x', 'y', 'vx', 'vy', 'face', 'dx', 'dy', 'walk', 'moving', 'run'];
   const rot = (k, v) => (typeof v === 'number' && v % 1 !== 0 ? Math.round(v * 100) / 100 : v);
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -85,13 +85,14 @@ const Sesiune = (() => {
     }
     if (S.faza !== 'joc') acc = 0;
   }
+  const pentruNet = (c) => (c ? { on: c.on, ap: c.ap, t: c.t } : null);        // cronometrul până la următoarea pană rămâne la gazdă
   const faraFix = (P) => { const o = {}; for (const k in P) if (FIX.indexOf(k) < 0) o[k] = P[k]; return o; };
   // starea de trimis celuilalt dispozitiv (text JSON) sau null dacă nu e nimic nou; tot = toate părțile, pentru cine abia a intrat
   function instantaneu(tot) {
     if (!S || !inRetea || rol !== 'local' || (!tot && !deDat)) return null; deDat = false;
     let s = '{"t":"s","u":' + tura + ',"k":' + S.tick + ',"x":' + JSON.stringify([S.ramas, S.scor, S.stele, S.bonus, S.faza], rot);
     for (const k of CHEI) {
-      const js = JSON.stringify(k === 'juc' ? S.juc.map(faraFix) : S[k], rot);
+      const js = JSON.stringify(k === 'juc' ? S.juc.map(faraFix) : k === 'curent' ? pentruNet(S.curent) : S[k] === undefined ? null : S[k], rot);
       if (tot || js !== trimis[k]) { s += ',"' + k + '":' + js; trimis[k] = js; }
     }
     if (evNet.length) { s += ',"ev":' + JSON.stringify(evNet, rot); evNet = []; }
@@ -117,7 +118,7 @@ const Sesiune = (() => {
     eu = info.pid; cine = info.juc || []; tk = {}; tkX = -1; buf = []; rt = null; tDesen = 0; intarz = 0.1; Me = null; stapan = false; sec = 0; accO = 0;
     apMeu = null; nasc = {}; actePend = []; ultimRap = ''; meInainte = null; apInainte = null;
   }
-  const gol = () => ({ v: 1, tick: 0, t: 0, faza: 'joc', nivel: ctx.nivel.id, ramas: ctx.nivel.durata_s, scor: 0, stele: 0, bonus: 0, juc: [], pac: [], ap: [], farm: { coada: [], tava: [] }, cutii: [], cer: [], fise: [], ev: [] });
+  const gol = () => ({ v: 1, tick: 0, t: 0, faza: 'joc', nivel: ctx.nivel.id, ramas: ctx.nivel.durata_s, scor: 0, stele: 0, bonus: 0, juc: [], pac: [], ap: [], farm: { coada: [], tava: [] }, cutii: [], cer: [], fise: [], ev: [], stat: { serie: 0, smax: 0, vieti: null }, curent: null });
   function pozitii() {
     const m = {};
     for (const P of S.juc) m['j' + P.id] = [P.x, P.y, P.walk, P.face, P.moving ? 1 : 0, P.run ? 1 : 0];

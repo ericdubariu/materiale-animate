@@ -28,7 +28,7 @@ function bust(g, o) {
   const L = typeof o.look === 'object' ? o.look : LOOKS[o.look], lk = L.par || o.look, s = o.s || 1, turn = o.turn || 0, dx = turn * 16, col = o.col || C.albastru;
   const fhk = L.fh !== undefined ? L.fh : (lk === 'ondulat' || lk === 'lateral' ? lk : '');      // barba și mustața: ale presetării, dacă înfățișarea nu spune altceva
   const skin = L.skin, sk2 = mix(skin, '#8a4a2a', 0.24), hair = L.hair, hsh = mix(hair, '#000000', 0.35), hhl = mix(hair, '#FFFFFF', 0.32);
-  const pat = o.kind === 'pat';
+  const pat = o.kind === 'pat', hal = L.halat || '#FFFFFF', halU = hal === '#FFFFFF' ? '#C3CDE0' : mix(hal, '#000000', 0.3);
   g.save(); g.translate(o.x, o.y); g.scale(s, s);
   // ---- părul din spate (lung, coc), apoi gât și trunchi
   if (lk === 'lung') paint(g, RR(-124 * L.wx, -100, 248 * L.wx, 306, 106), hair, hsh, [-124, -100, 248, 306], 7);
@@ -43,10 +43,10 @@ function bust(g, o) {
     [230, 292].forEach((yy) => paint(g, CIRC(0, yy, 8), '#FFFFFF', null, null, 3.5, C.inl));
   } else {
     const b = new Path2D(); b.moveTo(-48, 120); b.bezierCurveTo(-122, 124, -174, 150, -180, 232); b.lineTo(-184, 430); b.lineTo(184, 430); b.lineTo(180, 232); b.bezierCurveTo(174, 150, 122, 124, 48, 120); b.quadraticCurveTo(0, 152, -48, 120); b.closePath();
-    paint(g, b, '#FFFFFF', '#C3CDE0', [-184, 120, 368, 310], 7);
+    paint(g, b, hal, halU, [-184, 120, 368, 310], 7);
     paint(g, POLY([[-58, 122], [58, 122], [0, 258]]), col, mix(col, '#000000', 0.3), [-58, 122, 116, 136], 5, C.inl);
-    paint(g, POLY([[-52, 118], [-106, 182], [-36, 228]]), '#FFFFFF', null, null, 5, C.inl);
-    paint(g, POLY([[52, 118], [106, 182], [36, 228]]), '#FFFFFF', null, null, 5, C.inl);
+    paint(g, POLY([[-52, 118], [-106, 182], [-36, 228]]), hal, null, null, 5, C.inl);
+    paint(g, POLY([[52, 118], [106, 182], [36, 228]]), hal, null, null, 5, C.inl);
     line(g, 0, 260, 0, 430, C.inl, 5);
     [304, 362].forEach((yy) => paint(g, CIRC(17, yy, 7), '#FFFFFF', null, null, 4, C.inl));
     if (o.hold !== 'tablet') { paint(g, RR(78, 290, 66, 60, 8), null, null, null, 5, C.inl); line(g, 97, 270, 97, 308, col, 9);
@@ -129,9 +129,11 @@ function bust(g, o) {
     g.strokeStyle = hhl; g.globalAlpha = 0.5; g.lineWidth = 5; cs.forEach((c) => { g.beginPath(); g.arc(c[0], c[1], 22, Math.PI * 1.1, Math.PI * 1.7); g.stroke(); });
   } else { g.save(); g.scale(L.wx, 1); paint(g, hairTeen(), hair, hsh, [-114, -132, 228, 132], 7); g.restore(); }
   g.restore();
+  if (o.casti) Acc.mare(g, 'casti', { col: C.verde, dx, par: lk });
+  if (L.acc) Acc.mare(g, L.acc, { col, dx, par: lk, t: o.t || 0 });
   if (o.eeg) [[-60, -110], [0, -128], [60, -110]].forEach(([ax, ay]) => paint(g, CIRC(ax, ay, 12), '#FFFFFF', null, null, 5, C.inl));
   // ---- mâini și obiecte
-  const sd = o.side || 1, slv = pat ? col : '#FFFFFF';
+  const sd = o.side || 1, slv = pat ? col : hal;
   if (o.hold === 'tablet') {
     const t = turn >= 0 ? 1 : -1;
     g.save(); g.translate(t * 82, 326); g.rotate(t * 0.13);

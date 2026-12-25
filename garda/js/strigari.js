@@ -14,8 +14,8 @@ const Strigari = (() => {
     else out.push({ scurt: 'Vin!', text: 'Vin!' });
     // 2 · cine ia pacientul care așteaptă
     let best = null;
-    S.pac.forEach((q) => { if ((q.st !== 'asteapta' && q.st !== 'vine') || q.doc != null) return; const b = g.paturi[q.pat], d = Math.hypot(P.x - b.sx, P.y - b.sy); if (!best || d < best.d) best = { d, pat: q.pat }; });
-    out.push(best ? { scurt: 'Iau eu patul ' + (best.pat + 1), text: 'Iau eu patul ' + (best.pat + 1) + '!' } : { scurt: 'Iau eu următorul', text: 'Iau eu următorul pacient!' });
+    S.pac.forEach((q) => { if ((q.st !== 'asteapta' && q.st !== 'vine') || q.doc != null) return; const b = g.paturi[q.pat], d = Math.hypot(P.x - b.sx, P.y - b.sy); if (!best || d < best.d) best = { d, pat: q.pat, lab: q.lab }; });
+    out.push(best && best.lab ? { scurt: 'Iau eu lama', text: 'Iau eu lama de la laborator!' } : best ? { scurt: 'Iau eu patul ' + (best.pat + 1), text: 'Iau eu patul ' + (best.pat + 1) + '!' } : { scurt: 'Iau eu următorul', text: 'Iau eu următorul pacient!' });
     // 3 · aparatul (dacă sunt în consult și proba îl așteaptă, se face și cererea propriu-zisă)
     const cuProba = (q, numaiAMea) => q.st === 'asteapta' && Object.values(q.probe).some((p) => p.st === 'cer' && (!numaiAMea || p.de === eu));
     const q = S.pac.find((x) => cuProba(x, true)) || S.pac.find((x) => cuProba(x, false));

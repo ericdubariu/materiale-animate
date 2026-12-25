@@ -5,7 +5,8 @@
    În doi: GAZDA rulează simularea și trimite starea; OASPETELE își trimite rapoartele și desenează ce primește (js/session.js).
    Cine e în cameră și cum se ține legătura e în js/camera.js; aici se leagă mesajele de joc de sesiune și de ecrane. */
 (async function () {
-  const VER = 'p3c';
+  const VER = 'p4a';
+  const STAGIAR = { piele: '#FFD2A8', par: '#C96A2B', hs: 'cret', fh: '', acc: 'ochelari', halat: '#BDF5D3' };
   const $ = (s) => document.querySelector(s);
   const canvas = $('#c'), g = canvas.getContext('2d'), scenaEl = $('#scena');
   const Q = new URLSearchParams(location.search);
@@ -49,7 +50,14 @@
   // nivelul unei ture; când cei doi jucători sunt amândoi oameni, peste el se pun câmpurile din `in_doi`
   function nivelPentru(nv, doi, cazuri) {
     const d = doi && nv.in_doi ? nv.in_doi : null, n = Object.assign({}, nv, d || {}, { cazuri });
-    if (d && d.pacienti) n.pacienti = Object.assign({}, nv.pacienti, d.pacienti);
+    n.pacienti = Object.assign({}, nv.pacienti, (d && d.pacienti) || {});
+    // lamele vin numai dacă s-a ales Histologie; la nivelurile fără laborator în centru vin câteva; dacă s-a ales doar Histologie, ele sunt toată tura
+    const nL = cazuri.filter((id) => Sim.felCaz(ctx.cazuri[id]) === 'lama').length, nP = cazuri.length - nL, areLab = !!niv.harti[nv.harta].laborator;
+    if (!nL || !areLab) n.lame = undefined;
+    else if (!nP) { n.lame = { total: n.infinit ? 9999 : n.pacienti.total, prima_s: 1.5, pauza_s: n.infinit ? 3 : 4, rabdare_s: 100 }; n.pacienti.total = 0; }
+    else if (!n.lame && nv.nr > 1) n.lame = { total: doi ? 3 : 2, prima_s: 35, pauza_s: 50, rabdare_s: 110 };
+    // pragurile de stele sunt socotite pentru câți vin de obicei; dacă din ce s-a ales vin mai puțini (sau și lame), se potrivesc
+    if (n.stele && n.stele.length && !n.infinit) { const L0 = (d && d.lame) || nv.lame, P0 = ((d && d.pacienti) || {}).total || nv.pacienti.total, r = (n.pacienti.total + (n.lame ? n.lame.total : 0)) / (P0 + (L0 ? L0.total : 0)), k = r > 1 ? 1 + (r - 1) * 0.6 : r; if (k !== 1) n.stele = n.stele.map((x) => Math.round(x * k / 50) * 50); }
     return n;
   }
   // culorile celor doi: a gazdei rămâne; a colegului se mută pe următoarea din paletă dacă ar fi aceeași
@@ -72,8 +80,11 @@
   $('#b-acasa').addEventListener('click', acasa);
   $('#b-continua').addEventListener('click', () => punePauza(false)); $('#b-paraseste').addEventListener('click', ieseDinTura);
   $('#b-pauza').addEventListener('click', (e) => { punePauza(true); e.currentTarget.blur(); });
-  const bsn = $('#b-sunet'); Sfx.mut = salvat.sunet === false; bsn.classList.toggle('mut', Sfx.mut);
-  bsn.addEventListener('click', () => { Sfx.mut = !Sfx.mut; salvat.sunet = !Sfx.mut; salveaza(); bsn.classList.toggle('mut', Sfx.mut); Sfx.porneste(); bsn.blur(); });
+  // sunetul: muzică și efecte → doar efecte → nimic
+  const bsn = $('#b-sunet'), SUN = ['Muzică și sunete', 'Doar sunete, fără muzică', 'Fără sunet'];
+  Sfx.treapta = salvat.sunet === false ? 2 : salvat.sunet === 'efecte' ? 1 : 0;
+  const arataSunet = () => { bsn.dataset.t = Sfx.treapta; bsn.title = bsn.ariaLabel = SUN[Sfx.treapta]; }; arataSunet();
+  bsn.addEventListener('click', () => { Sfx.treapta = (Sfx.treapta + 1) % 3; salvat.sunet = [true, 'efecte', false][Sfx.treapta]; salveaza(); arataSunet(); Sfx.porneste(); if (Sfx.treapta < 2) Sfx.cant('clic'); anunt(SUN[Sfx.treapta], 1600); bsn.blur(); });
   document.addEventListener('visibilitychange', () => { if (Camera.rol === 'gazda' && Camera.legat && mod === 'joc') Camera.trimite({ t: 'ascuns', on: document.hidden }); });
 
   /* ---------- ecranul de start ---------- */
@@ -146,10 +157,11 @@
     const gazda = Camera.rol === 'gazda', c = gazda && Camera.legat ? Camera.coleg : null, p = Personaj.profil(), cc = culori(p.col, c ? c.col : null);
     // tura pornește cu cazurile alese și cu listele care țin de LP-urile alese (ctx e același obiect pe care îl citesc Consult și Sesiune)
     inDoi = !!c; ctx.nivel = nivelPentru(nivel, inDoi, alese); ctx.harta = niv.harti[nivel.harta];
-    ctx.liste = Object.assign({}, liste, { liste: fortat.length ? liste.liste : Alegere.listeFiltrate() });
+    ctx.liste = Object.assign({}, liste, { liste: fortat.length ? Alegere.listeIntregi() : Alegere.listeFiltrate() });
     Sfx.porneste(); Input.golește(); pauza = null; vreaIar = false; colegVreaIar = false; turaNr = Math.max(turaNr + 1, Date.now());       // numărul turei nu se repetă nici după o reîncărcare a paginii gazdei
     const jucatori = [{ nume: p.nume, col: cc[0], chip: p.look }, c ? { nume: c.nume, col: cc[1], chip: c.look } : { nume: '', col: cc[1], chip: Look.eCa(p.look, 'lateral') ? 'ondulat' : 'lateral', bot: true }];
     const boti = []; if (!c) boti.push(Bot.coleg(1)); if (demo) boti.push(Bot.doctor(0));
+    if (ctx.nivel.stagiar) { jucatori.push({ nume: 'STAGIARUL', col: ['#00E676', '#FF4FA3', '#B14DFF'].find((x) => x !== cc[0] && x !== cc[1]), chip: STAGIAR, bot: true, stagiar: true }); boti.push(Bot.stagiar(2)); }
     eu = 0; Consult.eu = 0;
     S = Sesiune.porneste(ctx, { seed: (Date.now() % 2147483647) | 0, jucatori, boti, retea: gazda, departe: c ? [1] : [], tura: turaNr });
     if (gazda && Camera.legat) trimiteStart();
@@ -163,7 +175,7 @@
   function startOaspete(m) {
     const nv = niv.niveluri.find((n) => n.id === m.nivel) || nivel, reluare = m.tura === turaO && Sesiune.rol === 'oaspete' && !!Sesiune.S;
     inDoi = !!m.doi; ctx.nivel = nivelPentru(nv, inDoi, (m.cazuri || []).filter((id) => ctx.cazuri[id])); ctx.harta = niv.harti[nv.harta];
-    ctx.liste = Object.assign({}, liste, { liste: m.toate ? liste.liste : Alegere.pentru(m.sel).liste });
+    ctx.liste = Object.assign({}, liste, { liste: m.toate ? Alegere.listeIntregi() : Alegere.pentru(m.sel).liste });
     eu = 1; Consult.eu = 1;
     if (reluare) { Sesiune.cineE(m.juc); Sesiune.deLaGazda(); }                 // aceeași tură, după o legătură căzută: starea rămâne, se pune la zi
     else { Sesiune.oaspete(ctx, { pid: 1, juc: m.juc || [] }); S = null; Input.golește(); }
@@ -296,7 +308,14 @@
   /* ---------- un cadru ---------- */
   // sunetele celuilalt jucător care doar ar încurca (intratul lui în consult, ce ia el în mână) nu se cântă
   const suna = (e) => !(e.by != null && e.by !== eu && (e.t === 'consult' || e.t === 'iesit' || e.t === 'luat' || e.t === 'apucat'));
-  function peEv(e) { const T = acum(); Ward.eveniment(e, T); Consult.eveniment(e, S, T); if (suna(e)) Sfx.cant(e.t); if (e.t === 'final' && Sesiune.rol !== 'oaspete') arataFinal(); }
+  function peEv(e) { const T = acum(); Ward.eveniment(e, T); Consult.eveniment(e, S, T); if (suna(e)) Sfx.cant(e.t, e); if (e.t === 'final' && Sesiune.rol !== 'oaspete') arataFinal(); }
+  // muzica după ce se întâmplă pe secție; un ticăit când cronometrul unei urgențe e pe terminate
+  let ticUrm = 0;
+  function sunetul(T) {
+    const j = mod === 'joc' && Vz, cr = j ? Vz.pac.filter((q) => q.crono && q.st === 'asteapta').reduce((m, q) => Math.min(m, q.rab), 1) : 1;
+    Sfx.stare({ ecran: mod === 'joc' ? 'joc' : mod, pauza: !!pauza, consult: !!j && Consult.deschis, pana: !!j && !Sim.curentOn(Vz), noapte: !!j && Sim.intuneric(Vz, ctx) > 0.5, grabit: !!j && ((!ctx.nivel.infinit && Vz.ramas < 40) || cr < 0.35) });
+    if (cr < 0.35 && !pauza && T > ticUrm) { ticUrm = T + (cr < 0.15 ? 0.28 : 0.55); Sfx.cant('tic'); }
+  }
   const bAct = $('#b-act'), bAr = $('#b-arunca'); let etich = '', pingVazut = null;
   function cadru(ts) {
     const T = ts / 1000, dt = Math.min(0.1, Math.max(0, T - tPrev)); tPrev = T;
@@ -325,6 +344,7 @@
       }
     }
     if (Personaj.deschis) Personaj.cadru(T);
+    sunetul(T);
     if (mod === 'start' && Camera.rol && Camera.ping !== pingVazut) { pingVazut = Camera.ping; const e = document.querySelector('.cam-ping'); if (e && pingVazut != null) e.textContent = Math.round(pingVazut) + ' ms'; }
     requestAnimationFrame(cadru);
   }

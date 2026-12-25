@@ -5569,6 +5569,1022 @@
      "După slide 2, miorelaxantele sunt în LP, dar nu în tematica OSPE."
     ]
    }
+  },
+  {
+   "id": "lama-tesut-cartilaginos-hialin",
+   "materii": [
+    "histo"
+   ],
+   "lp": [
+    "histo-lp01"
+   ],
+   "niv": {
+    "histo-lp01": [
+     "cartilaj"
+    ]
+   },
+   "fel": "lama",
+   "surse": [
+    {
+     "deck": "histo-lp01",
+     "slide": 14,
+     "statie": "cartilaj",
+     "citat": "țesut cartilaginos hialin, trahee, colorație hematoxilină-eozină",
+     "ce": "răspunsul: prima noțiune a stației (eliminatorie), țesutul sau organul + colorația; raportul: toate noțiunile stației, cuvânt cu cuvânt (se văd pe site după ce termini stația)"
+    }
+   ],
+   "pacient": {
+    "cine": "lama",
+    "replica": null
+   },
+   "semne": [],
+   "probe": {},
+   "lama": {
+    "poze": [
+     {
+      "ob": "mic",
+      "src": "lp/histo-lp01-nivele/img/trah.jpg"
+     },
+     {
+      "ob": "mare",
+      "src": "lp/histo-lp01-nivele/img/carm.jpg"
+     }
+    ]
+   },
+   "rezolvare": {
+    "tip": "lama",
+    "corect": [
+     "țesut cartilaginos hialin, trahee"
+    ],
+    "colorant": [
+     "hematoxilină-eozină"
+    ],
+    "acceptat": {},
+    "urmari": {}
+   },
+   "raport": [
+    "țesut cartilaginos hialin, trahee, colorație hematoxilină-eozină",
+    "peretele traheei: mucoasa, submucoasa, cartilajul hialin în tunica mijlocie, adventiția",
+    "substanța fundamentală a cartilajului la obiectivul mic: omogenă, palid albăstruie, cu condrocite izolate sau în grup",
+    "pericondrul: la periferia cartilajului, de o parte și de cealaltă, îl învelește",
+    "pericondrul extern, fibro-vascular: fibre de colagen, puține fibrocite, vase sangvine",
+    "pericondrul intern, celular: condroblaste, care sintetizează matricea extracelulară; de la pericondru la cartilaj trecerea e treptată, fără limită precisă",
+    "condroblastele: lenticulare, paralele cu suprafața cartilajului, citoplasmă bazofilă, nucleu ovalar alungit, eucrom",
+    "condroblaste: celule în activitate, care produc cartilajul; condrocite: celule în repaus",
+    "substanța fundamentală a cartilajului la obiectivul mare: abundentă, neomogenă, palid bazofilă; fibrele de colagen nu se disting, sunt foarte fine",
+    "condrocitele: în condroplaste, rotunde sau ovalare (poligonale în grup), citoplasmă bazofilă, nucleu rotund sau ovalar, hipercrom",
+    "grupurile izogene: 3–8 celule, axiale (una peste alta) sau coronare (în inel)",
+    "matricea teritorială, în jurul condrocitelor izolate și al grupurilor, mai intens bazofilă; cea interteritorială, între grupuri, mai palidă",
+    "lama de comparat cu cartilajul hialin: osul spongios, colorat cu hematoxilină-eozină",
+    "asemănarea dintre cartilaj și os spongios: ambele sunt țesut conjunctiv cu celule în lacune (condroplaste / osteoplaste), colorație hematoxilină-eozină",
+    "diferența de substanță fundamentală: cartilaj semidură, palid bazofilă; os spongios demineralizată, eozinofilă, lamelară",
+    "diferența de celule: cartilaj, condrocite izolate sau în grupuri izogene; os, osteocite turtite, osteoblaste, osteoclaste",
+    "diferența de organizare: cartilaj cu pericondru; os spongios cu travee și areole cu măduvă roșie"
+   ],
+   "raport_g": [
+    "Recunoașterea",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "DD",
+    "DD",
+    "DD",
+    "DD",
+    "DD"
+   ],
+   "gata": true,
+   "verificat": {
+    "cand": "26.12.2026",
+    "cum": "scos cu script din stația nivelului (deck verificat la publicare); scriptul confirmă răspunsul pe prima noțiune, pozele pe slide-urile nivelului"
+   }
+  },
+  {
+   "id": "lama-tesut-osos-haversian-compact",
+   "materii": [
+    "histo"
+   ],
+   "lp": [
+    "histo-lp01"
+   ],
+   "niv": {
+    "histo-lp01": [
+     "compact"
+    ]
+   },
+   "fel": "lama",
+   "surse": [
+    {
+     "deck": "histo-lp01",
+     "slide": 22,
+     "statie": "compact",
+     "citat": "țesut osos haversian compact, os uscat și șlefuit",
+     "ce": "răspunsul: prima noțiune a stației (eliminatorie), țesutul sau organul + colorația; raportul: toate noțiunile stației, cuvânt cu cuvânt (se văd pe site după ce termini stația)"
+    }
+   ],
+   "pacient": {
+    "cine": "lama",
+    "replica": null
+   },
+   "semne": [],
+   "probe": {},
+   "lama": {
+    "poze": [
+     {
+      "ob": "mic",
+      "src": "lp/histo-lp01-nivele/img/osc.jpg"
+     },
+     {
+      "ob": "mare",
+      "src": "lp/histo-lp01-nivele/img/osp.jpg"
+     }
+    ]
+   },
+   "rezolvare": {
+    "tip": "lama",
+    "corect": [
+     "țesut osos haversian compact"
+    ],
+    "colorant": [
+     "os uscat și șlefuit"
+    ],
+    "acceptat": {},
+    "urmari": {}
+   },
+   "raport": [
+    "țesut osos haversian compact, os uscat și șlefuit",
+    "osul compact e format din sisteme haversiene (osteoane) și interhaversiene",
+    "preparatul uscat și șlefuit de os compact arată componenta minerală a osului",
+    "osteonul: în centru, canalul Havers, un spațiu rotund, negru",
+    "osteonul: 8–15 lamele osoase concentrice în jurul canalului Havers",
+    "canalele Volkmann: diametru mare, oblice sau transversale, negre; leagă canalele haversiene și nu au lamele în jur",
+    "sistemele interhaversiene: lamele arcuate, cu osteoplaste, care leagă osteoanele",
+    "osteoplastele: lacune lenticulare negre, săpate în substanța fundamentală, pe marginea lamelelor",
+    "canaliculele osteoplastelor: lungi, subțiri, ramificate, negre, în toate sensurile: aspect de păianjen",
+    "prin canalicule, osteoplastele vecine comunică între ele",
+    "lama de comparat cu osul compact: osul spongios, colorat cu hematoxilină-eozină",
+    "asemănarea dintre osul compact și cel spongios: ambele sunt os haversian, cu lamele osoase",
+    "diferența de preparat: compactul e uscat și șlefuit, se vede doar componenta minerală; spongiosul e decalcifiat și colorat, cu celule",
+    "diferența de arhitectură: compactul are osteoane; spongiosul are travee neregulate",
+    "diferența din goluri: compactul are canale și osteoplaste negre; spongiosul are areole cu măduvă roșie"
+   ],
+   "raport_g": [
+    "Recunoașterea",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "DD",
+    "DD",
+    "DD",
+    "DD",
+    "DD"
+   ],
+   "gata": true,
+   "verificat": {
+    "cand": "26.12.2026",
+    "cum": "scos cu script din stația nivelului (deck verificat la publicare); scriptul confirmă răspunsul pe prima noțiune, pozele pe slide-urile nivelului"
+   }
+  },
+  {
+   "id": "lama-tesut-osos-spongios",
+   "materii": [
+    "histo"
+   ],
+   "lp": [
+    "histo-lp01"
+   ],
+   "niv": {
+    "histo-lp01": [
+     "spongios"
+    ]
+   },
+   "fel": "lama",
+   "surse": [
+    {
+     "deck": "histo-lp01",
+     "slide": 32,
+     "statie": "spongios",
+     "citat": "țesut osos spongios, colorație hematoxilină-eozină",
+     "ce": "răspunsul: prima noțiune a stației (eliminatorie), țesutul sau organul + colorația; raportul: toate noțiunile stației, cuvânt cu cuvânt (se văd pe site după ce termini stația)"
+    }
+   ],
+   "pacient": {
+    "cine": "lama",
+    "replica": null
+   },
+   "semne": [],
+   "probe": {},
+   "lama": {
+    "poze": [
+     {
+      "ob": "mic",
+      "src": "lp/histo-lp01-nivele/img/spg2.jpg"
+     },
+     {
+      "ob": "mare",
+      "src": "lp/histo-lp01-nivele/img/spgm.jpg"
+     }
+    ]
+   },
+   "rezolvare": {
+    "tip": "lama",
+    "corect": [
+     "țesut osos spongios"
+    ],
+    "colorant": [
+     "hematoxilină-eozină"
+    ],
+    "acceptat": {},
+    "urmari": {}
+   },
+   "raport": [
+    "țesut osos spongios, colorație hematoxilină-eozină",
+    "preparatul de os spongios e obținut prin decalcifiere: se vede componenta organică",
+    "traveele osoase: de lungimi variabile, de obicei scurte, cu orientare neregulată",
+    "areolele, cavitățile dintre travee: conțin măduvă roșie hematogenă",
+    "aspectul de ansamblu al osului spongios: buretos, domină spațiile medulare, osul e mai redus",
+    "substanța fundamentală a traveelor: demineralizată, eozinofilă, cu aspect lamelar",
+    "osteocitele: în osteoplaste, turtite, lenticulare, puțină citoplasmă eozinofilă, nuclei hipercromi, ovalari",
+    "osteoblastele: pe marginea traveelor, în șiraguri",
+    "osteoblastele: cuboidale, ovalare sau triunghiulare, nuclei ovalari eucromi, citoplasmă bazofilă abundentă",
+    "osteoclastele: puține, doar în zonele de remodelare, pe marginea areolelor, lipite de travee",
+    "osteoclastele: celule gigante, multinucleate, citoplasmă acidofilă, mulți nuclei hipocromi",
+    "lacuna Howship: zona de contact dintre osteoclast și travee, de resorbție osoasă, mai palidă",
+    "lama de comparat cu osul spongios: osul compact, uscat și șlefuit",
+    "asemănarea dintre osul spongios și cel compact: ambele sunt os haversian, cu lamele osoase",
+    "diferența de preparat: spongiosul e decalcifiat și colorat, cu celule; compactul e uscat și șlefuit, se vede doar componenta minerală",
+    "diferența de arhitectură: spongiosul are travee neregulate; compactul are osteoane",
+    "diferența din goluri: spongiosul are areole cu măduvă roșie; compactul are canale și osteoplaste negre"
+   ],
+   "raport_g": [
+    "Recunoașterea",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "DD",
+    "DD",
+    "DD",
+    "DD",
+    "DD"
+   ],
+   "gata": true,
+   "verificat": {
+    "cand": "26.12.2026",
+    "cum": "scos cu script din stația nivelului (deck verificat la publicare); scriptul confirmă răspunsul pe prima noțiune, pozele pe slide-urile nivelului"
+   }
+  },
+  {
+   "id": "lama-neuron-piramidal-he",
+   "materii": [
+    "histo"
+   ],
+   "lp": [
+    "histo-lp02"
+   ],
+   "niv": {
+    "histo-lp02": [
+     "piramidal-he"
+    ]
+   },
+   "fel": "lama",
+   "surse": [
+    {
+     "deck": "histo-lp02",
+     "slide": 12,
+     "statie": "piramidal-he",
+     "citat": "neuron piramidal, scoarța cerebrală (în tematică: creier), colorație hematoxilină-eozină",
+     "ce": "răspunsul: prima noțiune a stației (eliminatorie), țesutul sau organul + colorația; raportul: toate noțiunile stației, cuvânt cu cuvânt (se văd pe site după ce termini stația)"
+    }
+   ],
+   "pacient": {
+    "cine": "lama",
+    "replica": null
+   },
+   "semne": [],
+   "probe": {},
+   "lama": {
+    "poze": [
+     {
+      "ob": "mic",
+      "src": "lp/histo-lp02-nivele/img/scoarta.jpg"
+     },
+     {
+      "ob": "mare",
+      "src": "lp/histo-lp02-nivele/img/hepir.jpg"
+     }
+    ]
+   },
+   "rezolvare": {
+    "tip": "lama",
+    "corect": [
+     "neuron piramidal, scoarța cerebrală"
+    ],
+    "colorant": [
+     "hematoxilină-eozină"
+    ],
+    "acceptat": {},
+    "urmari": {}
+   },
+   "raport": [
+    "neuron piramidal, scoarța cerebrală (în tematică: creier), colorație hematoxilină-eozină",
+    "la ob. mic, la suprafață, meningele: arahnoida",
+    "la ob. mic, meningele: pia mater",
+    "la ob. mic, sub meninge: scoarța cerebrală",
+    "la ob. mic identifici celula piramidală din scoarța cerebrală",
+    "pericarionul: formă triunghiulară, citoplasmă eozinofilă",
+    "nucleul neuronului în HE: rotund",
+    "dendritele: din vârfurile triunghiului, una sau mai multe, bogat ramificate (arbore dendritic)",
+    "axonul: unul, din mijlocul bazei",
+    "orientarea celulei: vârful spre suprafața scoarței, baza spre profunzimea ei",
+    "lama de comparat cu neuronul în HE: neuronul piramidal din scoarța cerebrală, în impregnație argentică (în tematică: impregnație Golgi)",
+    "asemănarea HE – impregnație: aceeași celulă, cu pericarion triunghiular, vârful spre suprafață",
+    "diferența de citoplasmă: HE eozinofilă; în impregnație, neagră",
+    "diferența de nucleu: HE rotund, vizibil; în impregnație, celula toată neagră",
+    "diferența de prelungiri: HE necolorate în negru; în impregnație, negre, ca și celula"
+   ],
+   "raport_g": [
+    "Recunoașterea",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "DD",
+    "DD",
+    "DD",
+    "DD",
+    "DD"
+   ],
+   "gata": true,
+   "verificat": {
+    "cand": "26.12.2026",
+    "cum": "scos cu script din stația nivelului (deck verificat la publicare); scriptul confirmă răspunsul pe prima noțiune, pozele pe slide-urile nivelului"
+   }
+  },
+  {
+   "id": "lama-neuron-piramidal-argint",
+   "materii": [
+    "histo"
+   ],
+   "lp": [
+    "histo-lp02"
+   ],
+   "niv": {
+    "histo-lp02": [
+     "piramidal-golgi"
+    ]
+   },
+   "fel": "lama",
+   "surse": [
+    {
+     "deck": "histo-lp02",
+     "slide": 21,
+     "statie": "piramidal-golgi",
+     "citat": "neuron piramidal, scoarța cerebrală (în tematică: creier), impregnație argentică (în tematică: impregnație Golgi)",
+     "ce": "răspunsul: prima noțiune a stației (eliminatorie), țesutul sau organul + colorația; raportul: toate noțiunile stației, cuvânt cu cuvânt (se văd pe site după ce termini stația)"
+    }
+   ],
+   "pacient": {
+    "cine": "lama",
+    "replica": null
+   },
+   "semne": [],
+   "probe": {},
+   "lama": {
+    "poze": [
+     {
+      "ob": "mic",
+      "src": "lp/histo-lp02-nivele/img/ag1.jpg"
+     },
+     {
+      "ob": "mare",
+      "src": "lp/histo-lp02-nivele/img/golgi.jpg"
+     }
+    ]
+   },
+   "rezolvare": {
+    "tip": "lama",
+    "corect": [
+     "neuron piramidal, scoarța cerebrală"
+    ],
+    "colorant": [
+     "impregnație argentică"
+    ],
+    "acceptat": {},
+    "urmari": {}
+   },
+   "raport": [
+    "neuron piramidal, scoarța cerebrală (în tematică: creier), impregnație argentică (în tematică: impregnație Golgi)",
+    "impregnația argentică colorează atât celula, cât și prelungirile ei, în negru",
+    "orientarea: vârful spre suprafața scoarței, baza spre profunzime",
+    "pericarionul la ob. mare: formă triunghiulară",
+    "dendrita din vârf: pleacă din vârful îndreptat spre suprafață, bogat ramificată (arbore dendritic)",
+    "dendrite și din colțurile bazei, bogat ramificate",
+    "axonul: un singur axon, din mijlocul bazei",
+    "lama de comparat cu neuronul în impregnație: astrocitul protoplasmatic din scoarța cerebrală, în impregnație argentică",
+    "asemănarea neuron – astrocit: impregnație argentică, celule negre cu prelungiri",
+    "diferența de corp celular: neuron, pericarion triunghiular; astrocit, corp foarte mic",
+    "diferența de prelungiri: neuron, dendrite din vârfuri și un singur axon; astrocit, foarte multe, scurte, groase, uneori cu asperități",
+    "diferența de așezare: neuron, vârful spre suprafața scoarței; astrocit, în jurul neuronilor piramidali"
+   ],
+   "raport_g": [
+    "Recunoașterea",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "DD",
+    "DD",
+    "DD",
+    "DD",
+    "DD"
+   ],
+   "gata": true,
+   "verificat": {
+    "cand": "26.12.2026",
+    "cum": "scos cu script din stația nivelului (deck verificat la publicare); scriptul confirmă răspunsul pe prima noțiune, pozele pe slide-urile nivelului"
+   }
+  },
+  {
+   "id": "lama-astrocit-protoplasmatic",
+   "materii": [
+    "histo"
+   ],
+   "lp": [
+    "histo-lp02"
+   ],
+   "niv": {
+    "histo-lp02": [
+     "astrocit"
+    ]
+   },
+   "fel": "lama",
+   "surse": [
+    {
+     "deck": "histo-lp02",
+     "slide": 30,
+     "statie": "astrocit",
+     "citat": "astrocit protoplasmatic, scoarța cerebrală (în tematică: creier), impregnație argentică (în tematică: impregnație Golgi)",
+     "ce": "răspunsul: prima noțiune a stației (eliminatorie), țesutul sau organul + colorația; raportul: toate noțiunile stației, cuvânt cu cuvânt (se văd pe site după ce termini stația)"
+    }
+   ],
+   "pacient": {
+    "cine": "lama",
+    "replica": null
+   },
+   "semne": [],
+   "probe": {},
+   "lama": {
+    "poze": [
+     {
+      "ob": "mic",
+      "src": "lp/histo-lp02-nivele/img/astro.jpg"
+     },
+     {
+      "ob": "mare",
+      "src": "lp/histo-lp02-nivele/img/astro2.jpg"
+     }
+    ]
+   },
+   "rezolvare": {
+    "tip": "lama",
+    "corect": [
+     "astrocit protoplasmatic, scoarța cerebrală"
+    ],
+    "colorant": [
+     "impregnație argentică"
+    ],
+    "acceptat": {},
+    "urmari": {}
+   },
+   "raport": [
+    "astrocit protoplasmatic, scoarța cerebrală (în tematică: creier), impregnație argentică (în tematică: impregnație Golgi)",
+    "celulele gliale se pun în evidență prin impregnații cu săruri de argint sau aur",
+    "impregnație argentică: celulele apar colorate în negru",
+    "astrocitul protoplasmatic îl cauți în jurul neuronilor piramidali din scoarța cerebrală",
+    "corpul celular al astrocitului: foarte mic",
+    "prelungirile astrocitului: foarte multe",
+    "prelungirile astrocitului: scurte, groase și bogat ramificate",
+    "aspectul astrocitului: stea de mare",
+    "uneori, asperități pe suprafața prelungirilor",
+    "astrocitul protoplasmatic stă în substanța cenușie (cel fibros, în substanța albă)",
+    "lama de comparat cu astrocitul: neuronul piramidal din scoarța cerebrală, în impregnație argentică (în tematică: impregnație Golgi)",
+    "asemănarea astrocit – neuron: impregnație argentică, celule negre cu prelungiri",
+    "diferența de corp celular: astrocit, corp foarte mic; neuron, pericarion triunghiular",
+    "diferența de prelungiri: astrocit, foarte multe, scurte, groase; neuron, dendrite din vârfuri și un singur axon",
+    "diferența de așezare: astrocit, în jurul neuronilor piramidali; neuron, vârful spre suprafața scoarței"
+   ],
+   "raport_g": [
+    "Recunoașterea",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "DD",
+    "DD",
+    "DD",
+    "DD",
+    "DD"
+   ],
+   "gata": true,
+   "verificat": {
+    "cand": "26.12.2026",
+    "cum": "scos cu script din stația nivelului (deck verificat la publicare); scriptul confirmă răspunsul pe prima noțiune, pozele pe slide-urile nivelului"
+   }
+  },
+  {
+   "id": "lama-maduva-spinarii",
+   "materii": [
+    "histo"
+   ],
+   "lp": [
+    "histo-lp03"
+   ],
+   "niv": {
+    "histo-lp03": [
+     "maduva"
+    ]
+   },
+   "fel": "lama",
+   "surse": [
+    {
+     "deck": "histo-lp03",
+     "slide": 18,
+     "statie": "maduva",
+     "citat": "măduva spinării, secțiune transversală, colorație HE",
+     "ce": "răspunsul: prima noțiune a stației (eliminatorie), țesutul sau organul + colorația; raportul: toate noțiunile stației, cuvânt cu cuvânt (se văd pe site după ce termini stația)"
+    }
+   ],
+   "pacient": {
+    "cine": "lama",
+    "replica": null
+   },
+   "semne": [],
+   "probe": {},
+   "lama": {
+    "poze": [
+     {
+      "ob": "mic",
+      "src": "lp/histo-lp03-nivele/img/md1.jpg"
+     },
+     {
+      "ob": "mare",
+      "src": "lp/histo-lp03-nivele/img/md5.jpg"
+     }
+    ]
+   },
+   "rezolvare": {
+    "tip": "lama",
+    "corect": [
+     "măduva spinării"
+    ],
+    "colorant": [
+     "hematoxilină-eozină"
+    ],
+    "acceptat": {},
+    "urmari": {}
+   },
+   "raport": [
+    "măduva spinării, secțiune transversală, colorație HE",
+    "canalul ependimar, situat central",
+    "substanța cenușie în forma literei H, în jurul canalului",
+    "substanța albă la exterior, acoperită de meninge",
+    "în cenușie: neuroni multipolari mari în coarnele anterioare, mai mici în cele posterioare",
+    "nuclei mici, hipercromi (celule gliale, neuroni de asociație) și o masă eozinofilă fibrilară, din prelungirile celulelor nervoase",
+    "neuronii: mari, stelați, cu citoplasmă bogată, eozinofilă",
+    "nucleu rotund, central, veziculos, bine nucleolat",
+    "canalul ependimar, în comisura cenușie: un rând de celule ependimare înalte, prismatice",
+    "celulele ependimare: dispoziție pseudoepitelială, fără membrană bazală",
+    "nucleu ovalar, cu cromatina grunjoasă, spre cenușie; microvilozități la polul apical",
+    "fibre mielinice: filamentul axial, ca punct central eozinofil",
+    "teaca de mielină: spațiu inelar, incolor; celula glială: lamă subțire, circulară, de citoplasmă + nucleu hipercrom",
+    "lama de comparat: cerebel, HE",
+    "asemănarea: ambele au substanță cenușie și substanță albă",
+    "diferența 1: cenușia în interior, în H vs. la exterior",
+    "diferența 2: coarne + canal ependimar vs. 3 straturi",
+    "diferența 3: neuroni multipolari stelați vs. celule Purkinje în pară"
+   ],
+   "raport_g": [
+    "Recunoașterea",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "DD",
+    "DD",
+    "DD",
+    "DD",
+    "DD"
+   ],
+   "gata": true,
+   "verificat": {
+    "cand": "26.12.2026",
+    "cum": "scos cu script din stația nivelului (deck verificat la publicare); scriptul confirmă răspunsul pe prima noțiune, pozele pe slide-urile nivelului"
+   }
+  },
+  {
+   "id": "lama-cerebel",
+   "materii": [
+    "histo"
+   ],
+   "lp": [
+    "histo-lp03"
+   ],
+   "niv": {
+    "histo-lp03": [
+     "cerebel"
+    ]
+   },
+   "fel": "lama",
+   "surse": [
+    {
+     "deck": "histo-lp03",
+     "slide": 29,
+     "statie": "cerebel",
+     "citat": "cerebel, colorație HE",
+     "ce": "răspunsul: prima noțiune a stației (eliminatorie), țesutul sau organul + colorația; raportul: toate noțiunile stației, cuvânt cu cuvânt (se văd pe site după ce termini stația)"
+    }
+   ],
+   "pacient": {
+    "cine": "lama",
+    "replica": null
+   },
+   "semne": [],
+   "probe": {},
+   "lama": {
+    "poze": [
+     {
+      "ob": "mic",
+      "src": "lp/histo-lp03-nivele/img/cb1.jpg"
+     },
+     {
+      "ob": "mare",
+      "src": "lp/histo-lp03-nivele/img/cb3.jpg"
+     }
+    ]
+   },
+   "rezolvare": {
+    "tip": "lama",
+    "corect": [
+     "cerebel"
+    ],
+    "colorant": [
+     "hematoxilină-eozină"
+    ],
+    "acceptat": {},
+    "urmari": {}
+   },
+   "raport": [
+    "cerebel, colorație HE",
+    "substanța cenușie la exterior (scoarța), substanța albă în interior (arborele vieții)",
+    "cele 3 straturi: molecular, Purkinje, granular",
+    "stratul molecular, sub meninge: fibrilar (prelungirile neuronilor din straturile subiacente), cu puține celule stelate",
+    "celulele Purkinje: un singur rând, în formă de pară, cu baza spre stratul granular",
+    "1–3 dendrite groase din vârf, ramificate în stratul molecular; axonul din bază, descendent spre substanța albă",
+    "Purkinje: citoplasmă eozinofilă; nucleu mare, hipocrom, central",
+    "stratul granular, lângă substanța albă: cel mai gros; se văd doar nucleii (neuroni mici și celule gliale)",
+    "substanța albă: ax central fibrilar, fibre mielinice și amielinice",
+    "lama de comparat: măduva spinării, HE",
+    "asemănarea: ambele au substanță cenușie și substanță albă",
+    "diferența 1: cenușia la exterior vs. în interior, în H",
+    "diferența 2: 3 straturi vs. coarne + canal ependimar",
+    "diferența 3: Purkinje în pară vs. neuroni multipolari stelați"
+   ],
+   "raport_g": [
+    "Recunoașterea",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "DD",
+    "DD",
+    "DD",
+    "DD",
+    "DD"
+   ],
+   "gata": true,
+   "verificat": {
+    "cand": "26.12.2026",
+    "cum": "scos cu script din stația nivelului (deck verificat la publicare); scriptul confirmă răspunsul pe prima noțiune, pozele pe slide-urile nivelului"
+   }
+  },
+  {
+   "id": "lama-ganglion-vegetativ",
+   "materii": [
+    "histo"
+   ],
+   "lp": [
+    "histo-lp03"
+   ],
+   "niv": {
+    "histo-lp03": [
+     "ganglion"
+    ]
+   },
+   "fel": "lama",
+   "surse": [
+    {
+     "deck": "histo-lp03",
+     "slide": 38,
+     "statie": "ganglion",
+     "citat": "ganglion vegetativ, colorație HE",
+     "ce": "răspunsul: prima noțiune a stației (eliminatorie), țesutul sau organul + colorația; raportul: toate noțiunile stației, cuvânt cu cuvânt (se văd pe site după ce termini stația)"
+    }
+   ],
+   "pacient": {
+    "cine": "lama",
+    "replica": null
+   },
+   "semne": [],
+   "probe": {},
+   "lama": {
+    "poze": [
+     {
+      "ob": "mic",
+      "src": "lp/histo-lp03-nivele/img/gv1.jpg"
+     },
+     {
+      "ob": "mare",
+      "src": "lp/histo-lp03-nivele/img/gv2.jpg"
+     }
+    ]
+   },
+   "rezolvare": {
+    "tip": "lama",
+    "corect": [
+     "ganglion vegetativ"
+    ],
+    "colorant": [
+     "hematoxilină-eozină"
+    ],
+    "acceptat": {},
+    "urmari": {}
+   },
+   "raport": [
+    "ganglion vegetativ, colorație HE",
+    "face parte din sistemul nervos periferic",
+    "capsulă conjunctivă subțire, la periferie",
+    "neuroni dispuși dezordonat în tot ganglionul, fiecare cu o capsulă subțire proprie",
+    "printre neuroni: fibre nervoase amielinice",
+    "neuroni multipolari, de formă stelată, de talie mică",
+    "1–2 nuclei, situați excentric",
+    "rând incomplet de celule satelite + capsulă fibroasă foarte subțire",
+    "fibrele amielinice: fine filamente eozinofile, dispuse dezordonat",
+    "lipofuscină în citoplasma neuronilor",
+    "lama de comparat: măduva spinării, HE",
+    "asemănarea: ambele au neuroni multipolari, stelați",
+    "diferența 1: talie mică vs. talie mare, în coarnele anterioare",
+    "diferența 2: 1–2 nuclei excentrici vs. un nucleu rotund, central",
+    "diferența 3: celule satelite și capsulă vs. nuclei gliali și masă fibrilară"
+   ],
+   "raport_g": [
+    "Recunoașterea",
+    "Recunoașterea",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "DD",
+    "DD",
+    "DD",
+    "DD",
+    "DD"
+   ],
+   "gata": true,
+   "verificat": {
+    "cand": "26.12.2026",
+    "cum": "scos cu script din stația nivelului (deck verificat la publicare); scriptul confirmă răspunsul pe prima noțiune, pozele pe slide-urile nivelului"
+   }
+  },
+  {
+   "id": "lama-tesut-muscular-neted",
+   "materii": [
+    "histo"
+   ],
+   "lp": [
+    "histo-lp04"
+   ],
+   "niv": {
+    "histo-lp04": [
+     "neted"
+    ]
+   },
+   "fel": "lama",
+   "surse": [
+    {
+     "deck": "histo-lp04",
+     "slide": 16,
+     "statie": "neted",
+     "citat": "țesut muscular neted, jejun (în tematică: ileon), colorație HE",
+     "ce": "răspunsul: prima noțiune a stației (eliminatorie), țesutul sau organul + colorația; raportul: toate noțiunile stației, cuvânt cu cuvânt (se văd pe site după ce termini stația)"
+    }
+   ],
+   "pacient": {
+    "cine": "lama",
+    "replica": null
+   },
+   "semne": [],
+   "probe": {},
+   "lama": {
+    "poze": [
+     {
+      "ob": "mic",
+      "src": "lp/histo-lp04-nivele/img/jej1.jpg"
+     },
+     {
+      "ob": "mare",
+      "src": "lp/histo-lp04-nivele/img/jej2.jpg"
+     }
+    ]
+   },
+   "rezolvare": {
+    "tip": "lama",
+    "corect": [
+     "țesut muscular neted, jejun"
+    ],
+    "colorant": [
+     "hematoxilină-eozină"
+    ],
+    "acceptat": {},
+    "urmari": {}
+   },
+   "raport": [
+    "țesut muscular neted, jejun (în tematică: ileon), colorație HE",
+    "secțiune transversală prin jejun",
+    "cele patru tunici ale peretelui intestinal: mucoasa, submucoasa, musculara, seroasa",
+    "musculara: țesut muscular neted, în două straturi suprapuse",
+    "stratul intern: fibre circulare, secționate longitudinal (alungite, fusiforme)",
+    "stratul extern: fibre longitudinale, secționate transversal (rotunde sau ovalare), nucleu central, rotund",
+    "fibra: fusiformă, cu extremități efilate și centrul bombat",
+    "citoplasmă omogenă, eozinofilă",
+    "un singur nucleu, central, hipocrom, alungit, paralel cu axul celulei",
+    "în fascicul: extremitatea unei fibre la mijlocul fibrei vecine",
+    "lama de comparat: mușchi striat scheletal, HE, din limbă",
+    "asemănarea: ambele au fibre alungite, eozinofile, în fascicule",
+    "diferența 1: fibră fusiformă vs. în panglică",
+    "diferența 2: un singur nucleu, central vs. nuclei multipli, periferici, sub sarcolemă",
+    "diferența 3: citoplasmă omogenă vs. heterogenă, cu striații"
+   ],
+   "raport_g": [
+    "Recunoașterea",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "DD",
+    "DD",
+    "DD",
+    "DD",
+    "DD"
+   ],
+   "gata": true,
+   "verificat": {
+    "cand": "26.12.2026",
+    "cum": "scos cu script din stația nivelului (deck verificat la publicare); scriptul confirmă răspunsul pe prima noțiune, pozele pe slide-urile nivelului"
+   }
+  },
+  {
+   "id": "lama-tesut-muscular-striat-scheletal",
+   "materii": [
+    "histo"
+   ],
+   "lp": [
+    "histo-lp04"
+   ],
+   "niv": {
+    "histo-lp04": [
+     "striat"
+    ]
+   },
+   "fel": "lama",
+   "surse": [
+    {
+     "deck": "histo-lp04",
+     "slide": 32,
+     "statie": "striat",
+     "citat": "țesut muscular striat scheletal, limbă, colorație HE",
+     "ce": "răspunsul: prima noțiune a stației (eliminatorie), țesutul sau organul + colorația; raportul: toate noțiunile stației, cuvânt cu cuvânt (se văd pe site după ce termini stația)"
+    }
+   ],
+   "pacient": {
+    "cine": "lama",
+    "replica": null
+   },
+   "semne": [],
+   "probe": {},
+   "lama": {
+    "poze": [
+     {
+      "ob": "mic",
+      "src": "lp/histo-lp04-nivele/img/lim1.jpg"
+     },
+     {
+      "ob": "mare",
+      "src": "lp/histo-lp04-nivele/img/st1.jpg"
+     }
+    ]
+   },
+   "rezolvare": {
+    "tip": "lama",
+    "corect": [
+     "țesut muscular striat scheletal, limbă"
+    ],
+    "colorant": [
+     "hematoxilină-eozină"
+    ],
+    "acceptat": {},
+    "urmari": {}
+   },
+   "raport": [
+    "țesut muscular striat scheletal, limbă, colorație HE",
+    "fibre în panglică pe secțiune longitudinală, rotunde sau ovalare pe secțiune transversală",
+    "sarcolema la periferie; sarcoplasmă eozinofilă, heterogenă",
+    "țesut conjunctiv în cantitate mică, cu vase, nervi și glande salivare mici",
+    "striații longitudinale: colonetele Leydig, date de aranjamentul miofibrilelor",
+    "striații transversale: discuri clare și întunecate, perpendiculare pe axul fibrei, paralele, la distanțe egale",
+    "nuclei multipli, alungiți, hipocromi, la periferie, sub sarcolemă, paraleli cu axul fibrei",
+    "pe secțiune transversală: 0, 1 sau maxim 2 nuclei, la periferie, sub sarcolemă",
+    "pe secțiune transversală: miofibrile ca puncte fine eozinofile, în grupuri delimitate de septe fine de sarcoplasmă (câmpurile Cohnheim)",
+    "lama de comparat: mușchi neted, HE, din jejun",
+    "asemănarea: ambele au fibre alungite, eozinofile, în fascicule",
+    "diferența 1: fibră în panglică vs. fusiformă",
+    "diferența 2: nuclei multipli, periferici vs. un singur nucleu, central",
+    "diferența 3: citoplasmă heterogenă, cu striații vs. omogenă"
+   ],
+   "raport_g": [
+    "Recunoașterea",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mic",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "Ob. mare",
+    "DD",
+    "DD",
+    "DD",
+    "DD",
+    "DD"
+   ],
+   "gata": true,
+   "verificat": {
+    "cand": "26.12.2026",
+    "cum": "scos cu script din stația nivelului (deck verificat la publicare); scriptul confirmă răspunsul pe prima noțiune, pozele pe slide-urile nivelului"
+   }
   }
  ]
 }

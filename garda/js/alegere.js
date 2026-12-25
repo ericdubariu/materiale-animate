@@ -1,7 +1,8 @@
 'use strict';
 /* „Gardă în haos” · ALEGEREA MATERIEI: din ce vin pacienții (materie → LP → nivel), înainte de tură.
    Datele vin din data/materie.json (generat din deck-urile publice). Alegerea se ține minte în garda.v1, la `alegere`:
-     { v: 1, niv: { "<id LP>": ["<id nivel>", …] }, listeToate: false }      (un LP e ales dacă are cel puțin un nivel ales)
+     { v: 1, niv: { "<id LP>": ["<id nivel>", …] }, listeToate: false, stiute: ["<id LP>", …] }      (un LP e ales dacă are cel puțin un nivel ales)
+   `stiute` = LP-urile care existau când s-a ales: cine avea totul ales le primește alese și pe cele apărute între timp.
    Un caz intră în joc dacă toate perechile lui (LP, nivel) sunt alese: `caz.lp` = LP-urile, `caz.niv[<LP>]` = nivelurile cerute din acel LP
    (fără `niv` pentru un LP, ajunge LP-ul). Cazurile cu `gata: false` nu intră.
    „Ce am terminat pe site” citește jurnalul site-ului de materiale (cheia `materiale.v1`). Jocul NU scrie niciodată acolo. */
@@ -21,11 +22,13 @@ const Alegere = (() => {
     return { v: 1, niv, listeToate: !!a.listeToate };
   }
   function init(o) {
-    el = o.el; M = o.materie; cazuri = o.cazuri; liste = o.liste; salvat = o.salvat; salveaza = o.salveaza; peSchimbare = o.peSchimbare; colegF = o.coleg || null;
+    el = o.el; cazuri = o.cazuri; liste = o.liste; M = Object.assign({}, o.materie, { materii: o.materie.materii.filter((m) => cazuri.some((c) => c.gata !== false && (c.materii || []).indexOf(m.k) >= 0)) });      // o materie fără niciun caz nu se arată salvat = o.salvat; salveaza = o.salveaza; peSchimbare = o.peSchimbare; colegF = o.coleg || null;
     sel = curata(salvat.alegere) || tot();
+    const V = salvat.alegere || {}, st = Array.isArray(V.stiute) ? V.stiute : M.materii.filter((m) => m.k === 'fizio' || m.k === 'farma').reduce((a, m) => a.concat(m.lp.map((l) => l.id)), []), L = toateLp();
+    if (L.filter((l) => st.indexOf(l.id) >= 0).every((l) => areLp(l.id) && sel.niv[l.id].length === l.niveluri.length)) L.forEach((l) => { if (st.indexOf(l.id) < 0) sel.niv[l.id] = l.niveluri.map((n) => n.id); });
     el.addEventListener('click', peClick);
   }
-  function tine() { salvat.alegere = { v: 1, niv: sel.niv, listeToate: sel.listeToate }; salveaza(); if (peSchimbare) peSchimbare(); }
+  function tine() { salvat.alegere = { v: 1, niv: sel.niv, listeToate: sel.listeToate, stiute: toateLp().map((l) => l.id) }; salveaza(); if (peSchimbare) peSchimbare(); }
 
   /* ---------- ce intră în joc ---------- */
   const areLp = (id, s) => { const a = (s || sel).niv[id]; return !!(a && a.length); };
@@ -43,8 +46,11 @@ const Alegere = (() => {
     const cere = (nume) => { for (const k in liste.liste) { const toate = liste.liste[k], i = toate.findIndex((n) => fold(n) === fold(nume)); if (i >= 0 && out[k].indexOf(toate[i]) < 0) out[k].push(toate[i]); } };
     cazuri.filter((c) => intra(c)).forEach((c) => { Object.keys(c.probe || {}).forEach(cere); ((c.rezolvare && c.rezolvare.corect) || []).forEach(cere); Object.keys((c.rezolvare && c.rezolvare.acceptat) || {}).forEach(cere); });
     for (const k in out) { const ord = new Map(liste.liste[k].map((n, i) => [n, i])); out[k].sort((a, b) => ord.get(a) - ord.get(b)); }
-    return out;
+    return cuConcluzii(out);
   }
+  // „Concluzia” e o singură listă, din concluziile tuturor materiilor (Fiziologie, Genetică)
+  function cuConcluzii(o) { o.concluzii = Object.keys(o).filter((k) => /_concluzii$/.test(k)).reduce((a, k) => a.concat(o[k]), []).filter((n, i, v) => v.indexOf(n) === i).sort((a, b) => a.localeCompare(b, 'ro')); return o; }
+  const listeIntregi = () => cuConcluzii(Object.assign({}, liste.liste));
   function pentru(a) { const v = sel; sel = curata(a) || tot(); try { return { cazuri: cazuriAlese(), liste: listeFiltrate() }; } finally { sel = v; } }
   // „LP 1–3, 5” din numerele LP-urilor alese
   function siruri(nr) {
@@ -80,7 +86,7 @@ const Alegere = (() => {
     else if (a === 'nimic') sel.niv = {};
     else if (a === 'site') {
       const t = terminatPeSite();
-      if (!t || !t.n) { mesaj = 'Pe dispozitivul acesta nu am găsit niciun nivel terminat pe site la Fiziologie sau Farmacologie. Alegerea a rămas cum era.'; return randeaza(); }
+      if (!t || !t.n) { mesaj = 'Pe dispozitivul acesta nu am găsit niciun nivel terminat pe site, la materiile din joc. Alegerea a rămas cum era.'; return randeaza(); }
       sel.niv = t.niv; mesaj = 'Am ales ' + cate(t.n, 'nivel terminat', 'niveluri terminate') + ' pe site.';
     }
     else if (a === 'amandoi' || a === 'macar') {
@@ -139,5 +145,5 @@ const Alegere = (() => {
     else if (kk === 'e') { if (i >= 0) B[i].click(); e.preventDefault(); }
     return true;
   }
-  return { init, deschide, inchide, tasta, cazuriAlese, listeFiltrate, rezumat, intra, terminatPeSite, pentru, get deschis() { return deschis; }, get sel() { return sel; } };
+  return { init, deschide, inchide, tasta, cazuriAlese, listeFiltrate, listeIntregi, rezumat, intra, terminatPeSite, pentru, get deschis() { return deschis; }, get sel() { return sel; } };
 })();

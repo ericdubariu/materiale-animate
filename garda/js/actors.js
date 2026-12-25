@@ -49,14 +49,14 @@ function hairFront(g, hs, hy, hair) {
 }
 
 /* o: x,y (tălpi), kind 'doc'|'pat', col, skin, hair, hs, face, walk, moving, t, sit, carry{label,col}, jump, sc,
-      name, busy, bangAge, eyes, mouth, armsUp, seed */
+      name, busy, bangAge, eyes, mouth, armsUp, seed, acc (accesoriul, vezi accesorii.js), halat (culoarea halatului), casti (căștile audiometrului) */
 function person(g, o) {
   const s = o.sc || 1, t = o.t || 0, face = o.face || 0, mv = !!o.moving, p = o.walk || 0;
   const jump = o.jump || 0;
   g.save(); g.fillStyle = 'rgba(255,255,255,0.11)'; g.beginPath(); g.ellipse(o.x, o.y + 3, 40 * s * (1 - jump / 200), 11 * s * (1 - jump / 200), 0, 0, 7); g.fill(); g.restore();
   g.save(); g.translate(o.x, o.y - jump); g.scale(s, s);
   const pj = o.kind === 'pat';
-  const skin = o.skin || SKIN[0], hair = o.hair || HAIR[0];
+  const skin = o.skin || SKIN[0], hair = o.hair || HAIR[0], hal = o.halat || '#FFFFFF', halU = hal === '#FFFFFF' ? '#C3CDE0' : mix(hal, '#000000', 0.3);
   const bob = mv ? -Math.abs(Math.sin(p)) * 6 : Math.sin(t * 2.2 + (o.seed || 0)) * 1.3;
   const legCol = o.col, legShade = mix(o.col, '#000000', 0.32);
   for (const sd of [-1, 1]) {
@@ -77,7 +77,7 @@ function person(g, o) {
     g.strokeStyle = rgba('#000000', 0.28); g.lineWidth = 4; for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(i * 13, by); g.lineTo(i * 13, by + bh); g.stroke(); }
     g.restore(); paint(g, RR(-33, by, 66, bh, 20), null, null, null, 5);
   } else {
-    paint(g, RR(-33, by, 66, bh, 20), '#FFFFFF', '#C3CDE0', [-33, by, 66, bh], 5);
+    paint(g, RR(-33, by, 66, bh, 20), hal, halU, [-33, by, 66, bh], 5);
     paint(g, POLY([[-14, by + 2], [14, by + 2], [0, by + 26]]), o.col, null, null, 3, C.inl);
     line(g, 0, by + 26, 0, by + bh - 3, C.inl, 3);
     paint(g, RR(10, by + 38, 17, 15, 3), null, null, null, 3, C.inl); line(g, 15, by + 33, 15, by + 43, o.col, 4);
@@ -92,7 +92,7 @@ function person(g, o) {
     if (o.carry) { hx = sd * 17 + face * 6; hy = by + 44; }
     else if (up > 0) { hx = sx + sd * 12; hy = lerp(sy + 30, sy - 40, up); }
     else { const a = mv ? Math.sin(p + (sd > 0 ? Math.PI : 0)) * 0.9 : 0; hx = sx + Math.sin(a) * 14 * (face || 1) + sd * 3; hy = sy + 33 - Math.abs(Math.sin(a)) * 5; }
-    const sleeve = pj ? o.col : '#FFFFFF';
+    const sleeve = pj ? o.col : hal;
     g.save(); g.lineCap = 'round';
     g.strokeStyle = C.alb; g.lineWidth = 22; g.beginPath(); g.moveTo(sx, sy); g.lineTo(hx, hy); g.stroke();
     g.strokeStyle = C.inl; g.lineWidth = 17; g.stroke();
@@ -133,6 +133,8 @@ function person(g, o) {
   else if (mo === 'grin') { g.beginPath(); g.moveTo(mx - 9, my - 3); g.quadraticCurveTo(mx, my + 13, mx + 9, my - 3); g.closePath(); g.fill(); g.fillStyle = '#fff'; g.fillRect(mx - 6, my - 2.5, 12, 3.5); g.fillStyle = '#16101c'; }
   g.restore();
   g.save(); g.globalAlpha = 0.45; g.fillStyle = C.roz; g.beginPath(); g.ellipse(fx - 18, hy + 11, 6, 4, 0, 0, 7); g.ellipse(fx + 18, hy + 11, 6, 4, 0, 0, 7); g.fill(); g.restore();
+  if (o.casti) Acc.mic(g, 'casti', hy, { col: C.verde, fx, hs: o.hs });
+  if (o.acc) Acc.mic(g, o.acc, hy, { col: o.col, fx, hs: o.hs, t });
   if (o.eeg) { for (const [dx, dy] of [[-16, -22], [2, -27], [19, -20]]) paint(g, CIRC(dx, hy + dy, 5), '#FFFFFF', null, null, 3, C.inl); }
   // etichete deasupra capului
   let top = hy - 44;
@@ -179,22 +181,34 @@ function bedPlaque(g, cx, y, n, col = C.alb, fill = '#111') {
   TX(g, String(n), cx, y + 13, { size: 36, w: 800, f: FT, al: 'center', c: col });
 }
 
-/* cărucior EEG: monitor cu traseu; connectTo = [x,y] capul pacientului */
+/* căruciorul unui aparat (o.tip: 'eeg' | 'emg' | 'audiometru'): monitor cu traseu; connectTo = [x,y] unde se leagă la pacient */
+const NUME_CART = { eeg: 'EEG', emg: 'EMG', audiometru: 'AUDIO' };
 function cart(g, x, y, t, o = {}) {
+  const tip = o.tip || 'eeg';
   g.save(); g.fillStyle = 'rgba(255,255,255,0.10)'; g.beginPath(); g.ellipse(x, y + 3, 44, 11, 0, 0, 7); g.fill(); g.restore();
   if (o.connectTo) {
     const [px, py] = o.connectTo; g.save(); g.lineCap = 'round';
-    for (const [dx, col] of [[-6, C.albastru], [6, C.verde]]) { g.strokeStyle = col; g.lineWidth = 4.5; g.beginPath(); g.moveTo(x - 30, y - 104 + dx); g.bezierCurveTo(x - 90, y - 150 + dx, px + 70, py - 90, px + dx, py); g.stroke(); }
+    for (const [dx, col] of tip === 'audiometru' ? [[0, C.gri]] : [[-6, C.albastru], [6, C.verde]]) { g.strokeStyle = col; g.lineWidth = 4.5; g.beginPath(); g.moveTo(x - 30, y - 104 + dx); g.bezierCurveTo(x - 90, y - 150 + dx, px + 70, py - (tip === 'emg' ? 20 : 90), px + dx, py); g.stroke(); }
     g.restore();
   }
   paint(g, CIRC(x - 24, y - 4, 9), '#111', null, null, 4); paint(g, CIRC(x + 24, y - 4, 9), '#111', null, null, 4);
   paint(g, RR(x - 34, y - 58, 68, 48, 9), C.obiect2, '#1a1a1a', [x - 34, y - 58, 68, 48], 5);
-  line(g, x - 20, y - 34, x + 20, y - 34, C.gri, 3); TX(g, 'EEG', x, y - 40, { size: 15, w: 800, f: FT, al: 'center', c: C.alb, ls: 1 });
+  line(g, x - 20, y - 34, x + 20, y - 34, C.gri, 3); TX(g, NUME_CART[tip] || 'EEG', x, y - 40, { size: tip === 'audiometru' ? 13 : 15, w: 800, f: FT, al: 'center', c: C.alb, ls: tip === 'audiometru' ? 0 : 1 });
   line(g, x, y - 58, x, y - 84, C.alb, 6);
-  paint(g, RR(x - 46, y - 144, 92, 62, 10), '#04130A', null, null, 5);
-  g.save(); g.beginPath(); g.roundRect(x - 42, y - 140, 84, 54, 7); g.clip(); g.strokeStyle = o.on ? C.verde : C.gri2; g.lineWidth = 3; g.lineJoin = 'round'; g.beginPath();
-  for (let i = 0; i <= 42; i++) { const xx = x - 42 + i * 2; const u = i / 42 + (o.on ? t * 0.9 : 0); let yy = y - 113; if (o.on) { const ph = (u * 3) % 1; yy += o.spike ? (ph < 0.12 ? -18 * Math.sin(ph / 0.12 * Math.PI) : 9 * Math.sin((ph - 0.12) / 0.88 * Math.PI)) : Math.sin(u * 40) * 4 + Math.sin(u * 23) * 2; } if (i) g.lineTo(xx, yy); else g.moveTo(xx, yy); }
-  g.stroke(); g.restore();
+  paint(g, RR(x - 46, y - 144, 92, 62, 10), o.stins ? '#050505' : tip === 'emg' ? '#171003' : tip === 'audiometru' ? '#0b0616' : '#04130A', null, null, 5);
+  if (o.stins) return;
+  g.save(); g.beginPath(); g.roundRect(x - 42, y - 140, 84, 54, 7); g.clip(); g.lineWidth = 3; g.lineJoin = 'round'; g.lineCap = 'round';
+  if (tip === 'audiometru') {       // două curbe, ca pe o audiogramă, fără nicio valoare
+    [[C.galben, 0], [C.violet, 9]].forEach(([col, d], j) => { g.strokeStyle = o.on ? col : C.gri2; g.beginPath(); for (let i = 0; i < 6; i++) { const xx = x - 32 + i * 13, yy = y - 124 + d + (o.on ? Math.sin(i * 1.1 + j * 2 + Math.floor(t * 1.5)) * 5 : 0) + i * 2.2; if (i) g.lineTo(xx, yy); else g.moveTo(xx, yy); } g.stroke(); });
+  } else {
+    g.strokeStyle = o.on ? (tip === 'emg' ? C.portocaliu : C.verde) : C.gri2; g.beginPath();
+    for (let i = 0; i <= 42; i++) { const xx = x - 42 + i * 2; const u = i / 42 + (o.on ? t * 0.9 : 0); let yy = y - 113;
+      if (o.on && tip === 'emg') { const e = Math.max(0, Math.sin(u * 5)) ** 2; yy += (hash(Math.floor(u * 60)) - 0.5) * (6 + 40 * e); }
+      else if (o.on) { const ph = (u * 3) % 1; yy += o.spike ? (ph < 0.12 ? -18 * Math.sin(ph / 0.12 * Math.PI) : 9 * Math.sin((ph - 0.12) / 0.88 * Math.PI)) : Math.sin(u * 40) * 4 + Math.sin(u * 23) * 2; }
+      if (i) g.lineTo(xx, yy); else g.moveTo(xx, yy); }
+    g.stroke();
+  }
+  g.restore();
 }
 
 function plant(g, x, y, t) {

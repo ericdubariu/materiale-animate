@@ -446,6 +446,298 @@
      ]
     }
    ]
+  },
+  {
+   "k": "histo",
+   "nume": "Histologie",
+   "lp": [
+    {
+     "id": "histo-lp01",
+     "scurt": "LP 1",
+     "titlu": "Țesutul conjunctiv (III): cartilaj și os",
+     "path": "lp/histo-lp01-nivele/index.html",
+     "slideuri": 33,
+     "niveluri": [
+      {
+       "id": "baza",
+       "titlu": "Baza: cartilaj și os",
+       "link": "#n1",
+       "de": 2,
+       "pana": 4
+      },
+      {
+       "id": "cartilaj",
+       "titlu": "Cartilajul hialin",
+       "link": "#n2",
+       "de": 5,
+       "pana": 13
+      },
+      {
+       "id": "compact",
+       "titlu": "Osul compact",
+       "link": "#n3",
+       "de": 15,
+       "pana": 21
+      },
+      {
+       "id": "spongios",
+       "titlu": "Osul spongios",
+       "link": "#n4",
+       "de": 23,
+       "pana": 31
+      }
+     ]
+    },
+    {
+     "id": "histo-lp02",
+     "scurt": "LP 2",
+     "titlu": "Țesutul nervos: neuronul piramidal și astrocitul",
+     "path": "lp/histo-lp02-nivele/index.html",
+     "slideuri": 31,
+     "niveluri": [
+      {
+       "id": "baza",
+       "titlu": "Baza: neuroni, glii, colorații",
+       "link": "#n1",
+       "de": 2,
+       "pana": 5
+      },
+      {
+       "id": "piramidal-he",
+       "titlu": "Neuronul piramidal în HE",
+       "link": "#n2",
+       "de": 6,
+       "pana": 11
+      },
+      {
+       "id": "piramidal-golgi",
+       "titlu": "Neuronul piramidal în impregnație argentică",
+       "link": "#n3",
+       "de": 13,
+       "pana": 20
+      },
+      {
+       "id": "astrocit",
+       "titlu": "Astrocitul protoplasmatic",
+       "link": "#n4",
+       "de": 22,
+       "pana": 29
+      }
+     ]
+    },
+    {
+     "id": "histo-lp03",
+     "scurt": "LP 3",
+     "titlu": "Sistemul nervos: măduva spinării, cerebelul, ganglionul vegetativ",
+     "path": "lp/histo-lp03-nivele/index.html",
+     "slideuri": 39,
+     "niveluri": [
+      {
+       "id": "baza",
+       "titlu": "Baza: unde e substanța cenușie",
+       "link": "#n1",
+       "de": 2,
+       "pana": 4
+      },
+      {
+       "id": "maduva",
+       "titlu": "Măduva spinării",
+       "link": "#n2",
+       "de": 5,
+       "pana": 17
+      },
+      {
+       "id": "cerebel",
+       "titlu": "Cerebelul",
+       "link": "#n3",
+       "de": 19,
+       "pana": 28
+      },
+      {
+       "id": "ganglion",
+       "titlu": "Ganglionul vegetativ",
+       "link": "#n4",
+       "de": 30,
+       "pana": 37
+      }
+     ]
+    },
+    {
+     "id": "histo-lp04",
+     "scurt": "LP 4",
+     "titlu": "Țesutul muscular: neted și striat scheletal",
+     "path": "lp/histo-lp04-nivele/index.html",
+     "slideuri": 33,
+     "niveluri": [
+      {
+       "id": "baza",
+       "titlu": "Baza: celule alungite, în fascicule",
+       "link": "#n1",
+       "de": 2,
+       "pana": 4
+      },
+      {
+       "id": "neted",
+       "titlu": "Mușchiul neted",
+       "link": "#n2",
+       "de": 5,
+       "pana": 15
+      },
+      {
+       "id": "striat",
+       "titlu": "Mușchiul striat scheletal",
+       "link": "#n3",
+       "de": 17,
+       "pana": 31
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "gen",
+   "nume": "Genetică",
+   "lp": [
+    {
+     "id": "genetica-lp03",
+     "scurt": "LP 3",
+     "titlu": "Mutațiile de număr ale cromozomilor",
+     "path": "lp/genetica-lp03-anim/index.html",
+     "slideuri": 33,
+     "niveluri": [
+      {
+       "id": "numar",
+       "titlu": "Mutațiile de număr",
+       "link": "#s11",
+       "de": 11,
+       "pana": 14
+      },
+      {
+       "id": "down",
+       "titlu": "Sindromul Down, liber și prin translocație",
+       "link": "#s15",
+       "de": 15,
+       "pana": 18
+      },
+      {
+       "id": "patau-edwards",
+       "titlu": "Patau și Edwards, exercițiile din caiet",
+       "link": "#s19",
+       "de": 19,
+       "pana": 23
+      },
+      {
+       "id": "heterozomale",
+       "titlu": "Turner, triplo X, Klinefelter, XYY",
+       "link": "#s24",
+       "de": 24,
+       "pana": 28
+      }
+     ]
+    },
+    {
+     "id": "genetica-lp04",
+     "scurt": "LP 4",
+     "titlu": "Anomaliile cromozomiale structurale",
+     "path": "lp/genetica-lp04-nivele/index.html",
+     "slideuri": 36,
+     "niveluri": [
+      {
+       "id": "baza",
+       "titlu": "Baza: echilibrat sau nu",
+       "link": "#n1",
+       "de": 2,
+       "pana": 5
+      },
+      {
+       "id": "un-cromozom",
+       "titlu": "Un singur cromozom",
+       "link": "#n2",
+       "de": 7,
+       "pana": 11
+      },
+      {
+       "id": "doi-cromozomi",
+       "titlu": "Doi cromozomi",
+       "link": "#n3",
+       "de": 13,
+       "pana": 17
+      },
+      {
+       "id": "sindroame",
+       "titlu": "Sindroamele prin deleție",
+       "link": "#n4",
+       "de": 19,
+       "pana": 23
+      },
+      {
+       "id": "nomenclatura",
+       "titlu": "Nomenclatura: citești formula",
+       "link": "#n5",
+       "de": 25,
+       "pana": 27
+      },
+      {
+       "id": "robertsoniana",
+       "titlu": "Exercițiul: robertsoniana",
+       "link": "#n6",
+       "de": 29,
+       "pana": 31
+      },
+      {
+       "id": "reciproca",
+       "titlu": "Exercițiul: reciproca și riscul",
+       "link": "#n7",
+       "de": 33,
+       "pana": 34
+      }
+     ]
+    },
+    {
+     "id": "genetica-lp06",
+     "scurt": "LP 6",
+     "titlu": "Arborele genealogic, ereditatea monogenică, ABO și Rh",
+     "path": "lp/genetica-lp06-nivele/index.html",
+     "slideuri": 28,
+     "niveluri": [
+      {
+       "id": "arborele",
+       "titlu": "Arborele genealogic",
+       "link": "#n1",
+       "de": 2,
+       "pana": 5
+      },
+      {
+       "id": "autozomal",
+       "titlu": "Autozomal: AD și AR",
+       "link": "#n2",
+       "de": 7,
+       "pana": 11
+      },
+      {
+       "id": "legat-x",
+       "titlu": "Legat de X: XR și XD",
+       "link": "#n3",
+       "de": 13,
+       "pana": 17
+      },
+      {
+       "id": "riscul",
+       "titlu": "Riscul și Hardy-Weinberg",
+       "link": "#n4",
+       "de": 19,
+       "pana": 20
+      },
+      {
+       "id": "abo-rh",
+       "titlu": "ABO, Rh, paternitatea",
+       "link": "#n5",
+       "de": 22,
+       "pana": 26
+      }
+     ]
+    }
+   ]
   }
  ]
 }

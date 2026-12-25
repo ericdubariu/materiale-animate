@@ -22,7 +22,7 @@
   {
    "k": "concl",
    "nume": "Concluzia",
-   "lista": "fizio_concluzii",
+   "lista": "concluzii",
    "fel": "concluzie",
    "unitate": "de concluzii",
    "verb": "pui concluzia",
@@ -31,13 +31,12 @@
   {
    "k": "histo",
    "nume": "Histologie",
-   "sub": "lame de prelevat",
-   "culoare": "#FF4FA3"
+   "culoare": "#FF4FA3",
+   "nota": "lamele vin la laborator"
   },
   {
    "k": "gen",
    "nume": "Genetică",
-   "sub": "cariotip, arbore genealogic",
    "culoare": "#B14DFF"
   },
   {
@@ -276,6 +275,45 @@
    "tetanos complet",
    "tetanos incomplet",
    "veghe relaxată"
+  ],
+  "histo_lame": [
+   "astrocit protoplasmatic, scoarța cerebrală",
+   "celule endocrine dispuse în cuiburi și cordoane, glanda suprarenală",
+   "celule endocrine dispuse în foliculi, glanda tiroidă",
+   "celulele țesutului conjunctiv, țesut de granulație",
+   "cerebel",
+   "epiteliul pseudostratificat, trahee",
+   "epiteliul simplu cubic, rinichi",
+   "epiteliul simplu pavimentos, mezenter",
+   "epiteliul simplu prismatic (cilindric), vezica biliară",
+   "epiteliul stratificat pavimentos necheratinizat, esofag",
+   "fibrele de colagen, glanda mamară",
+   "fibrele de reticulină, splină",
+   "ganglion vegetativ",
+   "glanda alveolară simplă (sebacee), buză",
+   "glanda tubulară simplă, colon",
+   "glanda tubulo-acinoasă, glanda submandibulară",
+   "insulele Langerhans (pancreasul endocrin)",
+   "măduva spinării",
+   "neuron piramidal, scoarța cerebrală",
+   "țesut cartilaginos hialin, trahee",
+   "țesut muscular neted, jejun",
+   "țesut muscular striat scheletal, limbă",
+   "țesut osos haversian compact",
+   "țesut osos spongios",
+   "țesutul conjunctiv adipos alb, glanda mamară",
+   "țesutul conjunctiv lax, glanda mamară",
+   "țesutul conjunctiv reticular, nodul limfatic",
+   "țesutul conjunctiv tendinos, tendon",
+   "uroteliul (epiteliul tranzițional), vezica urinară"
+  ],
+  "histo_col": [
+   "hematoxilină ferică",
+   "hematoxilină-eozină",
+   "impregnație argentică",
+   "os uscat și șlefuit",
+   "tricromic Masson-Goldner",
+   "Van Gieson"
   ]
  },
  "lp": {
