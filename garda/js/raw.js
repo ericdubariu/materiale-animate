@@ -482,5 +482,5 @@ const Raw = (() => {
     camp: { deseneaza: sigur(camp, 'Câmpul vizual'), subsol: () => ['câmpul vizual', 'fiecare ochi pe rând'] },
     valori: { deseneaza: sigur(valori, null), subsol: (rez) => ['valori măsurate', ((rez && Array.isArray(rez.randuri) && rez.randuri.length) || 0) + ' rânduri'] },
   };
-  return { tipuri, criza, porneste, faza };
+  return { tipuri, criza, porneste, faza, unelte: { K, cl, hs, fo, are, nr, cadru, tx, ln, cutie, cerc, rupe, sigur, bucla } };
 })();

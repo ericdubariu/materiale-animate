@@ -20,6 +20,15 @@
    "culoare": "#FF8A00"
   },
   {
+   "k": "gen",
+   "nume": "Genetică",
+   "culoare": "#B14DFF",
+   "lista": "gen_probe",
+   "fel": "proba",
+   "unitate": "probe",
+   "verb": "ceri proba"
+  },
+  {
    "k": "concl",
    "nume": "Concluzia",
    "lista": "concluzii",
@@ -33,11 +42,6 @@
    "nume": "Histologie",
    "culoare": "#FF4FA3",
    "nota": "lamele vin la laborator"
-  },
-  {
-   "k": "gen",
-   "nume": "Genetică",
-   "culoare": "#B14DFF"
   },
   {
    "k": "fp",
@@ -314,6 +318,59 @@
    "os uscat și șlefuit",
    "tricromic Masson-Goldner",
    "Van Gieson"
+  ],
+  "gen_probe": [
+   "Arborele genealogic",
+   "Cariotipul",
+   "Cromatina Y",
+   "Dublu test",
+   "Ecografie",
+   "FISH (hibridizarea fluorescentă in situ)",
+   "Grupele sanguine ABO și Rh",
+   "MLPA",
+   "NIPS (din sângele mamei)",
+   "QF-PCR",
+   "Testul Barr (cromatina X)",
+   "Triplu test"
+  ],
+  "gen_concluzii": [
+   "boala hemolitică a nou-născutului, prin incompatibilitate Rh",
+   "cromozom inelar",
+   "fenotip Bombay",
+   "incompatibilitate ABO între mamă și făt",
+   "inversie paracentrică",
+   "inversie pericentrică",
+   "izocromozom",
+   "leucemie mieloidă cronică, cu cromozomul Philadelphia",
+   "paternitate exclusă",
+   "paternitate posibilă, nedovedită",
+   "sindrom Angelman",
+   "sindrom anti-Down (21q−)",
+   "sindrom Cri du chat (5p−)",
+   "sindrom DiGeorge (velo-cardio-facial)",
+   "sindrom Down în mozaic",
+   "sindrom Down prin translocație robertsoniană",
+   "sindrom Down prin trisomie 21 liberă",
+   "sindrom Edwards (trisomia 18)",
+   "sindrom Klinefelter",
+   "sindrom Klinefelter în mozaic",
+   "sindrom Noonan",
+   "sindrom Patau (trisomia 13)",
+   "sindrom Prader-Willi",
+   "sindrom Turner",
+   "sindrom Williams",
+   "sindrom Wolf-Hirschhorn (4p−)",
+   "sindrom XYY (Jacob)",
+   "tetraploidie",
+   "translocație reciprocă echilibrată",
+   "translocație robertsoniană echilibrată (purtător sănătos)",
+   "transmitere autozomal dominantă",
+   "transmitere autozomal recesivă",
+   "transmitere dominantă legată de X",
+   "transmitere legată de Y (holandrică)",
+   "transmitere recesivă legată de X",
+   "triplo X (trisomia X)",
+   "triploidie"
   ]
  },
  "lp": {
@@ -998,6 +1055,165 @@
    ],
    "veghe relaxată": [
     "fizio-lp05"
+   ]
+  },
+  "gen_probe": {
+   "Arborele genealogic": [
+    "genetica-lp06"
+   ],
+   "Cariotipul": [
+    "genetica-lp03",
+    "genetica-lp04"
+   ],
+   "Cromatina Y": [
+    "genetica-lp03"
+   ],
+   "Dublu test": [
+    "genetica-lp03",
+    "genetica-lp04"
+   ],
+   "Ecografie": [
+    "genetica-lp03"
+   ],
+   "FISH (hibridizarea fluorescentă in situ)": [
+    "genetica-lp03",
+    "genetica-lp04"
+   ],
+   "Grupele sanguine ABO și Rh": [
+    "genetica-lp06"
+   ],
+   "MLPA": [
+    "genetica-lp03"
+   ],
+   "NIPS (din sângele mamei)": [
+    "genetica-lp03"
+   ],
+   "QF-PCR": [
+    "genetica-lp03"
+   ],
+   "Testul Barr (cromatina X)": [
+    "genetica-lp03"
+   ],
+   "Triplu test": [
+    "genetica-lp03"
+   ]
+  },
+  "gen_concluzii": {
+   "boala hemolitică a nou-născutului, prin incompatibilitate Rh": [
+    "genetica-lp06"
+   ],
+   "cromozom inelar": [
+    "genetica-lp04"
+   ],
+   "fenotip Bombay": [
+    "genetica-lp06"
+   ],
+   "incompatibilitate ABO între mamă și făt": [
+    "genetica-lp06"
+   ],
+   "inversie paracentrică": [
+    "genetica-lp04"
+   ],
+   "inversie pericentrică": [
+    "genetica-lp04"
+   ],
+   "izocromozom": [
+    "genetica-lp04"
+   ],
+   "leucemie mieloidă cronică, cu cromozomul Philadelphia": [
+    "genetica-lp04"
+   ],
+   "paternitate exclusă": [
+    "genetica-lp06"
+   ],
+   "paternitate posibilă, nedovedită": [
+    "genetica-lp06"
+   ],
+   "sindrom Angelman": [
+    "genetica-lp04"
+   ],
+   "sindrom anti-Down (21q−)": [
+    "genetica-lp04"
+   ],
+   "sindrom Cri du chat (5p−)": [
+    "genetica-lp04"
+   ],
+   "sindrom DiGeorge (velo-cardio-facial)": [
+    "genetica-lp04"
+   ],
+   "sindrom Down în mozaic": [
+    "genetica-lp03"
+   ],
+   "sindrom Down prin translocație robertsoniană": [
+    "genetica-lp03",
+    "genetica-lp04"
+   ],
+   "sindrom Down prin trisomie 21 liberă": [
+    "genetica-lp03"
+   ],
+   "sindrom Edwards (trisomia 18)": [
+    "genetica-lp03"
+   ],
+   "sindrom Klinefelter": [
+    "genetica-lp03",
+    "genetica-lp04"
+   ],
+   "sindrom Klinefelter în mozaic": [
+    "genetica-lp03"
+   ],
+   "sindrom Noonan": [
+    "genetica-lp03"
+   ],
+   "sindrom Patau (trisomia 13)": [
+    "genetica-lp03",
+    "genetica-lp04"
+   ],
+   "sindrom Prader-Willi": [
+    "genetica-lp04"
+   ],
+   "sindrom Turner": [
+    "genetica-lp03",
+    "genetica-lp04"
+   ],
+   "sindrom Williams": [
+    "genetica-lp04"
+   ],
+   "sindrom Wolf-Hirschhorn (4p−)": [
+    "genetica-lp04"
+   ],
+   "sindrom XYY (Jacob)": [
+    "genetica-lp03"
+   ],
+   "tetraploidie": [
+    "genetica-lp03"
+   ],
+   "translocație reciprocă echilibrată": [
+    "genetica-lp04"
+   ],
+   "translocație robertsoniană echilibrată (purtător sănătos)": [
+    "genetica-lp03",
+    "genetica-lp04"
+   ],
+   "transmitere autozomal dominantă": [
+    "genetica-lp06"
+   ],
+   "transmitere autozomal recesivă": [
+    "genetica-lp06"
+   ],
+   "transmitere dominantă legată de X": [
+    "genetica-lp06"
+   ],
+   "transmitere legată de Y (holandrică)": [
+    "genetica-lp06"
+   ],
+   "transmitere recesivă legată de X": [
+    "genetica-lp06"
+   ],
+   "triplo X (trisomia X)": [
+    "genetica-lp03"
+   ],
+   "triploidie": [
+    "genetica-lp03"
    ]
   }
  },
@@ -2298,6 +2514,319 @@
     "fizio-lp05": [
      "ritmurile",
      "constienta-somnul"
+    ]
+   }
+  },
+  "gen_probe": {
+   "Arborele genealogic": {
+    "genetica-lp06": [
+     "arborele",
+     "autozomal",
+     "legat-x",
+     "riscul"
+    ]
+   },
+   "Cariotipul": {
+    "genetica-lp03": [
+     "numar",
+     "down",
+     "patau-edwards",
+     "heterozomale"
+    ],
+    "genetica-lp04": [
+     "doi-cromozomi",
+     "nomenclatura",
+     "robertsoniana"
+    ]
+   },
+   "Cromatina Y": {
+    "genetica-lp03": [
+     "heterozomale"
+    ]
+   },
+   "Dublu test": {
+    "genetica-lp03": [
+     "numar"
+    ],
+    "genetica-lp04": [
+     "un-cromozom"
+    ]
+   },
+   "Ecografie": {
+    "genetica-lp03": [
+     "numar"
+    ]
+   },
+   "FISH (hibridizarea fluorescentă in situ)": {
+    "genetica-lp03": [
+     "numar"
+    ],
+    "genetica-lp04": [
+     "un-cromozom",
+     "doi-cromozomi",
+     "sindroame"
+    ]
+   },
+   "Grupele sanguine ABO și Rh": {
+    "genetica-lp06": [
+     "arborele",
+     "autozomal",
+     "abo-rh"
+    ]
+   },
+   "MLPA": {
+    "genetica-lp03": [
+     "numar"
+    ]
+   },
+   "NIPS (din sângele mamei)": {
+    "genetica-lp03": [
+     "numar"
+    ]
+   },
+   "QF-PCR": {
+    "genetica-lp03": [
+     "numar"
+    ]
+   },
+   "Testul Barr (cromatina X)": {
+    "genetica-lp03": [
+     "heterozomale"
+    ]
+   },
+   "Triplu test": {
+    "genetica-lp03": [
+     "numar"
+    ]
+   }
+  },
+  "gen_concluzii": {
+   "boala hemolitică a nou-născutului, prin incompatibilitate Rh": {
+    "genetica-lp06": [
+     "abo-rh"
+    ]
+   },
+   "cromozom inelar": {
+    "genetica-lp04": [
+     "baza",
+     "un-cromozom",
+     "sindroame",
+     "nomenclatura"
+    ]
+   },
+   "fenotip Bombay": {
+    "genetica-lp06": [
+     "arborele",
+     "abo-rh"
+    ]
+   },
+   "incompatibilitate ABO între mamă și făt": {
+    "genetica-lp06": [
+     "abo-rh"
+    ]
+   },
+   "inversie paracentrică": {
+    "genetica-lp04": [
+     "un-cromozom"
+    ]
+   },
+   "inversie pericentrică": {
+    "genetica-lp04": [
+     "un-cromozom"
+    ]
+   },
+   "izocromozom": {
+    "genetica-lp04": [
+     "baza",
+     "un-cromozom",
+     "nomenclatura"
+    ]
+   },
+   "leucemie mieloidă cronică, cu cromozomul Philadelphia": {
+    "genetica-lp04": [
+     "doi-cromozomi"
+    ]
+   },
+   "paternitate exclusă": {
+    "genetica-lp06": [
+     "abo-rh"
+    ]
+   },
+   "paternitate posibilă, nedovedită": {
+    "genetica-lp06": [
+     "abo-rh"
+    ]
+   },
+   "sindrom Angelman": {
+    "genetica-lp04": [
+     "sindroame"
+    ]
+   },
+   "sindrom anti-Down (21q−)": {
+    "genetica-lp04": [
+     "sindroame"
+    ]
+   },
+   "sindrom Cri du chat (5p−)": {
+    "genetica-lp04": [
+     "baza",
+     "sindroame"
+    ]
+   },
+   "sindrom DiGeorge (velo-cardio-facial)": {
+    "genetica-lp04": [
+     "sindroame"
+    ]
+   },
+   "sindrom Down în mozaic": {},
+   "sindrom Down prin translocație robertsoniană": {
+    "genetica-lp03": [
+     "down"
+    ],
+    "genetica-lp04": [
+     "robertsoniana"
+    ]
+   },
+   "sindrom Down prin trisomie 21 liberă": {
+    "genetica-lp03": [
+     "down"
+    ]
+   },
+   "sindrom Edwards (trisomia 18)": {
+    "genetica-lp03": [
+     "patau-edwards"
+    ]
+   },
+   "sindrom Klinefelter": {
+    "genetica-lp03": [
+     "numar",
+     "heterozomale"
+    ],
+    "genetica-lp04": [
+     "nomenclatura"
+    ]
+   },
+   "sindrom Klinefelter în mozaic": {
+    "genetica-lp03": [
+     "heterozomale"
+    ]
+   },
+   "sindrom Noonan": {
+    "genetica-lp03": [
+     "heterozomale"
+    ]
+   },
+   "sindrom Patau (trisomia 13)": {
+    "genetica-lp03": [
+     "down",
+     "patau-edwards"
+    ],
+    "genetica-lp04": [
+     "robertsoniana",
+     "reciproca"
+    ]
+   },
+   "sindrom Prader-Willi": {
+    "genetica-lp04": [
+     "sindroame"
+    ]
+   },
+   "sindrom Turner": {
+    "genetica-lp03": [
+     "heterozomale"
+    ],
+    "genetica-lp04": [
+     "un-cromozom",
+     "nomenclatura"
+    ]
+   },
+   "sindrom Williams": {
+    "genetica-lp04": [
+     "sindroame"
+    ]
+   },
+   "sindrom Wolf-Hirschhorn (4p−)": {
+    "genetica-lp04": [
+     "baza",
+     "sindroame"
+    ]
+   },
+   "sindrom XYY (Jacob)": {
+    "genetica-lp03": [
+     "numar",
+     "heterozomale"
+    ]
+   },
+   "tetraploidie": {
+    "genetica-lp03": [
+     "numar"
+    ]
+   },
+   "translocație reciprocă echilibrată": {
+    "genetica-lp04": [
+     "baza",
+     "doi-cromozomi",
+     "nomenclatura",
+     "robertsoniana",
+     "reciproca"
+    ]
+   },
+   "translocație robertsoniană echilibrată (purtător sănătos)": {
+    "genetica-lp03": [
+     "down"
+    ],
+    "genetica-lp04": [
+     "baza",
+     "doi-cromozomi",
+     "nomenclatura",
+     "robertsoniana",
+     "reciproca"
+    ]
+   },
+   "transmitere autozomal dominantă": {
+    "genetica-lp06": [
+     "arborele",
+     "autozomal",
+     "legat-x",
+     "riscul"
+    ]
+   },
+   "transmitere autozomal recesivă": {
+    "genetica-lp06": [
+     "arborele",
+     "autozomal",
+     "legat-x",
+     "riscul"
+    ]
+   },
+   "transmitere dominantă legată de X": {
+    "genetica-lp06": [
+     "arborele",
+     "legat-x"
+    ]
+   },
+   "transmitere legată de Y (holandrică)": {
+    "genetica-lp06": [
+     "arborele",
+     "legat-x"
+    ]
+   },
+   "transmitere recesivă legată de X": {
+    "genetica-lp06": [
+     "arborele",
+     "legat-x",
+     "riscul"
+    ]
+   },
+   "triplo X (trisomia X)": {
+    "genetica-lp03": [
+     "numar",
+     "heterozomale"
+    ]
+   },
+   "triploidie": {
+    "genetica-lp03": [
+     "numar"
     ]
    }
   }

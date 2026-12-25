@@ -82,8 +82,9 @@ const Consult = (() => {
         h += `<button class="rand stare ${p.st === 'gata' ? 'gata' : ''}" data-act="vezi-proba" data-n="${esc(n)}"><i class="pct"></i><span><b>${esc(n)}</b><small>${txt}</small></span><em>›</em></button>`;
       });
       if (q.rx) h += `<button class="rand stare" data-act="vezi-reteta"><i class="pct port"></i><span><b>Rp/ ${esc(cap(q.rx.nume))}</b><small>${q.rx.st === 'farm' ? 'farmacia o pregătește' : q.rx.st === 'gata' ? 'cutia e pe tejghea' : 'cutia e pe drum'}</small></span><em>›</em></button>`;
-      ctx.liste.materii.forEach((m) => {
-        const L = m.lista ? ctx.liste.liste[m.lista] : null, are = !!(L && L.length);       // o listă goală = materia nu e în ce s-a ales înainte de tură
+      const areL = (m) => !!(m.lista && (ctx.liste.liste[m.lista] || []).length);
+      ctx.liste.materii.filter(areL).concat(ctx.liste.materii.filter((m) => !areL(m))).forEach((m) => {        // întâi ce se poate deschide acum
+        const L = m.lista ? ctx.liste.liste[m.lista] : null, are = areL(m);       // o listă goală = materia nu e în ce s-a ales înainte de tură
         h += `<button class="rand mat ${are ? '' : 'stins'}" ${are ? '' : 'disabled'} data-act="materie" data-k="${m.k}" style="--col:${m.culoare}"><i class="ico"><svg viewBox="0 0 40 40">${ICO[m.k] || ''}</svg></i><span><b>${esc(m.nume)}</b><small>${are ? esc(cate(L.length, m.unitate)) : m.nota ? esc(m.nota) : L ? 'nu e în ce ai ales' : 'în curând'}</small></span><em>›</em></button>`;
       });
       h += `</div><button class="btn doar-atingere" data-act="iesi">‹ Pleacă de la pat</button><div class="indicii"><span>${kbd('W')}${kbd('S')} alegi</span><span>${kbd('E')} deschizi</span><span data-act="iesi" data-q class="lnk">${kbd('Q')} pleci de la pat</span></div>`;
@@ -310,7 +311,7 @@ const Consult = (() => {
     if (monC !== c || monN++ % 2 === 0) { monC = c; Raw.tipuri[rz.tip].deseneaza(mon.getContext('2d'), cw, ch, T, rz); }
     paint(g, RR(x - 14, y - 14, w + 28, h + 28, 22), o.cadru || '#1b1b1b', null, null, 6);
     g.save(); g.beginPath(); g.roundRect(x, y, w, h, 12); g.clip(); g.imageSmoothingQuality = 'high'; g.drawImage(mon, x, y, w, h); g.restore(); paint(g, RR(x, y, w, h, 12), null, null, null, 4, '#000');
-    pill(g, x + 16, y + h + 14, nume, { al: 'left', size: o.eticheta || 20, w: 800, f: FT, fill: '#111', c: C.alb, ow: 3.5, h: (o.eticheta || 20) + 16, padX: 14 });
+    const [ex, ey] = o.la || [x + 16, y + h + 14]; pill(g, ex, ey, nume, { al: 'left', size: o.eticheta || 20, w: 800, f: FT, fill: '#111', c: C.alb, ow: 3.5, h: (o.eticheta || 20) + 16, padX: 14 });
     if (o.cate > 1) for (let i = 0; i < o.cate; i++) paint(g, CIRC(x + w - 24 - (o.cate - 1 - i) * 22, y + h + 14, 6), i === o.i ? C.alb : '#111', null, null, 3);
   }
   // cum arată un pacient adus de urgență, după semnele lui
@@ -349,8 +350,8 @@ const Consult = (() => {
     const concl = caz.rezolvare.tip === 'concluzie', rz = (def && def.rezultat) || {}, on = Sim.curentOn(S), urg = caz.fel === 'urgenta', cum = urg ? stareUrg(caz) : '';
     const brut = !!(pr && pr.st === 'gata' && pr.util && def), apT = pr && (pr.st === 'merge' || pr.st === 'gata') && /^(eeg|emg|audiometru)$/.test(pr.ap || '') ? pr.ap : null, criza = brut && rz.tip === 'eeg' && (!rz.model || /varf/.test(rz.model)) && Raw.criza(T);
     const mod = V.ecran === 'fisa' ? 'bine' : V.ecran === 'gresit' ? 'rau' : 'vorba';
-    const RZ = mod === 'vorba' ? rezultate(q, caz) : [], cuEcran = RZ.length && (V.ecran === 'lista' || V.ecran === 'radacina' || V.ecran === 'reteta'), iR = RZ.length ? Math.floor(T / 4.5) % RZ.length : 0;
-    const mare = brut && eMare(def) ? V.proba : cuEcran ? RZ.find((n) => eMare(caz.probe[n])) : null, alege = !!cuEcran && !mare && V.ecran === 'lista';
+    const RZ = mod === 'vorba' ? rezultate(q, caz) : [], cuEcran = RZ.length && (V.ecran === 'lista' || V.ecran === 'radacina' || V.ecran === 'reteta'), iR = RZ.length ? Math.floor(T / 5) % RZ.length : 0;
+    const mare = brut && eMare(def) ? V.proba : cuEcran && RZ.some((n) => eMare(caz.probe[n])) ? RZ[iR] : null, alege = !!cuEcran && !mare && V.ecran === 'lista';
     g.save(); if (portret) g.translate(-398, 0);
     if (q.lab) scenaLab(g, S, T, q, caz, P);
     else {
@@ -364,7 +365,7 @@ const Consult = (() => {
       const dm = mod === 'bine' ? { mouth: 'grin', eyes: 'happy' } : mod === 'rau' ? { mouth: 'sad', brow: -0.6 } : urg ? { mouth: 'o', brow: 0.7 } : brut ? { mouth: 'neutral', brow: -0.3 } : { mouth: 'smile' };
       g.save(); g.beginPath(); g.rect(-60, 0, 2100, 900); g.clip();
       bust(g, { look: Look.bust(P.chip), kind: 'doc', col: P.col, x: D.x, y: D.y, turn: 0.7, gaze: 1, hold: 'tablet', t: T, ...dm }); g.restore();
-      const lp = { look: { skin: lk.skin, hair: lk.hair, brow: mix(lk.hair, '#000000', 0.35), browW: 7, wx: 0.97, par: Look.dinMic(lk.hs), fh: '' }, kind: 'pat', col: lk.col, eeg: apT === 'eeg', casti: apT === 'audiometru', ...pm };
+      const lp = { look: { skin: lk.skin, hair: lk.hair, brow: mix(lk.hair, '#000000', 0.35), browW: 7, wx: 0.97, par: Look.dinMic(lk.hs), fh: '' }, kind: 'pat', col: lk.col, eeg: apT === 'eeg', casti: apT === 'audiometru', bebe: lk.bebe, t: T, ...pm };
       if (urg && mod !== 'bine') {       // adus pe targă: stă întins, cu capul pe pernă și pătura peste el
         g.save(); g.translate(Pp.x, Pp.y); g.rotate(1.16); bust(g, { ...lp, x: 0, y: 0, s: 0.94, turn: 0 }); g.restore();
         paint(g, RR(1360, 640 + (Pp.y - 622) * 0.8, 214, 260, 40), '#0C4A63', '#083446', [1360, 640, 214, 260], 6); paint(g, RR(1536, 634 + (Pp.y - 622) * 0.8, 44, 262, 22), '#9EC6D6', null, null, 5);
@@ -380,7 +381,7 @@ const Consult = (() => {
         });
       }
       if (mare) {                          // cariotip, FISH, arbore: pe negatoscop, cât toată scena
-        g.fillStyle = 'rgba(0,0,0,.72)'; g.fillRect(780, 140, 1160, 720); peEcran(g, caz, mare, T, 820, 322, 1060, 500, { k: 1.3, cadru: '#3a3a3a', eticheta: 24 });
+        g.fillStyle = 'rgba(0,0,0,.72)'; g.fillRect(780, 140, 1160, 720); peEcran(g, caz, mare, T, 820, 322, 1060, 500, { k: 1.3, cadru: '#3a3a3a', eticheta: 24, cate: brut ? 0 : RZ.length, i: iR, la: [974, 262] });
         g.save(); g.beginPath(); g.arc(884, 226, 66, 0, 7); g.clip(); g.fillStyle = mix(lk.col, '#000000', 0.55); g.fillRect(800, 150, 170, 160); bust(g, { ...lp, x: 884, y: 244, s: 0.5, turn: 0.4, gaze: 0.6, t: T }); g.restore(); paint(g, CIRC(884, 226, 66), null, null, null, 6);
       } else {
         pill(g, D.x, D.y - 204, Ward.nume(P, eu), { size: 26, w: 800, f: FT, fill: P.col, c: '#000', ow: 4, padX: 16, h: 40, ls: 0.5 });
@@ -392,7 +393,7 @@ const Consult = (() => {
       }
       // replica de jos
       const semne = (caz.semne || []).join(' · ');
-      if (mod === 'bine') dialog(g, 'PACIENTUL', lk.col, concl ? '„Acum știu ce am. Mulțumesc!”' : '„Mă simt bine. Mulțumesc!”', T);
+      if (mod === 'bine') dialog(g, 'PACIENTUL', lk.col, concl ? (lk.bebe ? '„Acum știu ce are. Mulțumesc!”' : /arbore|valori/.test(Object.values(caz.probe || {}).map((p) => (p.rezultat || {}).tip).join()) ? '„Acum am înțeles. Mulțumesc!”' : '„Acum știu ce am. Mulțumesc!”') : '„Mă simt bine. Mulțumesc!”', T);
       else if (mod === 'rau') dialog(g, 'CE VEZI', C.alb, (q.necaz && q.necaz.text) || (q.necaz && q.necaz.tip === 'concluzie' ? 'Pacientul încă așteaptă un răspuns.' : 'Nu s-a schimbat nimic.'), T);
       else if (brut && def.ce_vezi_la_pat) dialog(g, 'CE VEZI', C.alb, def.ce_vezi_la_pat, T);
       else if (caz.pacient.replica) dialog(g, 'PACIENTUL', lk.col, '„' + caz.pacient.replica + '”', T);

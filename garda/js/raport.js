@@ -111,7 +111,7 @@ const Raport = (() => {
     if (om) {
       const g = om.getContext('2d'), L = Ward.lookPac({ chip: 100 + R.i * 7 + c.id.length }, c), vorb = c.pacient.replica && (t - T0) < 3 && Math.sin(t * 15) > -0.2;
       g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = mix(L.col, '#000000', 0.62); g.fillRect(0, 0, 240, 240);
-      bust(g, { look: { skin: L.skin, hair: L.hair, brow: mix(L.hair, '#000000', 0.35), browW: 7, wx: 0.97, par: Look.dinMic(L.hs), fh: '' }, kind: 'pat', col: L.col, x: 120, y: 128, s: 0.78, turn: 0.4, gaze: 0.5, brow: 0.6, eyes: (t % 4.3) < 0.13 ? 'closed' : 'open', mouth: vorb ? 'talk' : 'neutral' });
+      bust(g, { look: { skin: L.skin, hair: L.hair, brow: mix(L.hair, '#000000', 0.35), browW: 7, wx: 0.97, par: Look.dinMic(L.hs), fh: '' }, kind: 'pat', col: L.col, x: 120, y: 128, s: 0.78, turn: 0.4, gaze: 0.5, brow: 0.6, eyes: (t % 4.3) < 0.13 ? 'closed' : 'open', mouth: vorb ? 'talk' : 'neutral', bebe: L.bebe, t });
     }
     if (br) {
       const r = br.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(r.width * dpr), h = Math.round(r.height * dpr); if (w < 10 || h < 10) return;

@@ -49,7 +49,8 @@ function hairFront(g, hs, hy, hair) {
 }
 
 /* o: x,y (tălpi), kind 'doc'|'pat', col, skin, hair, hs, face, walk, moving, t, sit, carry{label,col}, jump, sc,
-      name, busy, bangAge, eyes, mouth, armsUp, seed, acc (accesoriul, vezi accesorii.js), halat (culoarea halatului), casti (căștile audiometrului) */
+      name, busy, bangAge, eyes, mouth, armsUp, seed, acc (accesoriul, vezi accesorii.js), halat (culoarea halatului), casti (căștile audiometrului),
+      bebe (culoarea păturicii: ține în brațe un nou-născut) */
 function person(g, o) {
   const s = o.sc || 1, t = o.t || 0, face = o.face || 0, mv = !!o.moving, p = o.walk || 0;
   const jump = o.jump || 0;
@@ -89,7 +90,7 @@ function person(g, o) {
   const hands = [];
   for (const sd of [-1, 1]) {
     const sx = sd * 30, sy = by + 15; let hx, hy;
-    if (o.carry) { hx = sd * 17 + face * 6; hy = by + 44; }
+    if (o.carry || o.bebe) { hx = sd * 17 + face * 6; hy = by + 44; }
     else if (up > 0) { hx = sx + sd * 12; hy = lerp(sy + 30, sy - 40, up); }
     else { const a = mv ? Math.sin(p + (sd > 0 ? Math.PI : 0)) * 0.9 : 0; hx = sx + Math.sin(a) * 14 * (face || 1) + sd * 3; hy = sy + 33 - Math.abs(Math.sin(a)) * 5; }
     const sleeve = pj ? o.col : hal;
@@ -100,6 +101,7 @@ function person(g, o) {
     hands.push([hx, hy]);
   }
   if (o.carry) medBox(g, face * 6, by + 46, o.carry.label, o.carry.col, 1, false);
+  if (o.bebe) { g.save(); g.translate(face * 4, by + 40); g.rotate(-0.2 + Math.sin(t * 1.8) * 0.05); paint(g, RR(-30, -14, 60, 28, 14), o.bebe, mix(o.bebe, '#000000', 0.25), [-30, -14, 60, 28], 4.5); paint(g, CIRC(-16, -3, 10.5), skin, null, null, 3, C.inl); line(g, -21, -3, -18, -3, INK, 2.2); line(g, -14, -3, -11, -3, INK, 2.2); g.restore(); }
   hands.forEach(([hx, hy]) => paint(g, CIRC(hx, hy, 8.5), skin, null, null, 3, C.inl));
   // cap
   const hy = by - 20, fx = face * 5;

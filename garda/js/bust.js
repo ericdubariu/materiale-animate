@@ -133,6 +133,13 @@ function bust(g, o) {
   if (L.acc) Acc.mare(g, L.acc, { col, dx, par: lk, t: o.t || 0 });
   if (o.eeg) [[-60, -110], [0, -128], [60, -110]].forEach(([ax, ay]) => paint(g, CIRC(ax, ay, 12), '#FFFFFF', null, null, 5, C.inl));
   // ---- mâini și obiecte
+  if (o.bebe) {            // un nou-născut în brațe, înfășat
+    g.save(); g.translate(-6, 226 + Math.sin((o.t || 0) * 1.6) * 3); g.rotate(-0.17); paint(g, RR(-138, -60, 276, 122, 60), o.bebe, mix(o.bebe, '#000000', 0.22), [-138, -60, 276, 122], 7);
+    line(g, -8, -52, 46, 54, mix(o.bebe, '#000000', 0.3), 6); paint(g, CIRC(-76, -8, 49), skin, sk2, [-125, -57, 98, 98], 5.5, C.inl);
+    g.save(); g.strokeStyle = INK; g.fillStyle = INK; g.lineWidth = 6; g.lineCap = 'round'; for (const k of [-1, 1]) { g.beginPath(); g.moveTo(-76 + k * 18 - 8, -10); g.quadraticCurveTo(-76 + k * 18, -3, -76 + k * 18 + 8, -10); g.stroke(); } g.beginPath(); g.ellipse(-76, 13, 6, 6.5, 0, 0, 7); g.fill(); g.lineWidth = 5; g.strokeStyle = hair; g.beginPath(); g.moveTo(-84, -54); g.quadraticCurveTo(-78, -70, -66, -62); g.stroke(); g.restore();
+    g.globalAlpha = 0.4; g.fillStyle = C.roz; for (const k of [-1, 1]) { g.beginPath(); g.ellipse(-76 + k * 28, 6, 9, 6, 0, 0, 7); g.fill(); } g.restore();
+    paint(g, CIRC(-122, 268, 27), skin, null, null, 5, C.inl); paint(g, CIRC(112, 236, 27), skin, null, null, 5, C.inl);
+  }
   const sd = o.side || 1, slv = pat ? col : hal;
   if (o.hold === 'tablet') {
     const t = turn >= 0 ? 1 : -1;

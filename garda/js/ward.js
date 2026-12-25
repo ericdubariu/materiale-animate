@@ -13,11 +13,13 @@ const Ward = (() => {
   const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
   const jumpAt = (t, t0, h = 44, d = 0.42) => { const u = (t - t0) / d; return u > 0 && u < 1 ? Math.sin(u * Math.PI) * h : 0; };
 
+  // sexul, când cazul îl spune (câmpul `sex` sau contextul); la un nou-născut se vede mama, cu copilul în brațe
+  const sexul = (caz) => { const p = (caz && caz.pacient) || {}; if (p.cine === 'nou-născut') return 'f'; if (p.sex) return p.sex; const c = (caz && caz.context) || ''; return /femeie|adusă/i.test(c) ? 'f' : /bărbat/i.test(c) ? 'b' : ''; };
   function lookPac(q, caz) {
-    const r = (k) => hash(q.chip * 0.731 + k * 17.3), copil = /copil/.test((caz && caz.pacient && caz.pacient.cine) || '');
+    const r = (k) => hash(q.chip * 0.731 + k * 17.3), copil = /copil/.test((caz && caz.pacient && caz.pacient.cine) || ''), sex = sexul(caz), nn = !!(caz && caz.pacient && caz.pacient.cine === 'nou-născut');
     const batran = /v[âa]rstnic/.test((caz && caz.pacient && caz.pacient.cine) || '');
-    const hair = copil ? PAR_COPIL[Math.floor(r(3) * PAR_COPIL.length)] : batran ? '#D5D9E0' : HAIR[Math.floor(r(3) * HAIR.length)];
-    return { col: CUL_PAC[Math.floor(r(1) * CUL_PAC.length)], skin: SKIN[Math.floor(r(2) * SKIN.length)], hair, hs: copil ? 'teen' : ['short', 'long', 'bun', 'curly'][Math.floor(r(4) * 4)], sc: copil ? 0.88 : 1, copil };
+    const hair = copil ? PAR_COPIL[Math.floor(r(3) * PAR_COPIL.length)] : batran ? '#D5D9E0' : nn ? ['#3B2A20', '#151515', '#8A5A2B', '#C96A2B'][Math.floor(r(3) * 4)] : HAIR[Math.floor(r(3) * HAIR.length)];
+    return { col: CUL_PAC[Math.floor(r(1) * CUL_PAC.length)], skin: SKIN[Math.floor(r(2) * SKIN.length)], hair, hs: copil ? (sex === 'f' ? 'long' : 'teen') : sex === 'f' ? ['long', 'bun'][Math.floor(r(4) * 2)] : sex === 'b' ? ['short', 'curly'][Math.floor(r(4) * 2)] : ['short', 'long', 'bun', 'curly'][Math.floor(r(4) * 4)], sc: copil ? 0.88 : 1, copil, bebe: nn ? ['#BFE6FF', '#FFE08A', '#C9F5D9', '#FFD0E4'][Math.floor(r(6) * 4)] : null };
   }
 
   function eveniment(e, T) {
@@ -343,7 +345,7 @@ const Ward = (() => {
       if (q.lab || culcat[q.pat] === q) return;
       const lk = lookPac(q, ctx.cazuri[q.caz]), sit = q.st === 'asteapta' || q.st === 'bine', tb = 2.2 - (q.ramas || 0);
       if (q.urg && (q.st === 'vine' || (q.st === 'pleaca' && !q.ok))) { L.push({ y: q.y, f: () => targa(g, q.x, q.y, T, lk, q.face || 1) }); return; }
-      const A = { x: q.x, y: q.y, kind: 'pat', sit, col: lk.col, skin: lk.skin, hair: lk.hair, hs: lk.hs, sc: lk.sc, face: sit ? (q.doc != null ? -1 : 0) : q.face, walk: q.walk, moving: q.moving && !sit, t: T, seed: q.id * 1.7,
+      const A = { x: q.x, y: q.y, kind: 'pat', sit, col: lk.col, skin: lk.skin, hair: lk.hair, hs: lk.hs, sc: lk.sc, bebe: lk.bebe, face: sit ? (q.doc != null ? -1 : 0) : q.face, walk: q.walk, moving: q.moving && !sit, t: T, seed: q.id * 1.7,
         eyes: q.ok ? 'happy' : aprins[q.id] === 'eeg' && criza ? 'wide' : 'open', mouth: q.ok ? 'smile' : (q.st === 'pleaca' || q.rab < 0.3) ? 'sad' : 'neutral', eeg: aprins[q.id] === 'eeg', casti: aprins[q.id] === 'audiometru',
         jump: q.st === 'bine' ? jumpAt(tb, 0.05, 40) + jumpAt(tb, 0.6, 30) : 0 };
       L.push({ y: q.y, f: () => person(g, A) });

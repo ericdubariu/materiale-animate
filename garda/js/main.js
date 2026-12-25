@@ -5,7 +5,7 @@
    În doi: GAZDA rulează simularea și trimite starea; OASPETELE își trimite rapoartele și desenează ce primește (js/session.js).
    Cine e în cameră și cum se ține legătura e în js/camera.js; aici se leagă mesajele de joc de sesiune și de ecrane. */
 (async function () {
-  const VER = 'p4b';
+  const VER = 'p4c';
   const STAGIAR = { piele: '#FFD2A8', par: '#C96A2B', hs: 'cret', fh: '', acc: 'ochelari', halat: '#BDF5D3' };
   const $ = (s) => document.querySelector(s);
   const canvas = $('#c'), g = canvas.getContext('2d'), scenaEl = $('#scena');
@@ -330,7 +330,7 @@
     if (prima && !F.zi) for (let i = 0; i < F.stele; i++) setTimeout(() => { if (Fin === F) Sfx.cant('stea', { i }); }, 700 + i * 190);
     $('#f-scor').textContent = nr(F.scor);
     const alCui = F.zi ? 'Cel mai bun azi' : inDoi ? 'Recordul vostru în doi' : 'Recordul tău', record = F.scor > F.vechi.scor;
-    $('#f-record').textContent = (F.rap ? 'raportul: +' + F.rap.pct + ' · ' : '') + (record && F.vechi.scor > 0 ? 'Record nou! Înainte: ' + nr(F.vechi.scor) : F.vechi.scor > 0 ? alCui + ': ' + nr(Math.max(F.vechi.scor, F.scor)) : F.smax >= 3 ? 'Cea mai lungă serie fără greșeală: ' + F.smax : '');
+    $('#f-record').textContent = [F.rap ? 'raportul: +' + F.rap.pct : '', record && F.vechi.scor > 0 ? 'Record nou! Înainte: ' + nr(F.vechi.scor) : F.vechi.scor > 0 ? alCui + ': ' + nr(Math.max(F.vechi.scor, F.scor)) : F.smax >= 3 ? 'Cea mai lungă serie fără greșeală: ' + F.smax : ''].filter(Boolean).join(' · ');
     const leg = (id) => Raport.legaturi(ctx.cazuri[id])[0], inMat = (id, text) => { const l = leg(id); return l ? `<a class="f-mat" href="${esc(l.url)}" target="_blank" rel="noopener">${text || 'în material'} ›</a>` : ''; };
     let h = '';
     if (F.rap) {                  // după raport: noțiunile nespuse, cu locul lor din material
