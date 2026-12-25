@@ -1,5 +1,5 @@
 {
- "_citeste": "Cazurile jocului. Un caz spune din ce deck vine fiecare fapt (`surse`) și ce se bifează la raportul de gardă (`raport`, cu !!roșu!! pe ce dă puncte). În pasul 1 sunt cele trei cazuri-model; `gata: false` înseamnă că jocul nu îl folosește încă.",
+ "_citeste": "Cazurile jocului. Un caz spune din ce deck vine fiecare fapt (`surse`) și ce se bifează la raportul de gardă (`raport`, cu !!roșu!! pe ce dă puncte). În pasul 1 sunt cele trei cazuri-model; `gata: false` înseamnă că jocul nu îl folosește încă. `rezolvare.corect` = răspunsul de elecție (punctaj întreg); `rezolvare.acceptat` = răspunsuri pe care LP-ul le dă și ele ca bune (pacientul își revine, fără bonusul „din prima”, iar fișa spune ce scrie în LP); `rezolvare.urmari` = ce se întâmplă la o alegere greșită despre care LP-ul spune ceva (`nota` e formularea din LP, arătată după greșeală).",
  "cazuri": [
   {
    "id": "absenta-eeg-etosuximida",
@@ -20,7 +20,12 @@
     {
      "deck": "farma-lp03-anim",
      "cauta": "etosuximida",
-     "ce": "etosuximida e medicamentul de elecție în absențe; carbamazepina poate agrava absențele și crizele mioclonice; Cazul 4 din LP: copil de 4 ani care se oprește brusc și privește fix câteva secunde"
+     "ce": "etosuximida e medicamentul de elecție în absențe; carbamazepina poate agrava absențele și crizele mioclonice; Cazul 4 din LP: copil de 4 ani care se oprește brusc și privește în gol câteva secunde"
+    },
+    {
+     "deck": "farma-lp03-anim",
+     "cauta": "Unde nu merge",
+     "ce": "tabelul „Ce medicament, în ce tip de criză”, ambele jumătăți. Merg în absențe: acid valproic, etosuximidă (absențe tipice, de elecție), lamotrigină, topiramat; clonazepam: adjuvant, util mai ales în mioclonii și absențe. Incert la absențe: levetiracetam, zonisamidă. Pot agrava absențele: carbamazepină (și crizele mioclonice), oxcarbazepină (și miocloniile). Nu în absențe: fenitoină, fenobarbital, lacosamidă, gabapentină; pregabalină: doar crize focale, ca adjuvant. Cazul 4 pe noțiuni: „valproatul: și el indicat în absențe, cu spectru foarte larg”; pe rețeta cazului: etosuximidă, valproat de sodiu, nitrazepam."
     }
    ],
    "pacient": {
@@ -40,7 +45,7 @@
        "parietal drept"
       ]
      },
-     "ce_vezi_la_pat": "S-a oprit în mijlocul propoziției. Privește fix, nu răspunde."
+     "ce_vezi_la_pat": "S-a oprit brusc din ce făcea. Privește fix, câteva secunde."
     }
    },
    "rezolvare": {
@@ -48,10 +53,66 @@
     "corect": [
      "etosuximidă"
     ],
+    "acceptat": {
+     "acid valproic": "Și el e indicat în absențe, cu spectru foarte larg. Medicamentul de elecție e etosuximida.",
+     "lamotrigină": "Se folosește și ea în absențe. Medicamentul de elecție e etosuximida.",
+     "topiramat": "În tabelul din LP merge și în absențe: spectru larg, dar poate produce efecte cognitive. Medicamentul de elecție e etosuximida."
+    },
     "urmari": {
      "carbamazepină": {
       "efect": "agravare",
-      "text": "Absențele s-au înmulțit."
+      "text": "Absențele s-au agravat.",
+      "nota": "poate agrava absențele și crizele mioclonice"
+     },
+     "oxcarbazepină": {
+      "efect": "agravare",
+      "text": "Absențele s-au agravat.",
+      "nota": "poate agrava absențele și miocloniile"
+     },
+     "clonazepam": {
+      "efect": "adjuvant",
+      "text": "Singur, nu a fost de ajuns.",
+      "nota": "adjuvant, util mai ales în mioclonii și absențe"
+     },
+     "nitrazepam": {
+      "efect": "adjuvant",
+      "text": "Singur, nu a fost de ajuns.",
+      "nota": "e pe rețeta Cazului 4, alături de etosuximidă și valproat"
+     },
+     "fenitoină": {
+      "efect": "nimic",
+      "text": null,
+      "nota": "nu în absențe"
+     },
+     "fenobarbital": {
+      "efect": "nimic",
+      "text": null,
+      "nota": "nu în absențe și mioclonice"
+     },
+     "lacosamidă": {
+      "efect": "nimic",
+      "text": null,
+      "nota": "nu în absențe și mioclonice"
+     },
+     "gabapentină": {
+      "efect": "nimic",
+      "text": null,
+      "nota": "nu în generalizate, absențe, mioclonice sau status"
+     },
+     "pregabalină": {
+      "efect": "nimic",
+      "text": null,
+      "nota": "doar crize focale, ca adjuvant"
+     },
+     "levetiracetam": {
+      "efect": "nimic",
+      "text": null,
+      "nota": "la absențe e trecut „incert”"
+     },
+     "zonisamidă": {
+      "efect": "nimic",
+      "text": null,
+      "nota": "la absențe e trecut „incert”"
      }
     }
    },
@@ -60,7 +121,16 @@
     "absența: !!privire fixă!!, câteva secunde, se oprește din ce făcea",
     "!!etosuximida!!: medicamentul de elecție"
    ],
-   "gata": true
+   "gata": true,
+   "verificat": {
+    "cand": "25.12.2026",
+    "cum": "verificator independent (subagent care a primit doar cazul și textul deck-urilor fizio-lp05 și farma-lp03)",
+    "de_stiut": [
+     "Legătura absență ↔ complexe vârf-undă vine din tematica OSPE; deck-ul spune singur că materialul de LP nu scrie la ce tip de criză apare complexul. Nu se afișează ca „În LP”.",
+     "Desenul EEG e cel al stației din deck (4 canale, fond normal, descărcare în toate canalele, fond normal). Sursa nu dă nicio frecvență: desenul nu are voie să afișeze sau să puncteze o cifră.",
+     "Pentru medicamentele despre care LP-ul nu spune nimic la absențe, „Nu și-a revenit” e convenția jocului, fără „În LP”."
+    ]
+   }
   },
   {
    "id": "supradoza-morfina-naloxona",

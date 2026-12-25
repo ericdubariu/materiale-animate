@@ -100,13 +100,14 @@ const Consult = (() => {
       const util = f.probe.filter((n) => q.probe[n] && q.probe[n].util);
       h += `<div class="p-sus"><h2>Fișa cazului</h2>${cip(q)}</div>`;
       h += `<div class="fisa"><small>PROBA ALEASĂ</small><b>${esc(util.join(', ') || (f.probe.length ? f.probe.join(', ') : 'fără probă'))}</b>${util.length ? '<i class="bifa"></i>' : ''}</div>`;
-      h += `<div class="fisa"><small>${caz.rezolvare.tip === 'medicament' ? 'TRATAMENTUL' : 'CONCLUZIA'}</small><b>${esc(cap(f.cu || ''))}</b><i class="bifa"></i></div>`;
+      h += `<div class="fisa"><small>${caz.rezolvare.tip === 'medicament' ? 'TRATAMENTUL' : 'CONCLUZIA'}</small><b>${esc(cap(f.cu || ''))}</b><i class="bifa ${f.nota ? 'slab' : ''}"></i></div>`;
+      if (f.nota) h += `<div class="card galben"><small>ÎN LP</small><p>${esc(f.nota)}</p></div>`;
       h += `<div class="fisa"><small>TIMP LA PAT</small><b>${Math.floor(f.sec / 60)}:${String(f.sec % 60).padStart(2, '0')}</b></div>`;
-      h += `<div class="puncte">${STEA}<b>+${f.pts}</b></div><p class="gri centru">100 pentru caz · viteză +${f.viteza}${f.prima ? ' · din prima +' + f.prima : ''}</p>`;
+      h += `<div class="puncte">${STEA}<b>+${f.pts}</b></div><p class="gri centru">100 pentru caz · viteză +${f.viteza}${f.prima ? ' · din prima +' + f.prima : ''}${f.nota ? ' · nu e cel de elecție' : ''}</p>`;
       h += `<button class="btn plin" data-act="iesi" data-e data-q>${kbd('E')} înapoi pe secție</button>`;
     } else if (V.ecran === 'gresit') {
       const nz = q.necaz || {};
-      h += `<div class="p-sus"><h2>Nu și-a revenit</h2>${cip(q)}</div><div class="card rosu"><small>I-AI DAT</small><p class="mare">${esc(cap(nz.nume || ''))}</p>${nz.text ? `<p>${esc(nz.text)}</p>` : ''}</div><p class="gri">Răbdarea a scăzut. Alege din nou.</p><button class="btn plin" data-act="radacina" data-e data-q>${kbd('E')} înapoi la materii</button>`;
+      h += `<div class="p-sus"><h2>Nu și-a revenit</h2>${cip(q)}</div><div class="card rosu"><small>I-AI DAT</small><p class="mare">${esc(cap(nz.nume || ''))}</p>${nz.text ? `<p>${esc(nz.text)}</p>` : ''}${nz.nota ? `<p class="gri">În LP: ${esc(nz.nota)}.</p>` : ''}</div><p class="gri">Răbdarea a scăzut. Alege din nou.</p><button class="btn plin" data-act="radacina" data-e data-q>${kbd('E')} înapoi la materii</button>`;
     }
     el.innerHTML = h; V.sel = -1;
     if (V.ecran === 'lista') { const inp = el.querySelector('#cauta'); if (inp && !document.body.classList.contains('atingere')) inp.focus({ preventScroll: true }); filtreaza(''); }

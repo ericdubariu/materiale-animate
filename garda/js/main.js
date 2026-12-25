@@ -3,7 +3,7 @@
    Încarcă datele, ține o „gazdă” locală (simularea + boții), desenează la fiecare cadru și schimbă ecranele (start, joc, final).
    Pentru jocul în doi (pasul 3): gazda rămâne cea care cheamă Sim.pas; ceilalți îi trimit intrările lor și primesc starea S. */
 (async function () {
-  const VER = 'p1b';
+  const VER = 'p1d';
   const $ = (s) => document.querySelector(s);
   const canvas = $('#c'), g = canvas.getContext('2d'), scenaEl = $('#scena');
   const demo = /[?&]demo=1/.test(location.search), viteza = Math.min(8, +(new URLSearchParams(location.search).get('viteza')) || 1);   // ?demo=1: joacă singur · ?viteza=3: pentru teste
@@ -67,7 +67,7 @@
     $('#f-stele').innerHTML = [0, 1, 2].map((i) => STEA(i < S.stele)).join('');
     $('#f-scor').textContent = nr(S.scor);
     $('#f-record').textContent = record && vechi.scor > 0 ? 'Record nou! Înainte: ' + nr(vechi.scor) : vechi.scor > 0 ? 'Recordul tău: ' + nr(Math.max(vechi.scor, S.scor)) : '';
-    let h = S.fise.map((f) => `<div class="f-rand ${f.ok ? '' : 'rau'}"><span class="f-pat">${f.pat + 1}</span><span class="f-ce">${f.ok ? esc(Ward.cap(f.cu || '')) + (f.gres ? ' <i>(după ' + f.gres + (f.gres === 1 ? ' greșeală' : ' greșeli') + ')</i>' : ' <i>din prima</i>') : 'a plecat netratat'}</span><b>${f.ok ? '+' + f.pts : '0'}</b></div>`).join('');
+    let h = S.fise.map((f) => `<div class="f-rand ${f.ok ? '' : 'rau'}"><span class="f-pat">${f.pat + 1}</span><span class="f-ce">${f.ok ? esc(Ward.cap(f.cu || '')) + (f.gres ? ' <i>(după ' + f.gres + (f.gres === 1 ? ' greșeală' : ' greșeli') + ')</i>' : f.nota ? ' <i>(merge, dar nu e cel de elecție)</i>' : ' <i>din prima</i>') : 'a plecat netratat'}</span><b>${f.ok ? '+' + f.pts : '0'}</b></div>`).join('');
     if (S.bonus) h += `<div class="f-rand"><span class="f-pat">◷</span><span class="f-ce">timp rămas</span><b>+${S.bonus}</b></div>`;
     const ramasi = nivel.pacienti.total - S.fise.length; if (ramasi > 0) h += `<div class="f-rand gol"><span class="f-pat">·</span><span class="f-ce">${ramasi === 1 ? 'un pacient n-a mai apucat' : ramasi + ' pacienți n-au mai apucat'} să fie văzut${ramasi === 1 ? '' : 'i'}</span><b></b></div>`;
     $('#f-fise').innerHTML = h;

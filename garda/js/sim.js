@@ -45,6 +45,15 @@ const Sim = (() => {
   function aparatLaPat(S, g, tip, pat) { const b = g.paturi[pat]; return S.ap.some((d) => d.tip === tip && d.pat === pat && d.de == null && Math.abs(d.x - b.dx) < 36 && Math.abs(d.y - b.dy) < 36); }
   const eCorect = (caz, nume) => (caz.rezolvare.corect || []).some((c) => fold(c) === fold(nume));
   function urmare(caz, nume) { const u = caz.rezolvare.urmari || {}; for (const k in u) if (fold(k) === fold(nume)) return u[k]; return null; }
+  // răspuns pe care LP-ul îl dă și el ca bun, fără să fie cel de elecție: întoarce nota din LP (sau null)
+  function acceptat(caz, nume) { const u = caz.rezolvare.acceptat || {}; for (const k in u) if (fold(k) === fold(nume)) return u[k]; return null; }
+  function rezolva(S, ctx, q, P, nume, tip) {
+    const caz = ctx.cazuri[q.caz];
+    if (caz.rezolvare.tip === tip && eCorect(caz, nume)) return tratat(S, ctx, q, P, nume, null);
+    const nota = caz.rezolvare.tip === tip ? acceptat(caz, nume) : null;
+    if (nota != null) return tratat(S, ctx, q, P, nume, nota);
+    gresit(S, ctx, q, nume, P);
+  }
 
   /* ---------- starea de început ---------- */
   function creeaza(ctx, opt = {}) {
@@ -89,17 +98,18 @@ const Sim = (() => {
   /* ---------- acțiuni ---------- */
   function intraConsult(S, P, q) { P.consult = q.id; q.doc = P.id; P.vx = P.vy = 0; S.ev.push({ t: 'consult', by: P.id, pid: q.id, pat: q.pat }); }
   function iesiConsult(S, P) { const q = S.pac.find((x) => x.id === P.consult); if (q && q.doc === P.id) q.doc = null; P.consult = null; S.ev.push({ t: 'iesit', by: P.id }); }
-  function tratat(S, ctx, q, P, cu) {
+  function tratat(S, ctx, q, P, cu, nota) {
     const b = geo(ctx.harta).paturi[q.pat];
-    const viteza = Math.round(10 * clamp(q.rab)) * 10, prima = q.gres === 0 ? 50 : 0, pts = 100 + viteza + prima;
+    const viteza = Math.round(10 * clamp(q.rab)) * 10, prima = q.gres === 0 && !nota ? 50 : 0, pts = 100 + viteza + prima;
     S.scor += pts; q.st = 'bine'; q.ok = true; q.ramas = 2.2; q.cu = cu; q.pts = pts; q.sec = Math.round(S.t - q.tAst);
-    S.fise.push({ pid: q.id, caz: q.caz, pat: q.pat, ok: true, pts, viteza, prima, gres: q.gres, sec: q.sec, probe: Object.keys(q.probe), cu });
+    S.fise.push({ pid: q.id, caz: q.caz, pat: q.pat, ok: true, pts, viteza, prima, gres: q.gres, sec: q.sec, probe: Object.keys(q.probe), cu, nota: nota || null });
     S.cer = S.cer.filter((k) => k.pid !== q.id);
     S.ev.push({ t: 'tratat', pid: q.id, pat: q.pat, pts, x: b.sx, y: b.sy, by: P.id, prima: !!prima });
   }
   function gresit(S, ctx, q, nume, P) {
     const u = urmare(ctx.cazuri[q.caz], nume), b = geo(ctx.harta).paturi[q.pat];
-    q.gres++; q.rab = Math.max(0.04, q.rab - (u ? 0.22 : 0.12)); q.necaz = { nume, text: u ? u.text : null, efect: u ? u.efect : null, t: S.t };
+    const agr = !!(u && u.efect === 'agravare');
+    q.gres++; q.rab = Math.max(0.04, q.rab - (agr ? 0.22 : 0.12)); q.necaz = { nume, text: u ? u.text : null, efect: u ? u.efect : null, nota: u ? u.nota || null : null, t: S.t };
     S.ev.push({ t: 'gresit', pid: q.id, pat: q.pat, nume, text: u ? u.text : null, by: P.id, x: b.sx, y: b.sy });
   }
   function pleaca(S, ctx, q) {
@@ -114,8 +124,7 @@ const Sim = (() => {
     const c = P.carry; P.carry = null;
     const r = S.pac.find((x) => x.rx && x.rx.id === c.id); if (r) r.rx = null;
     S.cer = S.cer.filter((k) => !(k.tip === 'cutie' && k.rx === c.id));
-    const caz = ctx.cazuri[q.caz];
-    if (caz.rezolvare.tip === 'medicament' && eCorect(caz, c.nume)) tratat(S, ctx, q, P, c.nume); else gresit(S, ctx, q, c.nume, P);
+    rezolva(S, ctx, q, P, c.nume, 'medicament');
     if (!P.bot && q.doc == null) intraConsult(S, P, q);     // rezultatul îl vezi față în față
   }
   function arunca(S, ctx, g, P) {
@@ -161,8 +170,7 @@ const Sim = (() => {
         S.ev.push({ t: 'reteta', pid: p.id, nume: a.nume, by: P.id }); break;
       }
       case 'concl': {
-        if (!p || p.st !== 'asteapta') return; const caz = ctx.cazuri[p.caz];
-        if (caz.rezolvare.tip === 'concluzie' && eCorect(caz, a.nume)) tratat(S, ctx, p, P, a.nume); else gresit(S, ctx, p, a.nume, P); break;
+        if (!p || p.st !== 'asteapta') return; rezolva(S, ctx, p, P, a.nume, 'concluzie'); break;
       }
       case 'cere': {
         if (!p || p.st !== 'asteapta') return;

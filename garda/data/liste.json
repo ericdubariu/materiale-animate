@@ -162,5 +162,371 @@
    "zonisamidă",
    "zopiclonă"
   ]
- }
+ },
+ "lp": {
+  "farma": {
+   "acid valproic": [
+    "farma-lp03"
+   ],
+   "alprazolam": [
+    "farma-lp03",
+    "farma-lp04"
+   ],
+   "amfetamină": [
+    "farma-lp01"
+   ],
+   "amisulprid": [
+    "farma-lp03"
+   ],
+   "amitriptilină": [
+    "farma-lp04"
+   ],
+   "anestezină": [
+    "farma-lp02"
+   ],
+   "aripiprazol": [
+    "farma-lp03"
+   ],
+   "articaină": [
+    "farma-lp02"
+   ],
+   "atomoxetină": [
+    "farma-lp01"
+   ],
+   "atracuriu": [
+    "farma-lp05"
+   ],
+   "baclofen": [
+    "farma-lp05"
+   ],
+   "benserazidă": [
+    "farma-lp02"
+   ],
+   "benzocaină": [
+    "farma-lp02"
+   ],
+   "bupivacaină": [
+    "farma-lp02"
+   ],
+   "buprenorfină": [
+    "farma-lp05"
+   ],
+   "bupropion": [
+    "farma-lp04"
+   ],
+   "buspironă": [
+    "farma-lp04"
+   ],
+   "cafeină": [
+    "farma-lp01"
+   ],
+   "carbamazepină": [
+    "farma-lp03"
+   ],
+   "carbidopa": [
+    "farma-lp02"
+   ],
+   "citalopram": [
+    "farma-lp04"
+   ],
+   "clomipramină": [
+    "farma-lp04"
+   ],
+   "clonazepam": [
+    "farma-lp03",
+    "farma-lp04"
+   ],
+   "clozapină": [
+    "farma-lp03"
+   ],
+   "cocaină": [
+    "farma-lp01",
+    "farma-lp02"
+   ],
+   "codeină": [
+    "farma-lp05"
+   ],
+   "dantrolen": [
+    "farma-lp02",
+    "farma-lp03",
+    "farma-lp05"
+   ],
+   "diazepam": [
+    "farma-lp01",
+    "farma-lp03",
+    "farma-lp04"
+   ],
+   "dihidrocodeină": [
+    "farma-lp05"
+   ],
+   "donepezil": [
+    "farma-lp01",
+    "farma-lp02"
+   ],
+   "duloxetină": [
+    "farma-lp04"
+   ],
+   "entacaponă": [
+    "farma-lp02"
+   ],
+   "escitalopram": [
+    "farma-lp04"
+   ],
+   "etosuximidă": [
+    "farma-lp03"
+   ],
+   "fenitoină": [
+    "farma-lp03"
+   ],
+   "fenobarbital": [
+    "farma-lp03",
+    "farma-lp04"
+   ],
+   "fentanil": [
+    "farma-lp05"
+   ],
+   "flumazenil": [
+    "farma-lp02",
+    "farma-lp04"
+   ],
+   "fluoxetină": [
+    "farma-lp04"
+   ],
+   "fluvoxamină": [
+    "farma-lp04"
+   ],
+   "fosfenitoină": [
+    "farma-lp03"
+   ],
+   "gabapentină": [
+    "farma-lp03"
+   ],
+   "galantamină": [
+    "farma-lp02"
+   ],
+   "haloperidol": [
+    "farma-lp03"
+   ],
+   "izofluran": [
+    "farma-lp02"
+   ],
+   "ketamină": [
+    "farma-lp01",
+    "farma-lp02"
+   ],
+   "lacosamidă": [
+    "farma-lp03"
+   ],
+   "lamotrigină": [
+    "farma-lp03"
+   ],
+   "levetiracetam": [
+    "farma-lp03"
+   ],
+   "levodopa": [
+    "farma-lp02"
+   ],
+   "levomepromazină": [
+    "farma-lp03"
+   ],
+   "lidocaină": [
+    "farma-lp02"
+   ],
+   "lorazepam": [
+    "farma-lp03",
+    "farma-lp04"
+   ],
+   "memantină": [
+    "farma-lp01",
+    "farma-lp02"
+   ],
+   "metadonă": [
+    "farma-lp05"
+   ],
+   "metilfenidat": [
+    "farma-lp01"
+   ],
+   "midazolam": [
+    "farma-lp02",
+    "farma-lp04"
+   ],
+   "mirtazapină": [
+    "farma-lp04"
+   ],
+   "modafinil": [
+    "farma-lp01"
+   ],
+   "morfină": [
+    "farma-lp05"
+   ],
+   "naloxonă": [
+    "farma-lp05"
+   ],
+   "naltrexonă": [
+    "farma-lp05"
+   ],
+   "neostigmină": [
+    "farma-lp05"
+   ],
+   "nitrazepam": [
+    "farma-lp03",
+    "farma-lp04"
+   ],
+   "olanzapină": [
+    "farma-lp03"
+   ],
+   "oxcarbazepină": [
+    "farma-lp03"
+   ],
+   "oxicodonă": [
+    "farma-lp05"
+   ],
+   "paroxetină": [
+    "farma-lp04"
+   ],
+   "petidină": [
+    "farma-lp02",
+    "farma-lp05"
+   ],
+   "pramipexol": [
+    "farma-lp02",
+    "farma-lp03"
+   ],
+   "pregabalină": [
+    "farma-lp03"
+   ],
+   "procaină": [
+    "farma-lp02"
+   ],
+   "propofol": [
+    "farma-lp02"
+   ],
+   "quetiapină": [
+    "farma-lp03"
+   ],
+   "rasagilină": [
+    "farma-lp02"
+   ],
+   "risperidonă": [
+    "farma-lp03"
+   ],
+   "rivastigmină": [
+    "farma-lp02"
+   ],
+   "rocuroniu": [
+    "farma-lp05"
+   ],
+   "ropinirol": [
+    "farma-lp02"
+   ],
+   "ropivacaină": [
+    "farma-lp02"
+   ],
+   "selegilină": [
+    "farma-lp02"
+   ],
+   "sertralină": [
+    "farma-lp04"
+   ],
+   "sevofluran": [
+    "farma-lp02"
+   ],
+   "suxametoniu": [
+    "farma-lp05"
+   ],
+   "tiaprid": [
+    "farma-lp03"
+   ],
+   "tiopental": [
+    "farma-lp02"
+   ],
+   "tolperison": [
+    "farma-lp05"
+   ],
+   "topiramat": [
+    "farma-lp03"
+   ],
+   "tramadol": [
+    "farma-lp04",
+    "farma-lp05"
+   ],
+   "trazodonă": [
+    "farma-lp04"
+   ],
+   "trihexifenidil": [
+    "farma-lp02",
+    "farma-lp03"
+   ],
+   "venlafaxină": [
+    "farma-lp04"
+   ],
+   "ziprasidonă": [
+    "farma-lp03"
+   ],
+   "zolpidem": [
+    "farma-lp02",
+    "farma-lp04"
+   ],
+   "zonisamidă": [
+    "farma-lp03"
+   ],
+   "zopiclonă": [
+    "farma-lp04"
+   ]
+  },
+  "fizio_probe": {
+   "Acuitatea vizuală (optotip)": [
+    "fizio-lp02"
+   ],
+   "Acumetria fonetică": [
+    "fizio-lp03"
+   ],
+   "Audiograma": [
+    "fizio-lp03"
+   ],
+   "Câmpul vizual": [
+    "fizio-lp02"
+   ],
+   "Electroencefalograma (EEG)": [
+    "fizio-lp05"
+   ],
+   "Electromiograma (EMG)": [
+    "fizio-lp04"
+   ],
+   "Electrooculograma": [
+    "fizio-lp02"
+   ],
+   "Proba Rinne": [
+    "fizio-lp03"
+   ],
+   "Proba Schwabach": [
+    "fizio-lp03"
+   ],
+   "Proba Weber": [
+    "fizio-lp03"
+   ],
+   "Reflexele cutanate abdominale": [
+    "fizio-lp01"
+   ],
+   "Reflexele osteotendinoase": [
+    "fizio-lp01"
+   ],
+   "Reflexograma achileană": [
+    "fizio-lp01"
+   ],
+   "Reflexul cutanat plantar": [
+    "fizio-lp01"
+   ],
+   "Reflexul pupilar": [
+    "fizio-lp02"
+   ],
+   "Timpul de reacție": [
+    "fizio-lp01"
+   ],
+   "Viteza de conducere nervoasă": [
+    "fizio-lp04"
+   ]
+  }
+ },
+ "_verificat": "Numele din liste au fost căutate cu unelte/liste-din-deckuri.py în textul deck-urilor publice; `lp` spune în ce LP apare fiecare."
 }
