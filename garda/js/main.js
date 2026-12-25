@@ -5,7 +5,7 @@
    În doi: GAZDA rulează simularea și trimite starea; OASPETELE își trimite rapoartele și desenează ce primește (js/session.js).
    Cine e în cameră și cum se ține legătura e în js/camera.js; aici se leagă mesajele de joc de sesiune și de ecrane. */
 (async function () {
-  const VER = 'p4a';
+  const VER = 'p4a1';
   const STAGIAR = { piele: '#FFD2A8', par: '#C96A2B', hs: 'cret', fh: '', acc: 'ochelari', halat: '#BDF5D3' };
   const $ = (s) => document.querySelector(s);
   const canvas = $('#c'), g = canvas.getContext('2d'), scenaEl = $('#scena');

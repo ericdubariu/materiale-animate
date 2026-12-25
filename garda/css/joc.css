@@ -1,4 +1,4 @@
-@import url(fonts.css?v=p4a);
+@import url(fonts.css?v=p4a1);
 :root{--u:1px;--ox:0px;--oy:0px;--gri:#9A9A9A;--gri2:#5E5E5E}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}

@@ -22,7 +22,8 @@ const Alegere = (() => {
     return { v: 1, niv, listeToate: !!a.listeToate };
   }
   function init(o) {
-    el = o.el; cazuri = o.cazuri; liste = o.liste; M = Object.assign({}, o.materie, { materii: o.materie.materii.filter((m) => cazuri.some((c) => c.gata !== false && (c.materii || []).indexOf(m.k) >= 0)) });      // o materie fără niciun caz nu se arată salvat = o.salvat; salveaza = o.salveaza; peSchimbare = o.peSchimbare; colegF = o.coleg || null;
+    el = o.el; cazuri = o.cazuri; liste = o.liste; M = Object.assign({}, o.materie, { materii: o.materie.materii.filter((m) => cazuri.some((c) => c.gata !== false && (c.materii || []).indexOf(m.k) >= 0)) });
+    salvat = o.salvat; salveaza = o.salveaza; peSchimbare = o.peSchimbare; colegF = o.coleg || null;
     sel = curata(salvat.alegere) || tot();
     const V = salvat.alegere || {}, st = Array.isArray(V.stiute) ? V.stiute : M.materii.filter((m) => m.k === 'fizio' || m.k === 'farma').reduce((a, m) => a.concat(m.lp.map((l) => l.id)), []), L = toateLp();
     if (L.filter((l) => st.indexOf(l.id) >= 0).every((l) => areLp(l.id) && sel.niv[l.id].length === l.niveluri.length)) L.forEach((l) => { if (st.indexOf(l.id) < 0) sel.niv[l.id] = l.niveluri.map((n) => n.id); });
