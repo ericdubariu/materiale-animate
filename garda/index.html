@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="css/joc.css?v=p1d">
+<link rel="stylesheet" href="css/joc.css?v=p2a">
 </head>
 <body class="in-start">
 <div id="scena"><canvas id="c"></canvas></div>
@@ -18,12 +18,15 @@
 <div id="start" class="ecran">
   <div class="start-jos">
     <p class="nivel" id="nivel-nume"></p>
+    <button id="b-alegere" class="btn-alegere" disabled><span class="ba-e">PACIENȚII VIN DIN</span><b id="alegere-rezumat">…</b><em>schimbă <kbd>M</kbd></em></button><br>
     <button id="b-start" class="btn-mare" disabled>Se încarcă…</button>
     <div class="cum taste"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> mergi</span><span><kbd>Shift</kbd> fugi</span><span><kbd>E</kbd> acționezi</span><span><kbd>Spațiu</kbd> arunci cutia</span><span><kbd>Q</kbd> înapoi</span></div>
     <div class="cum degete"><span>maneta din stânga: mergi (până la capăt: fugi)</span><span>butonul din dreapta: acționezi</span></div>
     <p class="mic" id="nivel-idee"></p>
   </div>
 </div>
+
+<div id="alegere" class="ecran" hidden></div>
 
 <div id="final" class="ecran" hidden>
   <div class="final-cutie">
@@ -32,7 +35,7 @@
     <div class="scor-mare" id="f-scor">0</div>
     <p class="record" id="f-record"></p>
     <div class="fise" id="f-fise"></div>
-    <button id="b-iar" class="btn-mare">Încă o tură <kbd>E</kbd></button>
+    <div class="f-but"><button id="b-iar" class="btn-mare">Încă o tură <kbd>E</kbd></button><button id="b-materie" class="btn-doi">Alege din ce vin pacienții</button></div>
   </div>
 </div>
 
@@ -46,18 +49,19 @@
 <div id="roteste"><div><b>Întoarce telefonul pe lat</b><span>Jocul se joacă cu ecranul culcat.</span></div></div>
 <div id="eroare" hidden></div>
 
-<script src="js/kit.js?v=p1d"></script>
-<script src="js/actors.js?v=p1d"></script>
-<script src="js/bust.js?v=p1d"></script>
-<script src="js/cover.js?v=p1d"></script>
-<script src="js/sim.js?v=p1d"></script>
-<script src="js/bot.js?v=p1d"></script>
-<script src="js/session.js?v=p1d"></script>
-<script src="js/raw.js?v=p1d"></script>
-<script src="js/ward.js?v=p1d"></script>
-<script src="js/consult.js?v=p1d"></script>
-<script src="js/input.js?v=p1d"></script>
-<script src="js/sfx.js?v=p1d"></script>
-<script src="js/main.js?v=p1d"></script>
+<script src="js/kit.js?v=p2a"></script>
+<script src="js/actors.js?v=p2a"></script>
+<script src="js/bust.js?v=p2a"></script>
+<script src="js/cover.js?v=p2a"></script>
+<script src="js/sim.js?v=p2a"></script>
+<script src="js/bot.js?v=p2a"></script>
+<script src="js/session.js?v=p2a"></script>
+<script src="js/raw.js?v=p2a"></script>
+<script src="js/ward.js?v=p2a"></script>
+<script src="js/consult.js?v=p2a"></script>
+<script src="js/alegere.js?v=p2a"></script>
+<script src="js/input.js?v=p2a"></script>
+<script src="js/sfx.js?v=p2a"></script>
+<script src="js/main.js?v=p2a"></script>
 </body>
 </html>

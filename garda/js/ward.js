@@ -15,13 +15,14 @@ const Ward = (() => {
 
   function lookPac(q, caz) {
     const r = (k) => hash(q.chip * 0.731 + k * 17.3), copil = /copil/.test((caz && caz.pacient && caz.pacient.cine) || '');
-    const hair = copil ? PAR_COPIL[Math.floor(r(3) * PAR_COPIL.length)] : HAIR[Math.floor(r(3) * HAIR.length)];
+    const batran = /v[âa]rstnic/.test((caz && caz.pacient && caz.pacient.cine) || '');
+    const hair = copil ? PAR_COPIL[Math.floor(r(3) * PAR_COPIL.length)] : batran ? '#D5D9E0' : HAIR[Math.floor(r(3) * HAIR.length)];
     return { col: CUL_PAC[Math.floor(r(1) * CUL_PAC.length)], skin: SKIN[Math.floor(r(2) * SKIN.length)], hair, hs: copil ? 'teen' : ['short', 'long', 'bun', 'curly'][Math.floor(r(4) * 4)], sc: copil ? 0.88 : 1, copil };
   }
 
   function eveniment(e, T) {
-    if (e.t === 'tratat') { fx.push({ k: 'scantei', x: e.x, y: e.y - 110, t0: T, n: 14, R: 150, col: C.verde, dur: 1 }, { k: 'cifra', x: e.x + 10, y: e.y + 70, t0: T, text: 'TRATAT  +' + e.pts, col: C.verde, size: 58, dur: 2.2 }, { k: 'confetti', x: e.x + 20, y: e.y - 120, t0: T }); scorT = T; alb = T; tremur = 10; tremurT = T; }
-    else if (e.t === 'gresit') { fx.push({ k: 'cifra', x: e.x, y: e.y - 150, t0: T, text: 'Nu și-a revenit', col: C.rosu, size: 44, dur: 2 }); tremur = 16; tremurT = T; }
+    if (e.t === 'tratat') { fx.push({ k: 'scantei', x: e.x, y: e.y - 110, t0: T, n: 14, R: 150, col: C.verde, dur: 1 }, { k: 'cifra', x: e.x + 10, y: e.y + 70, t0: T, text: (e.tip === 'concluzie' ? 'LĂMURIT  +' : 'TRATAT  +') + e.pts, col: C.verde, size: 58, dur: 2.2 }, { k: 'confetti', x: e.x + 20, y: e.y - 120, t0: T }); scorT = T; alb = T; tremur = 10; tremurT = T; }
+    else if (e.t === 'gresit') { fx.push({ k: 'cifra', x: e.x, y: e.y - 150, t0: T, text: e.tip === 'concluzie' ? 'Nu e asta' : 'Nu și-a revenit', col: C.rosu, size: 44, dur: 2 }); tremur = 16; tremurT = T; }
     else if (e.t === 'plecat') { fx.push({ k: 'cifra', x: e.x, y: e.y - 150, t0: T, text: 'A plecat', col: C.rosu, size: 48, dur: 2 }); tremur = 20; tremurT = T; }
     else if (e.t === 'asezat') fx.push({ k: 'cifra', x: e.x, y: e.y - 300, t0: T, text: 'Pacient nou', col: C.alb, size: 34, dur: 1.6 });
     else if (e.t === 'prins') fx.push({ k: 'scantei', x: e.x, y: e.y - 110, t0: T, n: 8, R: 70, col: C.galben, dur: 0.6 });

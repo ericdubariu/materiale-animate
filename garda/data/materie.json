@@ -1,0 +1,451 @@
+{
+ "_citeste": "Generat de unelte/materie-din-deckuri.py din deck-urile publice. Nu se scrie de mână.",
+ "site": "/materiale-m2/",
+ "materii": [
+  {
+   "k": "fizio",
+   "nume": "Fiziologie",
+   "lp": [
+    {
+     "id": "fizio-lp01",
+     "scurt": "LP 1",
+     "titlu": "Reflexele și timpul de reacție",
+     "path": "lp/fizio-lp01-nivele/index.html",
+     "slideuri": 25,
+     "niveluri": [
+      {
+       "id": "arcul",
+       "titlu": "Arcul reflex, mono- și polisinaptic",
+       "link": "#n1",
+       "de": 2,
+       "pana": 6
+      },
+      {
+       "id": "osteotendinoase",
+       "titlu": "Reflexele osteotendinoase",
+       "link": "#n2",
+       "de": 8,
+       "pana": 11
+      },
+      {
+       "id": "babinski",
+       "titlu": "Babinski și calea piramidală",
+       "link": "#n3",
+       "de": 13,
+       "pana": 15
+      },
+      {
+       "id": "reflexograma",
+       "titlu": "Reflexograma achileană și tiroida",
+       "link": "#n4",
+       "de": 17,
+       "pana": 20
+      },
+      {
+       "id": "reactia",
+       "titlu": "Timpul de reacție",
+       "link": "#n5",
+       "de": 22,
+       "pana": 24
+      }
+     ]
+    },
+    {
+     "id": "fizio-lp02",
+     "scurt": "LP 2",
+     "titlu": "Analizatorul vizual și electrooculografia",
+     "path": "lp/fizio-lp02-nivele/index.html",
+     "slideuri": 32,
+     "niveluri": [
+      {
+       "id": "baza",
+       "titlu": "Baza: ochiul, retina, pupila",
+       "link": "#n1",
+       "de": 2,
+       "pana": 6
+      },
+      {
+       "id": "miopie-hipermetropie",
+       "titlu": "Miopia și hipermetropia",
+       "link": "#n2",
+       "de": 7,
+       "pana": 11
+      },
+      {
+       "id": "astigmatism-prezbitism-cataracta",
+       "titlu": "Astigmatism, prezbitism, cataractă",
+       "link": "#n3",
+       "de": 13,
+       "pana": 17
+      },
+      {
+       "id": "camp-vizual",
+       "titlu": "Câmpul vizual",
+       "link": "#n4",
+       "de": 19,
+       "pana": 22
+      },
+      {
+       "id": "sacadele",
+       "titlu": "Mișcările sacadate",
+       "link": "#n5",
+       "de": 24,
+       "pana": 26
+      },
+      {
+       "id": "electrooculograma",
+       "titlu": "Electrooculograma",
+       "link": "#n6",
+       "de": 28,
+       "pana": 30
+      }
+     ]
+    },
+    {
+     "id": "fizio-lp03",
+     "scurt": "LP 3",
+     "titlu": "Analizatorul auditiv",
+     "path": "lp/fizio-lp03-nivele/index.html",
+     "slideuri": 18,
+     "niveluri": [
+      {
+       "id": "hipoacuzii",
+       "titlu": "Hipoacuziile și acumetria fonetică",
+       "link": "#n1",
+       "de": 2,
+       "pana": 5
+      },
+      {
+       "id": "diapazoane",
+       "titlu": "Probele cu diapazoane: Schwabach, Rinne, Weber",
+       "link": "#n2",
+       "de": 7,
+       "pana": 10
+      },
+      {
+       "id": "audiograma",
+       "titlu": "Audiometria și audiogramele",
+       "link": "#n3",
+       "de": 12,
+       "pana": 16
+      }
+     ]
+    },
+    {
+     "id": "fizio-lp04",
+     "scurt": "LP 4",
+     "titlu": "Electromiografia, conducerea nervoasă și preparatul neuromuscular",
+     "path": "lp/fizio-lp04-nivele/index.html",
+     "slideuri": 31,
+     "niveluri": [
+      {
+       "id": "um",
+       "titlu": "Unitatea motorie, contracțiile, electromiograful",
+       "link": "#n1",
+       "de": 2,
+       "pana": 7
+      },
+      {
+       "id": "trasee",
+       "titlu": "Recrutarea și traseele EMG",
+       "link": "#n2",
+       "de": 9,
+       "pana": 11
+      },
+      {
+       "id": "neuron-miopatie",
+       "titlu": "Boala neuronului motor vs. miopatia",
+       "link": "#n3",
+       "de": 13,
+       "pana": 15
+      },
+      {
+       "id": "secusa",
+       "titlu": "Stimularea, secusa și pragul",
+       "link": "#n4",
+       "de": 17,
+       "pana": 20
+      },
+      {
+       "id": "tetanos",
+       "titlu": "Superpoziția, tetanosul, oboseala",
+       "link": "#n5",
+       "de": 22,
+       "pana": 25
+      },
+      {
+       "id": "conducerea",
+       "titlu": "Viteza de conducere nervoasă",
+       "link": "#n6",
+       "de": 27,
+       "pana": 29
+      }
+     ]
+    },
+    {
+     "id": "fizio-lp05",
+     "scurt": "LP 5",
+     "titlu": "Electroencefalografia",
+     "path": "lp/fizio-lp05-anim/index.html",
+     "slideuri": 28,
+     "niveluri": [
+      {
+       "id": "semnalul",
+       "titlu": "De unde vine semnalul",
+       "link": "#n1",
+       "de": 2,
+       "pana": 8
+      },
+      {
+       "id": "ritmurile",
+       "titlu": "Ritmurile și aparatul",
+       "link": "#n2",
+       "de": 10,
+       "pana": 16
+      },
+      {
+       "id": "constienta-somnul",
+       "titlu": "Conștiența, somnul, moartea cerebrală",
+       "link": "#n3",
+       "de": 18,
+       "pana": 21
+      },
+      {
+       "id": "epilepsia",
+       "titlu": "Epilepsia și probele din LP",
+       "link": "#n4",
+       "de": 23,
+       "pana": 26
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "farma",
+   "nume": "Farmacologie",
+   "lp": [
+    {
+     "id": "farma-lp01",
+     "scurt": "LP 1",
+     "titlu": "Neurotransmițători. Stimulante centrale",
+     "path": "lp/farma-lp01-nivele/index.html",
+     "slideuri": 22,
+     "niveluri": [
+      {
+       "id": "baza",
+       "titlu": "Baza: sinapsa",
+       "link": "#n1",
+       "de": 2,
+       "pana": 5
+      },
+      {
+       "id": "amfetamina",
+       "titlu": "Amfetamina și derivații ei",
+       "link": "#n2",
+       "de": 6,
+       "pana": 10
+      },
+      {
+       "id": "cocaina-cafeina",
+       "titlu": "Cocaina și cafeina",
+       "link": "#n3",
+       "de": 12,
+       "pana": 14
+      },
+      {
+       "id": "intoxicatia",
+       "titlu": "Intoxicația acută",
+       "link": "#n4",
+       "de": 16,
+       "pana": 20
+      }
+     ]
+    },
+    {
+     "id": "farma-lp02",
+     "scurt": "LP 2",
+     "titlu": "Anestezice locale și generale. Parkinson și Alzheimer",
+     "path": "lp/farma-lp02-nivele/index.html",
+     "slideuri": 38,
+     "niveluri": [
+      {
+       "id": "locale",
+       "titlu": "Anestezicele locale",
+       "link": "#n1",
+       "de": 2,
+       "pana": 6
+      },
+      {
+       "id": "locale-riscuri",
+       "titlu": "Anestezice locale: riscurile",
+       "link": "#n2",
+       "de": 8,
+       "pana": 11
+      },
+      {
+       "id": "gabaa",
+       "titlu": "Anestezice pe GABA-A",
+       "link": "#n3",
+       "de": 13,
+       "pana": 17
+      },
+      {
+       "id": "ketamina",
+       "titlu": "Ketamina și inhalatoriile",
+       "link": "#n4",
+       "de": 19,
+       "pana": 21
+      },
+      {
+       "id": "levodopa",
+       "titlu": "Parkinson: levodopa",
+       "link": "#n5",
+       "de": 23,
+       "pana": 26
+      },
+      {
+       "id": "agonisti",
+       "titlu": "Parkinson: agoniștii, rețeta",
+       "link": "#n6",
+       "de": 28,
+       "pana": 30
+      },
+      {
+       "id": "alzheimer",
+       "titlu": "Medicația bolii Alzheimer",
+       "link": "#n7",
+       "de": 32,
+       "pana": 36
+      }
+     ]
+    },
+    {
+     "id": "farma-lp03",
+     "scurt": "LP 3",
+     "titlu": "Antipsihotice. Antiepileptice",
+     "path": "lp/farma-lp03-nivele/index.html",
+     "slideuri": 39,
+     "niveluri": [
+      {
+       "id": "antipsihotice",
+       "titlu": "Antipsihotice: mecanisme",
+       "link": "#n1",
+       "de": 2,
+       "pana": 7
+      },
+      {
+       "id": "antipsihotice-riscuri",
+       "titlu": "Antipsihotice: riscuri",
+       "link": "#n2",
+       "de": 9,
+       "pana": 14
+      },
+      {
+       "id": "antiepileptice",
+       "titlu": "Antiepileptice: mecanisme",
+       "link": "#n3",
+       "de": 16,
+       "pana": 20
+      },
+      {
+       "id": "antiepileptice-indicatii",
+       "titlu": "Antiepileptice: indicații",
+       "link": "#n4",
+       "de": 22,
+       "pana": 24
+      },
+      {
+       "id": "antiepileptice-riscuri",
+       "titlu": "Antiepileptice: riscuri",
+       "link": "#n5",
+       "de": 26,
+       "pana": 30
+      },
+      {
+       "id": "epilepsie-cazuri",
+       "titlu": "Epilepsie: cele 3 cazuri",
+       "link": "#n6",
+       "de": 32,
+       "pana": 37
+      }
+     ]
+    },
+    {
+     "id": "farma-lp04",
+     "scurt": "LP 4",
+     "titlu": "Antidepresive, anxiolitice și sedato-hipnotice",
+     "path": "lp/farma-lp04-anim/index.html",
+     "slideuri": 33,
+     "niveluri": [
+      {
+       "id": "isrs-isrn",
+       "titlu": "ISRS și ISRN",
+       "link": "#n1",
+       "de": 2,
+       "pana": 10
+      },
+      {
+       "id": "triciclice-atipice",
+       "titlu": "Triciclicele și atipicele",
+       "link": "#n2",
+       "de": 12,
+       "pana": 18
+      },
+      {
+       "id": "gaba-benzodiazepine",
+       "titlu": "GABA, benzodiazepinele și barbituricele",
+       "link": "#n3",
+       "de": 20,
+       "pana": 25
+      },
+      {
+       "id": "intoxicatia-benzodiazepine",
+       "titlu": "Intoxicația cu benzodiazepine",
+       "link": "#n4",
+       "de": 27,
+       "pana": 31
+      }
+     ]
+    },
+    {
+     "id": "farma-lp05",
+     "scurt": "LP 5",
+     "titlu": "Analgezice opioide. Miorelaxante",
+     "path": "lp/farma-lp05-anim/index.html",
+     "slideuri": 27,
+     "niveluri": [
+      {
+       "id": "opioide-mecanism",
+       "titlu": "Opioidele: grupe și mecanism",
+       "link": "#n1",
+       "de": 2,
+       "pana": 6
+      },
+      {
+       "id": "receptori-caz1",
+       "titlu": "Receptorii opioizi și cazul 1",
+       "link": "#n2",
+       "de": 8,
+       "pana": 11
+      },
+      {
+       "id": "dependenta-supradoza",
+       "titlu": "Dependența, sevrajul, supradoza",
+       "link": "#n3",
+       "de": 13,
+       "pana": 18
+      },
+      {
+       "id": "miorelaxante",
+       "titlu": "Miorelaxantele",
+       "link": "#n4",
+       "de": 20,
+       "pana": 25
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

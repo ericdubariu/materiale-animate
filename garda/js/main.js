@@ -3,7 +3,7 @@
    Încarcă datele, ține o „gazdă” locală (simularea + boții), desenează la fiecare cadru și schimbă ecranele (start, joc, final).
    Pentru jocul în doi (pasul 3): gazda rămâne cea care cheamă Sim.pas; ceilalți îi trimit intrările lor și primesc starea S. */
 (async function () {
-  const VER = 'p1d';
+  const VER = 'p2a';
   const $ = (s) => document.querySelector(s);
   const canvas = $('#c'), g = canvas.getContext('2d'), scenaEl = $('#scena');
   const demo = /[?&]demo=1/.test(location.search), viteza = Math.min(8, +(new URLSearchParams(location.search).get('viteza')) || 1);   // ?demo=1: joacă singur · ?viteza=3: pentru teste
@@ -27,25 +27,42 @@
 
   function eroare(msg) { const e = $('#eroare'); e.hidden = false; e.textContent = msg; }
   const J = (f) => fetch('data/' + f + '?v=' + VER).then((r) => { if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); });
-  let niv, caz, liste;
-  try { [niv, caz, liste] = await Promise.all([J('niveluri.json'), J('cazuri.json'), J('liste.json')]); }
+  let niv, caz, liste, materie;
+  try { [niv, caz, liste, materie] = await Promise.all([J('niveluri.json'), J('cazuri.json'), J('liste.json'), J('materie.json')]); }
   catch (e) { eroare('Nu s-au putut încărca datele jocului (' + e.message + '). Reîncarcă pagina.'); return; }
   try { await Promise.all([document.fonts.load('800 40px "Bricolage Grotesque"'), document.fonts.load('600 20px Inter'), document.fonts.load('700 20px Inter'), document.fonts.load('500 20px Inter')]); } catch (e) { /* merge și cu fontul sistemului */ }
 
   const nivel = niv.niveluri[0];
   ctx = { nivel, harta: niv.harti[nivel.harta], cazuri: Object.fromEntries(caz.cazuri.map((c) => [c.id, c])), liste };
+  // ?caz=id1,id2 (pentru probe): pacienții vin doar din cazurile acestea, chiar dacă nu sunt gata, cu listele întregi
+  const fortat = (new URLSearchParams(location.search).get('caz') || '').split(',').filter((id) => ctx.cazuri[id]);
+  Alegere.init({ el: $('#alegere'), materie, cazuri: caz.cazuri, liste, salvat, salveaza, peSchimbare: arataAlegerea });
   Consult.init({ el: $('#panou'), ctx, trimite: (a) => Input.act(a), eu });
   Input.init({ peTasta });
   $('#nivel-nume').innerHTML = '<b>Nivelul ' + nivel.nr + '</b> · ' + nivel.nume; $('#nivel-idee').textContent = nivel.idee;
-  const bs = $('#b-start'); bs.disabled = false; bs.innerHTML = 'Începe tura <kbd>E</kbd>';
+  const bs = $('#b-start'); bs.innerHTML = 'Începe tura <kbd>E</kbd>';
   bs.addEventListener('click', incepe); $('#b-iar').addEventListener('click', incepe);
+  const bal = $('#b-alegere'); bal.disabled = false; bal.addEventListener('click', () => { Alegere.deschide(); bal.blur(); });
+  $('#b-materie').addEventListener('click', () => { ecran('start'); Alegere.deschide(); });
+  // ce e ales acum, pe ecranul de start; fără niciun caz, tura nu pornește
+  function arataAlegerea() {
+    const R = Alegere.rezumat(), n = fortat.length || R.cazuri;
+    $('#alegere-rezumat').textContent = fortat.length ? 'cazuri de probă: ' + fortat.join(', ') : R.text + ' · ' + R.cazuriTxt;
+    bal.classList.toggle('zero', !n); bs.disabled = !n; $('#b-iar').disabled = !n;
+  }
+  arataAlegerea();
   const bsn = $('#b-sunet'); Sfx.mut = salvat.sunet === false; bsn.classList.toggle('mut', Sfx.mut);
   bsn.addEventListener('click', () => { Sfx.mut = !Sfx.mut; salvat.sunet = !Sfx.mut; salveaza(); bsn.classList.toggle('mut', Sfx.mut); Sfx.porneste(); bsn.blur(); });
   gata = true;
 
   function ecran(m) { mod = m; document.body.classList.toggle('in-start', m === 'start'); document.body.classList.toggle('in-joc', m === 'joc'); document.body.classList.toggle('in-final', m === 'final'); $('#start').hidden = m !== 'start'; $('#final').hidden = m !== 'final'; }
   function incepe() {
-    if (!gata) return;
+    if (!gata || Alegere.deschis) return;
+    const alese = fortat.length ? fortat : Alegere.cazuriAlese();
+    if (!alese.length) { if (mod !== 'start') ecran('start'); Alegere.deschide(); return; }
+    // tura pornește cu cazurile alese și cu listele care țin de LP-urile alese (ctx e același obiect pe care îl citesc Consult și Sesiune)
+    ctx.nivel = Object.assign({}, nivel, { cazuri: alese });
+    ctx.liste = Object.assign({}, liste, { liste: fortat.length ? liste.liste : Alegere.listeFiltrate() });
     Sfx.porneste(); Input.golește();
     const boti = [Bot.coleg(1)]; if (demo) boti.push(Bot.doctor(eu));
     S = Sesiune.porneste(ctx, { seed: (Date.now() % 2147483647) | 0, jucatori: [{ nume: 'TU' }, { nume: 'COLEG', bot: true }], boti });
@@ -53,7 +70,9 @@
   }
   function peTasta(e) {
     if (mod === 'joc') return false;
+    if (Alegere.deschis) { Alegere.tasta(e); return true; }
     const k = e.key.toLowerCase();
+    if (gata && !e.repeat && k === 'm') { e.preventDefault(); if (mod !== 'start') ecran('start'); Alegere.deschide(); return true; }
     if (gata && !e.repeat && (k === 'e' || k === 'enter' || (k === ' ' && mod === 'start'))) { e.preventDefault(); incepe(); }
     return true;
   }
@@ -98,5 +117,5 @@
   function mergiLa(x, y, tol = 30) {
     return new Promise((res) => { const v = Input.virt; v.fortat = true; const pas = () => { const P = S && S.juc[eu]; if (!P) return res(-1); const dx = x - P.x, dy = y - P.y, d = Math.hypot(dx, dy); if (d < tol || mod !== 'joc' || P.consult != null) { v.mx = v.my = 0; v.sprint = false; v.fortat = false; res(d); return; } v.mx = dx / d; v.my = dy / d; v.sprint = d > 220; requestAnimationFrame(pas); }; pas(); });
   }
-  window.GARDA = { get S() { return S; }, get mod() { return mod; }, ctx, incepe, Input, mergiLa, ver: VER };
+  window.GARDA = { get S() { return S; }, get mod() { return mod; }, ctx, incepe, Input, mergiLa, Alegere, ver: VER };
 })();

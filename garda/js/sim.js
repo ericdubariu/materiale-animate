@@ -49,10 +49,11 @@ const Sim = (() => {
   function acceptat(caz, nume) { const u = caz.rezolvare.acceptat || {}; for (const k in u) if (fold(k) === fold(nume)) return u[k]; return null; }
   function rezolva(S, ctx, q, P, nume, tip) {
     const caz = ctx.cazuri[q.caz];
-    if (caz.rezolvare.tip === tip && eCorect(caz, nume)) return tratat(S, ctx, q, P, nume, null);
-    const nota = caz.rezolvare.tip === tip ? acceptat(caz, nume) : null;
+    if (caz.rezolvare.tip !== tip) return gresit(S, ctx, q, nume, P, tip, true);     // alt fel de răspuns decât cere cazul (medicament unde se cere concluzia sau invers)
+    if (eCorect(caz, nume)) return tratat(S, ctx, q, P, nume, null);
+    const nota = acceptat(caz, nume);
     if (nota != null) return tratat(S, ctx, q, P, nume, nota);
-    gresit(S, ctx, q, nume, P);
+    gresit(S, ctx, q, nume, P, tip, false);
   }
 
   /* ---------- starea de început ---------- */
@@ -62,7 +63,7 @@ const Sim = (() => {
       v: 1, tick: 0, t: 0, faza: 'joc', seed: (opt.seed == null ? 20261225 : opt.seed) | 0, nivel: n.id,
       ramas: n.durata_s, scor: 0, stele: 0, bonus: 0, urmId: 1,
       juc: [], pac: [], ap: [], farm: { coada: [], tava: [] }, cutii: [], cer: [], fise: [], ev: [],
-      sosiri: { facute: 0, urm: n.pacienti.primul_la_s, ultim: null },
+      sosiri: { facute: 0, urm: n.pacienti.primul_la_s, ultim: null, sac: [] },
     };
     (opt.jucatori || [{ nume: 'TU' }, { nume: 'COLEG', bot: true }]).forEach((j, i) => {
       const st = h.start[i % h.start.length];
@@ -99,18 +100,20 @@ const Sim = (() => {
   function intraConsult(S, P, q) { P.consult = q.id; q.doc = P.id; P.vx = P.vy = 0; S.ev.push({ t: 'consult', by: P.id, pid: q.id, pat: q.pat }); }
   function iesiConsult(S, P) { const q = S.pac.find((x) => x.id === P.consult); if (q && q.doc === P.id) q.doc = null; P.consult = null; S.ev.push({ t: 'iesit', by: P.id }); }
   function tratat(S, ctx, q, P, cu, nota) {
-    const b = geo(ctx.harta).paturi[q.pat];
+    const b = geo(ctx.harta).paturi[q.pat], tip = ctx.cazuri[q.caz].rezolvare.tip;
     const viteza = Math.round(10 * clamp(q.rab)) * 10, prima = q.gres === 0 && !nota ? 50 : 0, pts = 100 + viteza + prima;
     S.scor += pts; q.st = 'bine'; q.ok = true; q.ramas = 2.2; q.cu = cu; q.pts = pts; q.sec = Math.round(S.t - q.tAst);
-    S.fise.push({ pid: q.id, caz: q.caz, pat: q.pat, ok: true, pts, viteza, prima, gres: q.gres, sec: q.sec, probe: Object.keys(q.probe), cu, nota: nota || null });
+    S.fise.push({ pid: q.id, caz: q.caz, pat: q.pat, ok: true, pts, viteza, prima, gres: q.gres, sec: q.sec, probe: Object.keys(q.probe), cu, nota: nota || null, tip });
     S.cer = S.cer.filter((k) => k.pid !== q.id);
-    S.ev.push({ t: 'tratat', pid: q.id, pat: q.pat, pts, x: b.sx, y: b.sy, by: P.id, prima: !!prima });
+    S.ev.push({ t: 'tratat', pid: q.id, pat: q.pat, pts, x: b.sx, y: b.sy, by: P.id, prima: !!prima, tip });
   }
-  function gresit(S, ctx, q, nume, P) {
-    const u = urmare(ctx.cazuri[q.caz], nume), b = geo(ctx.harta).paturi[q.pat];
+  // tip = ce fel de alegere a fost ('medicament' sau 'concluzie') · altfel = cazul cere celălalt fel de răspuns (costă mai puțin)
+  function gresit(S, ctx, q, nume, P, tip, altfel) {
+    const u = altfel ? null : urmare(ctx.cazuri[q.caz], nume), b = geo(ctx.harta).paturi[q.pat];
     const agr = !!(u && u.efect === 'agravare');
-    q.gres++; q.rab = Math.max(0.04, q.rab - (agr ? 0.22 : 0.12)); q.necaz = { nume, text: u ? u.text : null, efect: u ? u.efect : null, nota: u ? u.nota || null : null, t: S.t };
-    S.ev.push({ t: 'gresit', pid: q.id, pat: q.pat, nume, text: u ? u.text : null, by: P.id, x: b.sx, y: b.sy });
+    q.gres++; q.rab = Math.max(0.04, q.rab - (altfel ? 0.06 : agr ? 0.22 : 0.12));
+    q.necaz = { nume, tip: tip || 'medicament', altfel: !!altfel, text: u ? u.text : null, efect: u ? u.efect : null, nota: u ? u.nota || null : null, t: S.t };
+    S.ev.push({ t: 'gresit', pid: q.id, pat: q.pat, nume, tip: q.necaz.tip, altfel: !!altfel, text: u ? u.text : null, by: P.id, x: b.sx, y: b.sy });
   }
   function pleaca(S, ctx, q) {
     const b = geo(ctx.harta).paturi[q.pat];
@@ -257,8 +260,14 @@ const Sim = (() => {
     S.sosiri.urm -= DT; if (S.sosiri.urm > 0) return;
     const libere = g.paturi.map((_, i) => i).filter((i) => !ocupate.some((p) => p.pat === i)); if (!libere.length) return;
     const pat = libere[Math.floor(rnd(S) * libere.length)];
-    let pool = ctx.nivel.cazuri.filter((id) => ctx.cazuri[id]); if (pool.length > 1) pool = pool.filter((id) => id !== S.sosiri.ultim);
-    const caz = pool[Math.floor(rnd(S) * pool.length)]; S.sosiri.ultim = caz;
+    // sacul amestecat: niciun caz nu se repetă până nu au trecut toate cele alese
+    if (!S.sosiri.sac || !S.sosiri.sac.length) {
+      const sac = ctx.nivel.cazuri.filter((id) => ctx.cazuri[id]); if (!sac.length) return;
+      for (let i = sac.length - 1; i > 0; i--) { const j = Math.floor(rnd(S) * (i + 1)), x = sac[i]; sac[i] = sac[j]; sac[j] = x; }
+      if (sac.length > 1 && sac[sac.length - 1] === S.sosiri.ultim) sac.unshift(sac.pop());
+      S.sosiri.sac = sac;
+    }
+    const caz = S.sosiri.sac.pop(); S.sosiri.ultim = caz;
     const p = { id: S.urmId++, caz, pat, st: 'vine', x: g.usa.x - 60, y: g.usa.y, face: 1, walk: 0, moving: true, drum: 0, rab: 1, rabS: n.rabdare_s, doc: null, probe: {}, rx: null, gres: 0, t0: S.t, tAst: S.t, chip: Math.floor(rnd(S) * 9973), ok: null, necaz: null };
     S.pac.push(p); S.sosiri.facute++; S.sosiri.urm = n.pauza_s; S.ev.push({ t: 'vine', pid: p.id, pat });
   }

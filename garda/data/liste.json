@@ -1,5 +1,5 @@
 {
- "_citeste": "Listele întregi din consult. PROVIZORII: sunt cele din desenele de concept; pasul 2 le regenerează din deck-uri cu un script. Ordine alfabetică, fără dubluri (verifică unelte/valideaza.js din repo-ul privat).",
+ "_citeste": "Listele întregi din consult, scrise de unelte/liste-din-deckuri.py (repo-ul privat) din dicționarul de nume și din textul deck-urilor publice. Nu se scriu de mână. Ordine alfabetică, fără dubluri. `lp` spune în ce LP apare fiecare nume, `niv` în ce niveluri ale LP-ului.",
  "materii": [
   {
    "k": "fizio",
@@ -18,6 +18,15 @@
    "unitate": "de medicamente",
    "verb": "prescrii",
    "culoare": "#FF8A00"
+  },
+  {
+   "k": "concl",
+   "nume": "Concluzia",
+   "lista": "fizio_concluzii",
+   "fel": "concluzie",
+   "unitate": "de concluzii",
+   "verb": "pui concluzia",
+   "culoare": "#FFFFFF"
   },
   {
    "k": "histo",
@@ -53,6 +62,9 @@
    "Electroencefalograma (EEG)",
    "Electromiograma (EMG)",
    "Electrooculograma",
+   "Experimentul Mariotte",
+   "Experimentul Purkinje-Sanson",
+   "Keratoscopul Placido",
    "Proba Rinne",
    "Proba Schwabach",
    "Proba Weber",
@@ -66,11 +78,13 @@
   ],
   "farma": [
    "acid valproic",
+   "adrenalină",
    "alprazolam",
    "amfetamină",
    "amisulprid",
    "amitriptilină",
    "anestezină",
+   "apomorfină",
    "aripiprazol",
    "articaină",
    "atomoxetină",
@@ -78,32 +92,50 @@
    "baclofen",
    "benserazidă",
    "benzocaină",
+   "bicarbonat de sodiu",
+   "brivaracetam",
+   "bromazepam",
+   "bromocriptină",
    "bupivacaină",
    "buprenorfină",
-   "bupropion",
+   "bupropionă",
    "buspironă",
    "cafeină",
    "carbamazepină",
    "carbidopa",
+   "cariprazină",
+   "cinolazepam",
+   "ciproheptadină",
+   "cisatracuriu",
    "citalopram",
    "clomipramină",
    "clonazepam",
+   "clorazepat",
+   "clordiazepoxid",
+   "clorzoxazonă",
    "clozapină",
    "cocaină",
    "codeină",
    "dantrolen",
+   "desfluran",
    "diazepam",
    "dihidrocodeină",
    "donepezil",
+   "dopamină",
+   "doxepină",
    "duloxetină",
+   "emulsie lipidică",
    "entacaponă",
    "escitalopram",
+   "esketamină",
+   "eszopiclonă",
    "etosuximidă",
    "fenitoină",
    "fenobarbital",
    "fentanil",
    "flumazenil",
    "fluoxetină",
+   "flupentixol",
    "fluvoxamină",
    "fosfenitoină",
    "gabapentină",
@@ -117,10 +149,14 @@
    "levodopa",
    "levomepromazină",
    "lidocaină",
+   "lisdexamfetamină",
    "lorazepam",
    "memantină",
+   "mepivacaină",
    "metadonă",
+   "metamfetamină",
    "metilfenidat",
+   "metoprolol",
    "midazolam",
    "mirtazapină",
    "modafinil",
@@ -129,15 +165,22 @@
    "naltrexonă",
    "neostigmină",
    "nitrazepam",
+   "nitroglicerină",
+   "nitroprusiat de sodiu",
    "olanzapină",
+   "oxazepam",
    "oxcarbazepină",
    "oxicodonă",
+   "paliperidonă",
    "paroxetină",
    "petidină",
+   "piribedil",
    "pramipexol",
    "pregabalină",
    "procaină",
+   "proclorperazină",
    "propofol",
+   "protoxid de azot",
    "quetiapină",
    "rasagilină",
    "risperidonă",
@@ -145,28 +188,104 @@
    "rocuroniu",
    "ropinirol",
    "ropivacaină",
+   "rotigotină",
    "selegilină",
    "sertralină",
    "sevofluran",
+   "solriamfetol",
    "suxametoniu",
+   "temazepam",
    "tiaprid",
    "tiopental",
-   "tolperison",
+   "tolcaponă",
+   "tolperisonă",
    "topiramat",
    "tramadol",
    "trazodonă",
    "trihexifenidil",
    "venlafaxină",
+   "vortioxetină",
    "ziprasidonă",
    "zolpidem",
    "zonisamidă",
-   "zopiclonă"
+   "zopiclonă",
+   "zuclopentixol"
+  ],
+  "fizio_concluzii": [
+   "absență",
+   "activitate mentală intensă",
+   "acuitate vizuală normală",
+   "anizocorie",
+   "astigmatism",
+   "auz normal",
+   "boala neuronului motor",
+   "cataractă",
+   "compresia nervului",
+   "conștiență păstrată",
+   "contracție maximă",
+   "contracție maximă cu contrapresiune",
+   "contracție medie",
+   "contracție ușoară",
+   "cornee normală",
+   "criză cu debut focal",
+   "criză cu debut generalizat",
+   "demielinizare",
+   "deschiderea ochilor",
+   "discromatopsie",
+   "epilepsie",
+   "hemianopsie",
+   "hipermetropie",
+   "hipertiroidie",
+   "hipoacuzie de percepție",
+   "hipoacuzie de transmisie",
+   "hipoacuzie gravă",
+   "hipoacuzie mixtă",
+   "hipotiroidie",
+   "îngustare a câmpului vizual",
+   "leziune a arcului reflex medular",
+   "leziune a căii piramidale",
+   "miopatie",
+   "miopie",
+   "moarte cerebrală",
+   "mușchi normal",
+   "oboseală musculară",
+   "pierdere axonală",
+   "pierderea conștienței",
+   "polinevrită",
+   "poliomielită",
+   "prezbitism",
+   "privire drept înainte",
+   "privire în jos",
+   "privire în sus",
+   "privire la dreapta",
+   "privire la stânga",
+   "radiculită",
+   "recrutare spațială",
+   "recuperare normală a pigmentului",
+   "reflex plantar normal",
+   "reflex pupilar normal",
+   "scotom",
+   "secusă",
+   "semitimp de relaxare normal",
+   "semn Babinski fiziologic",
+   "somn N1",
+   "somn N2",
+   "somn profund (N3)",
+   "somn REM",
+   "superpoziție (sumație)",
+   "tetanos complet",
+   "tetanos incomplet",
+   "veghe relaxată"
   ]
  },
  "lp": {
   "farma": {
    "acid valproic": [
     "farma-lp03"
+   ],
+   "adrenalină": [
+    "farma-lp01",
+    "farma-lp02"
    ],
    "alprazolam": [
     "farma-lp03",
@@ -182,6 +301,9 @@
     "farma-lp04"
    ],
    "anestezină": [
+    "farma-lp02"
+   ],
+   "apomorfină": [
     "farma-lp02"
    ],
    "aripiprazol": [
@@ -205,13 +327,25 @@
    "benzocaină": [
     "farma-lp02"
    ],
+   "bicarbonat de sodiu": [
+    "farma-lp04"
+   ],
+   "brivaracetam": [
+    "farma-lp03"
+   ],
+   "bromazepam": [
+    "farma-lp04"
+   ],
+   "bromocriptină": [
+    "farma-lp03"
+   ],
    "bupivacaină": [
     "farma-lp02"
    ],
    "buprenorfină": [
     "farma-lp05"
    ],
-   "bupropion": [
+   "bupropionă": [
     "farma-lp04"
    ],
    "buspironă": [
@@ -226,6 +360,18 @@
    "carbidopa": [
     "farma-lp02"
    ],
+   "cariprazină": [
+    "farma-lp03"
+   ],
+   "cinolazepam": [
+    "farma-lp04"
+   ],
+   "ciproheptadină": [
+    "farma-lp04"
+   ],
+   "cisatracuriu": [
+    "farma-lp05"
+   ],
    "citalopram": [
     "farma-lp04"
    ],
@@ -235,6 +381,15 @@
    "clonazepam": [
     "farma-lp03",
     "farma-lp04"
+   ],
+   "clorazepat": [
+    "farma-lp04"
+   ],
+   "clordiazepoxid": [
+    "farma-lp04"
+   ],
+   "clorzoxazonă": [
+    "farma-lp05"
    ],
    "clozapină": [
     "farma-lp03"
@@ -251,6 +406,9 @@
     "farma-lp03",
     "farma-lp05"
    ],
+   "desfluran": [
+    "farma-lp02"
+   ],
    "diazepam": [
     "farma-lp01",
     "farma-lp03",
@@ -263,13 +421,32 @@
     "farma-lp01",
     "farma-lp02"
    ],
+   "dopamină": [
+    "farma-lp01",
+    "farma-lp02",
+    "farma-lp03",
+    "farma-lp04",
+    "farma-lp05"
+   ],
+   "doxepină": [
+    "farma-lp04"
+   ],
    "duloxetină": [
     "farma-lp04"
+   ],
+   "emulsie lipidică": [
+    "farma-lp02"
    ],
    "entacaponă": [
     "farma-lp02"
    ],
    "escitalopram": [
+    "farma-lp04"
+   ],
+   "esketamină": [
+    "farma-lp04"
+   ],
+   "eszopiclonă": [
     "farma-lp04"
    ],
    "etosuximidă": [
@@ -291,6 +468,9 @@
    ],
    "fluoxetină": [
     "farma-lp04"
+   ],
+   "flupentixol": [
+    "farma-lp03"
    ],
    "fluvoxamină": [
     "farma-lp04"
@@ -332,6 +512,9 @@
    "lidocaină": [
     "farma-lp02"
    ],
+   "lisdexamfetamină": [
+    "farma-lp01"
+   ],
    "lorazepam": [
     "farma-lp03",
     "farma-lp04"
@@ -340,11 +523,20 @@
     "farma-lp01",
     "farma-lp02"
    ],
+   "mepivacaină": [
+    "farma-lp02"
+   ],
    "metadonă": [
     "farma-lp05"
    ],
+   "metamfetamină": [
+    "farma-lp01"
+   ],
    "metilfenidat": [
     "farma-lp01"
+   ],
+   "metoprolol": [
+    "farma-lp02"
    ],
    "midazolam": [
     "farma-lp02",
@@ -372,8 +564,17 @@
     "farma-lp03",
     "farma-lp04"
    ],
+   "nitroglicerină": [
+    "farma-lp01"
+   ],
+   "nitroprusiat de sodiu": [
+    "farma-lp01"
+   ],
    "olanzapină": [
     "farma-lp03"
+   ],
+   "oxazepam": [
+    "farma-lp04"
    ],
    "oxcarbazepină": [
     "farma-lp03"
@@ -381,12 +582,18 @@
    "oxicodonă": [
     "farma-lp05"
    ],
+   "paliperidonă": [
+    "farma-lp03"
+   ],
    "paroxetină": [
     "farma-lp04"
    ],
    "petidină": [
     "farma-lp02",
     "farma-lp05"
+   ],
+   "piribedil": [
+    "farma-lp02"
    ],
    "pramipexol": [
     "farma-lp02",
@@ -398,7 +605,13 @@
    "procaină": [
     "farma-lp02"
    ],
+   "proclorperazină": [
+    "farma-lp03"
+   ],
    "propofol": [
+    "farma-lp02"
+   ],
+   "protoxid de azot": [
     "farma-lp02"
    ],
    "quetiapină": [
@@ -422,6 +635,9 @@
    "ropivacaină": [
     "farma-lp02"
    ],
+   "rotigotină": [
+    "farma-lp02"
+   ],
    "selegilină": [
     "farma-lp02"
    ],
@@ -431,8 +647,14 @@
    "sevofluran": [
     "farma-lp02"
    ],
+   "solriamfetol": [
+    "farma-lp01"
+   ],
    "suxametoniu": [
     "farma-lp05"
+   ],
+   "temazepam": [
+    "farma-lp04"
    ],
    "tiaprid": [
     "farma-lp03"
@@ -440,7 +662,10 @@
    "tiopental": [
     "farma-lp02"
    ],
-   "tolperison": [
+   "tolcaponă": [
+    "farma-lp02"
+   ],
+   "tolperisonă": [
     "farma-lp05"
    ],
    "topiramat": [
@@ -460,6 +685,9 @@
    "venlafaxină": [
     "farma-lp04"
    ],
+   "vortioxetină": [
+    "farma-lp04"
+   ],
    "ziprasidonă": [
     "farma-lp03"
    ],
@@ -472,6 +700,9 @@
    ],
    "zopiclonă": [
     "farma-lp04"
+   ],
+   "zuclopentixol": [
+    "farma-lp03"
    ]
   },
   "fizio_probe": {
@@ -494,6 +725,15 @@
     "fizio-lp04"
    ],
    "Electrooculograma": [
+    "fizio-lp02"
+   ],
+   "Experimentul Mariotte": [
+    "fizio-lp02"
+   ],
+   "Experimentul Purkinje-Sanson": [
+    "fizio-lp02"
+   ],
+   "Keratoscopul Placido": [
     "fizio-lp02"
    ],
    "Proba Rinne": [
@@ -526,7 +766,1502 @@
    "Viteza de conducere nervoasă": [
     "fizio-lp04"
    ]
+  },
+  "fizio_concluzii": {
+   "absență": [
+    "fizio-lp01",
+    "fizio-lp05"
+   ],
+   "activitate mentală intensă": [
+    "fizio-lp05"
+   ],
+   "acuitate vizuală normală": [
+    "fizio-lp02"
+   ],
+   "anizocorie": [
+    "fizio-lp02"
+   ],
+   "astigmatism": [
+    "fizio-lp02"
+   ],
+   "auz normal": [
+    "fizio-lp03"
+   ],
+   "boala neuronului motor": [
+    "fizio-lp04"
+   ],
+   "cataractă": [
+    "fizio-lp02"
+   ],
+   "compresia nervului": [
+    "fizio-lp04"
+   ],
+   "conștiență păstrată": [
+    "fizio-lp05"
+   ],
+   "contracție maximă": [
+    "fizio-lp04"
+   ],
+   "contracție maximă cu contrapresiune": [
+    "fizio-lp04"
+   ],
+   "contracție medie": [
+    "fizio-lp04"
+   ],
+   "contracție ușoară": [
+    "fizio-lp04"
+   ],
+   "cornee normală": [
+    "fizio-lp02"
+   ],
+   "criză cu debut focal": [
+    "fizio-lp05"
+   ],
+   "criză cu debut generalizat": [
+    "fizio-lp05"
+   ],
+   "demielinizare": [
+    "fizio-lp04"
+   ],
+   "deschiderea ochilor": [
+    "fizio-lp05"
+   ],
+   "discromatopsie": [
+    "fizio-lp02"
+   ],
+   "epilepsie": [
+    "fizio-lp05"
+   ],
+   "hemianopsie": [
+    "fizio-lp02"
+   ],
+   "hipermetropie": [
+    "fizio-lp02"
+   ],
+   "hipertiroidie": [
+    "fizio-lp01"
+   ],
+   "hipoacuzie de percepție": [
+    "fizio-lp03"
+   ],
+   "hipoacuzie de transmisie": [
+    "fizio-lp03"
+   ],
+   "hipoacuzie gravă": [
+    "fizio-lp03"
+   ],
+   "hipoacuzie mixtă": [
+    "fizio-lp03"
+   ],
+   "hipotiroidie": [
+    "fizio-lp01"
+   ],
+   "îngustare a câmpului vizual": [
+    "fizio-lp02"
+   ],
+   "leziune a arcului reflex medular": [
+    "fizio-lp01"
+   ],
+   "leziune a căii piramidale": [
+    "fizio-lp01"
+   ],
+   "miopatie": [
+    "fizio-lp04"
+   ],
+   "miopie": [
+    "fizio-lp02"
+   ],
+   "moarte cerebrală": [
+    "fizio-lp05"
+   ],
+   "mușchi normal": [
+    "fizio-lp04"
+   ],
+   "oboseală musculară": [
+    "fizio-lp04"
+   ],
+   "pierdere axonală": [
+    "fizio-lp04"
+   ],
+   "pierderea conștienței": [
+    "fizio-lp05"
+   ],
+   "polinevrită": [
+    "fizio-lp01"
+   ],
+   "poliomielită": [
+    "fizio-lp01"
+   ],
+   "prezbitism": [
+    "fizio-lp02"
+   ],
+   "privire drept înainte": [
+    "fizio-lp02"
+   ],
+   "privire în jos": [
+    "fizio-lp02"
+   ],
+   "privire în sus": [
+    "fizio-lp02"
+   ],
+   "privire la dreapta": [
+    "fizio-lp02"
+   ],
+   "privire la stânga": [
+    "fizio-lp02"
+   ],
+   "radiculită": [
+    "fizio-lp01"
+   ],
+   "recrutare spațială": [
+    "fizio-lp04"
+   ],
+   "recuperare normală a pigmentului": [
+    "fizio-lp02"
+   ],
+   "reflex plantar normal": [
+    "fizio-lp01"
+   ],
+   "reflex pupilar normal": [
+    "fizio-lp02"
+   ],
+   "scotom": [
+    "fizio-lp02"
+   ],
+   "secusă": [
+    "fizio-lp04"
+   ],
+   "semitimp de relaxare normal": [
+    "fizio-lp01"
+   ],
+   "semn Babinski fiziologic": [
+    "fizio-lp01"
+   ],
+   "somn N1": [
+    "fizio-lp05"
+   ],
+   "somn N2": [
+    "fizio-lp05"
+   ],
+   "somn profund (N3)": [
+    "fizio-lp05"
+   ],
+   "somn REM": [
+    "fizio-lp05"
+   ],
+   "superpoziție (sumație)": [
+    "fizio-lp04"
+   ],
+   "tetanos complet": [
+    "fizio-lp04"
+   ],
+   "tetanos incomplet": [
+    "fizio-lp04"
+   ],
+   "veghe relaxată": [
+    "fizio-lp05"
+   ]
   }
  },
- "_verificat": "Numele din liste au fost căutate cu unelte/liste-din-deckuri.py în textul deck-urilor publice; `lp` spune în ce LP apare fiecare."
+ "_verificat": "Fiecare nume a fost căutat de script în textul pe slide al deck-urilor publice; ce nu apare în niciun deck nu intră în listă.",
+ "niv": {
+  "farma": {
+   "acid valproic": {
+    "farma-lp03": [
+     "antiepileptice",
+     "antiepileptice-indicatii",
+     "antiepileptice-riscuri",
+     "epilepsie-cazuri"
+    ]
+   },
+   "adrenalină": {
+    "farma-lp01": [
+     "baza"
+    ],
+    "farma-lp02": [
+     "locale",
+     "locale-riscuri"
+    ]
+   },
+   "alprazolam": {
+    "farma-lp03": [
+     "epilepsie-cazuri"
+    ],
+    "farma-lp04": [
+     "gaba-benzodiazepine",
+     "intoxicatia-benzodiazepine"
+    ]
+   },
+   "amfetamină": {
+    "farma-lp01": [
+     "baza",
+     "amfetamina",
+     "intoxicatia"
+    ]
+   },
+   "amisulprid": {
+    "farma-lp03": [
+     "antipsihotice"
+    ]
+   },
+   "amitriptilină": {
+    "farma-lp04": [
+     "isrs-isrn"
+    ]
+   },
+   "anestezină": {
+    "farma-lp02": [
+     "locale"
+    ]
+   },
+   "apomorfină": {
+    "farma-lp02": [
+     "levodopa"
+    ]
+   },
+   "aripiprazol": {
+    "farma-lp03": [
+     "antipsihotice",
+     "antipsihotice-riscuri"
+    ]
+   },
+   "articaină": {
+    "farma-lp02": [
+     "locale"
+    ]
+   },
+   "atomoxetină": {
+    "farma-lp01": [
+     "amfetamina"
+    ]
+   },
+   "atracuriu": {
+    "farma-lp05": [
+     "miorelaxante"
+    ]
+   },
+   "baclofen": {
+    "farma-lp05": [
+     "miorelaxante"
+    ]
+   },
+   "benserazidă": {
+    "farma-lp02": [
+     "levodopa"
+    ]
+   },
+   "benzocaină": {
+    "farma-lp02": [
+     "locale"
+    ]
+   },
+   "bicarbonat de sodiu": {
+    "farma-lp04": [
+     "triciclice-atipice"
+    ]
+   },
+   "brivaracetam": {
+    "farma-lp03": [
+     "antiepileptice"
+    ]
+   },
+   "bromazepam": {
+    "farma-lp04": [
+     "gaba-benzodiazepine"
+    ]
+   },
+   "bromocriptină": {
+    "farma-lp03": [
+     "antipsihotice-riscuri"
+    ]
+   },
+   "bupivacaină": {
+    "farma-lp02": [
+     "locale"
+    ]
+   },
+   "buprenorfină": {
+    "farma-lp05": [
+     "opioide-mecanism",
+     "dependenta-supradoza"
+    ]
+   },
+   "bupropionă": {
+    "farma-lp04": [
+     "isrs-isrn",
+     "triciclice-atipice"
+    ]
+   },
+   "buspironă": {
+    "farma-lp04": [
+     "gaba-benzodiazepine"
+    ]
+   },
+   "cafeină": {
+    "farma-lp01": [
+     "baza",
+     "cocaina-cafeina"
+    ]
+   },
+   "carbamazepină": {
+    "farma-lp03": [
+     "antiepileptice",
+     "antiepileptice-indicatii",
+     "antiepileptice-riscuri",
+     "epilepsie-cazuri"
+    ]
+   },
+   "carbidopa": {
+    "farma-lp02": [
+     "levodopa",
+     "agonisti"
+    ]
+   },
+   "cariprazină": {
+    "farma-lp03": [
+     "antipsihotice"
+    ]
+   },
+   "cinolazepam": {
+    "farma-lp04": [
+     "gaba-benzodiazepine"
+    ]
+   },
+   "ciproheptadină": {
+    "farma-lp04": [
+     "isrs-isrn"
+    ]
+   },
+   "cisatracuriu": {
+    "farma-lp05": [
+     "miorelaxante"
+    ]
+   },
+   "citalopram": {
+    "farma-lp04": [
+     "isrs-isrn"
+    ]
+   },
+   "clomipramină": {
+    "farma-lp04": [
+     "isrs-isrn",
+     "triciclice-atipice"
+    ]
+   },
+   "clonazepam": {
+    "farma-lp03": [
+     "antiepileptice",
+     "antiepileptice-indicatii",
+     "epilepsie-cazuri"
+    ],
+    "farma-lp04": [
+     "gaba-benzodiazepine",
+     "intoxicatia-benzodiazepine"
+    ]
+   },
+   "clorazepat": {
+    "farma-lp04": [
+     "intoxicatia-benzodiazepine"
+    ]
+   },
+   "clordiazepoxid": {
+    "farma-lp04": [
+     "intoxicatia-benzodiazepine"
+    ]
+   },
+   "clorzoxazonă": {
+    "farma-lp05": [
+     "miorelaxante"
+    ]
+   },
+   "clozapină": {
+    "farma-lp03": [
+     "antipsihotice",
+     "antipsihotice-riscuri"
+    ]
+   },
+   "cocaină": {
+    "farma-lp01": [
+     "baza",
+     "cocaina-cafeina",
+     "intoxicatia"
+    ],
+    "farma-lp02": [
+     "locale",
+     "locale-riscuri"
+    ]
+   },
+   "codeină": {
+    "farma-lp05": [
+     "opioide-mecanism"
+    ]
+   },
+   "dantrolen": {
+    "farma-lp02": [
+     "ketamina"
+    ],
+    "farma-lp03": [
+     "antipsihotice-riscuri"
+    ],
+    "farma-lp05": [
+     "miorelaxante"
+    ]
+   },
+   "desfluran": {
+    "farma-lp02": [
+     "gabaa"
+    ]
+   },
+   "diazepam": {
+    "farma-lp01": [
+     "intoxicatia"
+    ],
+    "farma-lp03": [
+     "antiepileptice",
+     "antiepileptice-indicatii"
+    ],
+    "farma-lp04": [
+     "gaba-benzodiazepine",
+     "intoxicatia-benzodiazepine"
+    ]
+   },
+   "dihidrocodeină": {
+    "farma-lp05": [
+     "opioide-mecanism"
+    ]
+   },
+   "donepezil": {
+    "farma-lp01": [
+     "baza"
+    ],
+    "farma-lp02": [
+     "alzheimer"
+    ]
+   },
+   "dopamină": {
+    "farma-lp01": [
+     "baza",
+     "amfetamina",
+     "cocaina-cafeina",
+     "intoxicatia"
+    ],
+    "farma-lp02": [
+     "levodopa",
+     "agonisti"
+    ],
+    "farma-lp03": [
+     "antipsihotice",
+     "antipsihotice-riscuri"
+    ],
+    "farma-lp04": [
+     "isrs-isrn",
+     "triciclice-atipice"
+    ],
+    "farma-lp05": [
+     "dependenta-supradoza"
+    ]
+   },
+   "doxepină": {
+    "farma-lp04": [
+     "isrs-isrn"
+    ]
+   },
+   "duloxetină": {
+    "farma-lp04": [
+     "isrs-isrn"
+    ]
+   },
+   "emulsie lipidică": {
+    "farma-lp02": [
+     "locale-riscuri",
+     "gabaa"
+    ]
+   },
+   "entacaponă": {
+    "farma-lp02": [
+     "levodopa",
+     "agonisti"
+    ]
+   },
+   "escitalopram": {
+    "farma-lp04": [
+     "isrs-isrn"
+    ]
+   },
+   "esketamină": {
+    "farma-lp04": [
+     "isrs-isrn"
+    ]
+   },
+   "eszopiclonă": {
+    "farma-lp04": [
+     "gaba-benzodiazepine"
+    ]
+   },
+   "etosuximidă": {
+    "farma-lp03": [
+     "antiepileptice",
+     "antiepileptice-indicatii",
+     "antiepileptice-riscuri",
+     "epilepsie-cazuri"
+    ]
+   },
+   "fenitoină": {
+    "farma-lp03": [
+     "antiepileptice",
+     "antiepileptice-indicatii",
+     "antiepileptice-riscuri"
+    ]
+   },
+   "fenobarbital": {
+    "farma-lp03": [
+     "antiepileptice",
+     "antiepileptice-indicatii"
+    ],
+    "farma-lp04": [
+     "gaba-benzodiazepine"
+    ]
+   },
+   "fentanil": {
+    "farma-lp05": [
+     "opioide-mecanism"
+    ]
+   },
+   "flumazenil": {
+    "farma-lp02": [
+     "gabaa"
+    ],
+    "farma-lp04": [
+     "gaba-benzodiazepine",
+     "intoxicatia-benzodiazepine"
+    ]
+   },
+   "fluoxetină": {
+    "farma-lp04": [
+     "isrs-isrn"
+    ]
+   },
+   "flupentixol": {
+    "farma-lp03": [
+     "antipsihotice"
+    ]
+   },
+   "fluvoxamină": {
+    "farma-lp04": [
+     "isrs-isrn"
+    ]
+   },
+   "fosfenitoină": {
+    "farma-lp03": [
+     "antiepileptice-indicatii"
+    ]
+   },
+   "gabapentină": {
+    "farma-lp03": [
+     "antiepileptice",
+     "antiepileptice-indicatii",
+     "antiepileptice-riscuri"
+    ]
+   },
+   "galantamină": {
+    "farma-lp02": [
+     "alzheimer"
+    ]
+   },
+   "haloperidol": {
+    "farma-lp03": [
+     "antipsihotice",
+     "antipsihotice-riscuri"
+    ]
+   },
+   "izofluran": {
+    "farma-lp02": [
+     "gabaa"
+    ]
+   },
+   "ketamină": {
+    "farma-lp01": [
+     "baza"
+    ],
+    "farma-lp02": [
+     "gabaa",
+     "ketamina"
+    ]
+   },
+   "lacosamidă": {
+    "farma-lp03": [
+     "antiepileptice",
+     "antiepileptice-indicatii"
+    ]
+   },
+   "lamotrigină": {
+    "farma-lp03": [
+     "antiepileptice",
+     "antiepileptice-indicatii",
+     "antiepileptice-riscuri",
+     "epilepsie-cazuri"
+    ]
+   },
+   "levetiracetam": {
+    "farma-lp03": [
+     "antiepileptice",
+     "antiepileptice-indicatii",
+     "antiepileptice-riscuri",
+     "epilepsie-cazuri"
+    ]
+   },
+   "levodopa": {
+    "farma-lp02": [
+     "levodopa",
+     "agonisti"
+    ]
+   },
+   "levomepromazină": {
+    "farma-lp03": [
+     "antipsihotice"
+    ]
+   },
+   "lidocaină": {
+    "farma-lp02": [
+     "locale",
+     "locale-riscuri"
+    ]
+   },
+   "lisdexamfetamină": {
+    "farma-lp01": [
+     "amfetamina"
+    ]
+   },
+   "lorazepam": {
+    "farma-lp03": [
+     "antiepileptice",
+     "antiepileptice-indicatii"
+    ],
+    "farma-lp04": [
+     "gaba-benzodiazepine",
+     "intoxicatia-benzodiazepine"
+    ]
+   },
+   "memantină": {
+    "farma-lp01": [
+     "baza"
+    ],
+    "farma-lp02": [
+     "alzheimer"
+    ]
+   },
+   "mepivacaină": {
+    "farma-lp02": [
+     "locale"
+    ]
+   },
+   "metadonă": {
+    "farma-lp05": [
+     "opioide-mecanism",
+     "dependenta-supradoza"
+    ]
+   },
+   "metamfetamină": {
+    "farma-lp01": [
+     "intoxicatia"
+    ]
+   },
+   "metilfenidat": {
+    "farma-lp01": [
+     "amfetamina"
+    ]
+   },
+   "metoprolol": {
+    "farma-lp02": [
+     "alzheimer"
+    ]
+   },
+   "midazolam": {
+    "farma-lp02": [
+     "gabaa",
+     "ketamina"
+    ],
+    "farma-lp04": [
+     "gaba-benzodiazepine"
+    ]
+   },
+   "mirtazapină": {
+    "farma-lp04": [
+     "isrs-isrn",
+     "triciclice-atipice"
+    ]
+   },
+   "modafinil": {
+    "farma-lp01": [
+     "amfetamina"
+    ]
+   },
+   "morfină": {
+    "farma-lp05": [
+     "opioide-mecanism",
+     "receptori-caz1",
+     "dependenta-supradoza",
+     "miorelaxante"
+    ]
+   },
+   "naloxonă": {
+    "farma-lp05": [
+     "opioide-mecanism",
+     "dependenta-supradoza"
+    ]
+   },
+   "naltrexonă": {
+    "farma-lp05": [
+     "opioide-mecanism"
+    ]
+   },
+   "neostigmină": {
+    "farma-lp05": [
+     "miorelaxante"
+    ]
+   },
+   "nitrazepam": {
+    "farma-lp03": [
+     "epilepsie-cazuri"
+    ],
+    "farma-lp04": [
+     "gaba-benzodiazepine"
+    ]
+   },
+   "nitroglicerină": {
+    "farma-lp01": [
+     "intoxicatia"
+    ]
+   },
+   "nitroprusiat de sodiu": {
+    "farma-lp01": [
+     "intoxicatia"
+    ]
+   },
+   "olanzapină": {
+    "farma-lp03": [
+     "antipsihotice",
+     "antipsihotice-riscuri"
+    ]
+   },
+   "oxazepam": {
+    "farma-lp04": [
+     "gaba-benzodiazepine",
+     "intoxicatia-benzodiazepine"
+    ]
+   },
+   "oxcarbazepină": {
+    "farma-lp03": [
+     "antiepileptice",
+     "antiepileptice-indicatii"
+    ]
+   },
+   "oxicodonă": {
+    "farma-lp05": [
+     "opioide-mecanism"
+    ]
+   },
+   "paliperidonă": {
+    "farma-lp03": [
+     "antipsihotice"
+    ]
+   },
+   "paroxetină": {
+    "farma-lp04": [
+     "isrs-isrn"
+    ]
+   },
+   "petidină": {
+    "farma-lp02": [
+     "levodopa"
+    ],
+    "farma-lp05": [
+     "opioide-mecanism"
+    ]
+   },
+   "piribedil": {
+    "farma-lp02": [
+     "levodopa"
+    ]
+   },
+   "pramipexol": {
+    "farma-lp02": [
+     "levodopa",
+     "agonisti"
+    ],
+    "farma-lp03": [
+     "antipsihotice-riscuri"
+    ]
+   },
+   "pregabalină": {
+    "farma-lp03": [
+     "antiepileptice",
+     "antiepileptice-indicatii"
+    ]
+   },
+   "procaină": {
+    "farma-lp02": [
+     "locale",
+     "locale-riscuri"
+    ]
+   },
+   "proclorperazină": {
+    "farma-lp03": [
+     "antipsihotice"
+    ]
+   },
+   "propofol": {
+    "farma-lp02": [
+     "gabaa"
+    ]
+   },
+   "protoxid de azot": {
+    "farma-lp02": [
+     "gabaa",
+     "ketamina"
+    ]
+   },
+   "quetiapină": {
+    "farma-lp03": [
+     "antipsihotice"
+    ]
+   },
+   "rasagilină": {
+    "farma-lp02": [
+     "levodopa",
+     "agonisti"
+    ]
+   },
+   "risperidonă": {
+    "farma-lp03": [
+     "antipsihotice",
+     "antipsihotice-riscuri"
+    ]
+   },
+   "rivastigmină": {
+    "farma-lp02": [
+     "alzheimer"
+    ]
+   },
+   "rocuroniu": {
+    "farma-lp05": [
+     "miorelaxante"
+    ]
+   },
+   "ropinirol": {
+    "farma-lp02": [
+     "levodopa",
+     "agonisti"
+    ]
+   },
+   "ropivacaină": {
+    "farma-lp02": [
+     "locale"
+    ]
+   },
+   "rotigotină": {
+    "farma-lp02": [
+     "levodopa",
+     "agonisti"
+    ]
+   },
+   "selegilină": {
+    "farma-lp02": [
+     "levodopa"
+    ]
+   },
+   "sertralină": {
+    "farma-lp04": [
+     "isrs-isrn"
+    ]
+   },
+   "sevofluran": {
+    "farma-lp02": [
+     "gabaa",
+     "ketamina"
+    ]
+   },
+   "solriamfetol": {
+    "farma-lp01": [
+     "amfetamina"
+    ]
+   },
+   "suxametoniu": {
+    "farma-lp05": [
+     "miorelaxante"
+    ]
+   },
+   "temazepam": {
+    "farma-lp04": [
+     "intoxicatia-benzodiazepine"
+    ]
+   },
+   "tiaprid": {
+    "farma-lp03": [
+     "antipsihotice"
+    ]
+   },
+   "tiopental": {
+    "farma-lp02": [
+     "gabaa"
+    ]
+   },
+   "tolcaponă": {
+    "farma-lp02": [
+     "levodopa"
+    ]
+   },
+   "tolperisonă": {
+    "farma-lp05": [
+     "miorelaxante"
+    ]
+   },
+   "topiramat": {
+    "farma-lp03": [
+     "antiepileptice",
+     "antiepileptice-indicatii",
+     "antiepileptice-riscuri"
+    ]
+   },
+   "tramadol": {
+    "farma-lp04": [
+     "isrs-isrn"
+    ],
+    "farma-lp05": [
+     "opioide-mecanism"
+    ]
+   },
+   "trazodonă": {
+    "farma-lp04": [
+     "isrs-isrn",
+     "triciclice-atipice"
+    ]
+   },
+   "trihexifenidil": {
+    "farma-lp02": [
+     "levodopa",
+     "agonisti"
+    ],
+    "farma-lp03": [
+     "antipsihotice-riscuri"
+    ]
+   },
+   "venlafaxină": {
+    "farma-lp04": [
+     "isrs-isrn"
+    ]
+   },
+   "vortioxetină": {
+    "farma-lp04": [
+     "isrs-isrn",
+     "triciclice-atipice"
+    ]
+   },
+   "ziprasidonă": {
+    "farma-lp03": [
+     "antipsihotice",
+     "antipsihotice-riscuri"
+    ]
+   },
+   "zolpidem": {
+    "farma-lp02": [
+     "agonisti"
+    ],
+    "farma-lp04": [
+     "gaba-benzodiazepine"
+    ]
+   },
+   "zonisamidă": {
+    "farma-lp03": [
+     "antiepileptice",
+     "antiepileptice-indicatii"
+    ]
+   },
+   "zopiclonă": {
+    "farma-lp04": [
+     "gaba-benzodiazepine"
+    ]
+   },
+   "zuclopentixol": {
+    "farma-lp03": [
+     "antipsihotice"
+    ]
+   }
+  },
+  "fizio_probe": {
+   "Acuitatea vizuală (optotip)": {
+    "fizio-lp02": [
+     "miopie-hipermetropie"
+    ]
+   },
+   "Acumetria fonetică": {
+    "fizio-lp03": [
+     "hipoacuzii"
+    ]
+   },
+   "Audiograma": {
+    "fizio-lp03": [
+     "hipoacuzii",
+     "diapazoane",
+     "audiograma"
+    ]
+   },
+   "Câmpul vizual": {
+    "fizio-lp02": [
+     "baza",
+     "camp-vizual"
+    ]
+   },
+   "Electroencefalograma (EEG)": {
+    "fizio-lp05": [
+     "semnalul",
+     "ritmurile",
+     "constienta-somnul",
+     "epilepsia"
+    ]
+   },
+   "Electromiograma (EMG)": {
+    "fizio-lp04": [
+     "um",
+     "trasee",
+     "neuron-miopatie",
+     "conducerea"
+    ]
+   },
+   "Electrooculograma": {
+    "fizio-lp02": [
+     "baza",
+     "electrooculograma"
+    ]
+   },
+   "Experimentul Mariotte": {
+    "fizio-lp02": [
+     "camp-vizual"
+    ]
+   },
+   "Experimentul Purkinje-Sanson": {
+    "fizio-lp02": [
+     "baza"
+    ]
+   },
+   "Keratoscopul Placido": {
+    "fizio-lp02": [
+     "astigmatism-prezbitism-cataracta"
+    ]
+   },
+   "Proba Rinne": {
+    "fizio-lp03": [
+     "hipoacuzii",
+     "diapazoane",
+     "audiograma"
+    ]
+   },
+   "Proba Schwabach": {
+    "fizio-lp03": [
+     "hipoacuzii",
+     "diapazoane",
+     "audiograma"
+    ]
+   },
+   "Proba Weber": {
+    "fizio-lp03": [
+     "hipoacuzii",
+     "diapazoane",
+     "audiograma"
+    ]
+   },
+   "Reflexele cutanate abdominale": {
+    "fizio-lp01": [
+     "babinski"
+    ]
+   },
+   "Reflexele osteotendinoase": {
+    "fizio-lp01": [
+     "arcul",
+     "osteotendinoase",
+     "babinski"
+    ]
+   },
+   "Reflexograma achileană": {
+    "fizio-lp01": [
+     "arcul",
+     "reflexograma"
+    ]
+   },
+   "Reflexul cutanat plantar": {
+    "fizio-lp01": [
+     "babinski"
+    ]
+   },
+   "Reflexul pupilar": {
+    "fizio-lp02": [
+     "baza"
+    ]
+   },
+   "Timpul de reacție": {
+    "fizio-lp01": [
+     "arcul",
+     "reactia"
+    ]
+   },
+   "Viteza de conducere nervoasă": {
+    "fizio-lp04": [
+     "um",
+     "conducerea"
+    ]
+   }
+  },
+  "fizio_concluzii": {
+   "absență": {
+    "fizio-lp01": [
+     "osteotendinoase"
+    ],
+    "fizio-lp05": [
+     "epilepsia"
+    ]
+   },
+   "activitate mentală intensă": {
+    "fizio-lp05": [
+     "ritmurile"
+    ]
+   },
+   "acuitate vizuală normală": {
+    "fizio-lp02": [
+     "miopie-hipermetropie"
+    ]
+   },
+   "anizocorie": {
+    "fizio-lp02": [
+     "baza"
+    ]
+   },
+   "astigmatism": {
+    "fizio-lp02": [
+     "baza",
+     "miopie-hipermetropie",
+     "astigmatism-prezbitism-cataracta"
+    ]
+   },
+   "auz normal": {
+    "fizio-lp03": [
+     "hipoacuzii"
+    ]
+   },
+   "boala neuronului motor": {
+    "fizio-lp04": [
+     "um",
+     "neuron-miopatie"
+    ]
+   },
+   "cataractă": {
+    "fizio-lp02": [
+     "baza",
+     "astigmatism-prezbitism-cataracta"
+    ]
+   },
+   "compresia nervului": {
+    "fizio-lp04": [
+     "conducerea"
+    ]
+   },
+   "conștiență păstrată": {
+    "fizio-lp05": [
+     "constienta-somnul",
+     "epilepsia"
+    ]
+   },
+   "contracție maximă": {
+    "fizio-lp04": [
+     "trasee",
+     "neuron-miopatie"
+    ]
+   },
+   "contracție maximă cu contrapresiune": {
+    "fizio-lp04": [
+     "trasee"
+    ]
+   },
+   "contracție medie": {
+    "fizio-lp04": [
+     "trasee"
+    ]
+   },
+   "contracție ușoară": {
+    "fizio-lp04": [
+     "trasee",
+     "neuron-miopatie"
+    ]
+   },
+   "cornee normală": {
+    "fizio-lp02": [
+     "astigmatism-prezbitism-cataracta"
+    ]
+   },
+   "criză cu debut focal": {
+    "fizio-lp05": [
+     "epilepsia"
+    ]
+   },
+   "criză cu debut generalizat": {
+    "fizio-lp05": [
+     "epilepsia"
+    ]
+   },
+   "demielinizare": {
+    "fizio-lp04": [
+     "conducerea"
+    ]
+   },
+   "deschiderea ochilor": {
+    "fizio-lp05": [
+     "ritmurile"
+    ]
+   },
+   "discromatopsie": {
+    "fizio-lp02": [
+     "baza"
+    ]
+   },
+   "epilepsie": {
+    "fizio-lp05": [
+     "epilepsia"
+    ]
+   },
+   "hemianopsie": {
+    "fizio-lp02": [
+     "camp-vizual"
+    ]
+   },
+   "hipermetropie": {
+    "fizio-lp02": [
+     "baza",
+     "miopie-hipermetropie",
+     "astigmatism-prezbitism-cataracta"
+    ]
+   },
+   "hipertiroidie": {
+    "fizio-lp01": [
+     "arcul",
+     "reflexograma"
+    ]
+   },
+   "hipoacuzie de percepție": {
+    "fizio-lp03": [
+     "hipoacuzii"
+    ]
+   },
+   "hipoacuzie de transmisie": {
+    "fizio-lp03": [
+     "hipoacuzii"
+    ]
+   },
+   "hipoacuzie gravă": {
+    "fizio-lp03": [
+     "hipoacuzii"
+    ]
+   },
+   "hipoacuzie mixtă": {
+    "fizio-lp03": [
+     "hipoacuzii"
+    ]
+   },
+   "hipotiroidie": {
+    "fizio-lp01": [
+     "reflexograma"
+    ]
+   },
+   "îngustare a câmpului vizual": {
+    "fizio-lp02": [
+     "camp-vizual"
+    ]
+   },
+   "leziune a arcului reflex medular": {
+    "fizio-lp01": [
+     "babinski"
+    ]
+   },
+   "leziune a căii piramidale": {
+    "fizio-lp01": [
+     "arcul",
+     "babinski"
+    ]
+   },
+   "miopatie": {
+    "fizio-lp04": [
+     "um",
+     "neuron-miopatie"
+    ]
+   },
+   "miopie": {
+    "fizio-lp02": [
+     "baza",
+     "miopie-hipermetropie",
+     "astigmatism-prezbitism-cataracta"
+    ]
+   },
+   "moarte cerebrală": {
+    "fizio-lp05": [
+     "constienta-somnul",
+     "epilepsia"
+    ]
+   },
+   "mușchi normal": {
+    "fizio-lp04": [
+     "neuron-miopatie"
+    ]
+   },
+   "oboseală musculară": {
+    "fizio-lp04": [
+     "tetanos"
+    ]
+   },
+   "pierdere axonală": {
+    "fizio-lp04": [
+     "conducerea"
+    ]
+   },
+   "pierderea conștienței": {
+    "fizio-lp05": [
+     "constienta-somnul"
+    ]
+   },
+   "polinevrită": {
+    "fizio-lp01": [
+     "babinski"
+    ]
+   },
+   "poliomielită": {
+    "fizio-lp01": [
+     "babinski"
+    ]
+   },
+   "prezbitism": {
+    "fizio-lp02": [
+     "baza",
+     "astigmatism-prezbitism-cataracta"
+    ]
+   },
+   "privire drept înainte": {
+    "fizio-lp02": [
+     "electrooculograma"
+    ]
+   },
+   "privire în jos": {
+    "fizio-lp02": [
+     "electrooculograma"
+    ]
+   },
+   "privire în sus": {
+    "fizio-lp02": [
+     "electrooculograma"
+    ]
+   },
+   "privire la dreapta": {
+    "fizio-lp02": [
+     "electrooculograma"
+    ]
+   },
+   "privire la stânga": {
+    "fizio-lp02": [
+     "electrooculograma"
+    ]
+   },
+   "radiculită": {
+    "fizio-lp01": [
+     "babinski"
+    ]
+   },
+   "recrutare spațială": {
+    "fizio-lp04": [
+     "trasee",
+     "secusa"
+    ]
+   },
+   "recuperare normală a pigmentului": {
+    "fizio-lp02": [
+     "baza"
+    ]
+   },
+   "reflex plantar normal": {
+    "fizio-lp01": [
+     "babinski"
+    ]
+   },
+   "reflex pupilar normal": {
+    "fizio-lp02": [
+     "baza"
+    ]
+   },
+   "scotom": {
+    "fizio-lp02": [
+     "camp-vizual"
+    ]
+   },
+   "secusă": {
+    "fizio-lp04": [
+     "secusa",
+     "tetanos"
+    ]
+   },
+   "semitimp de relaxare normal": {
+    "fizio-lp01": [
+     "reflexograma"
+    ]
+   },
+   "semn Babinski fiziologic": {
+    "fizio-lp01": [
+     "babinski"
+    ]
+   },
+   "somn N1": {
+    "fizio-lp05": [
+     "semnalul",
+     "ritmurile",
+     "constienta-somnul",
+     "epilepsia"
+    ]
+   },
+   "somn N2": {
+    "fizio-lp05": [
+     "semnalul",
+     "ritmurile",
+     "constienta-somnul",
+     "epilepsia"
+    ]
+   },
+   "somn profund (N3)": {
+    "fizio-lp05": [
+     "ritmurile",
+     "constienta-somnul",
+     "epilepsia"
+    ]
+   },
+   "somn REM": {
+    "fizio-lp05": [
+     "constienta-somnul"
+    ]
+   },
+   "superpoziție (sumație)": {
+    "fizio-lp04": [
+     "tetanos"
+    ]
+   },
+   "tetanos complet": {
+    "fizio-lp04": [
+     "tetanos"
+    ]
+   },
+   "tetanos incomplet": {
+    "fizio-lp04": [
+     "tetanos"
+    ]
+   },
+   "veghe relaxată": {
+    "fizio-lp05": [
+     "ritmurile",
+     "constienta-somnul"
+    ]
+   }
+  }
+ }
 }

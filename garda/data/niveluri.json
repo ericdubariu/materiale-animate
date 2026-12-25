@@ -1,5 +1,5 @@
 {
- "_citeste": "Nivelurile și hărțile sunt date. Coordonatele sunt în spațiul desenului (1920×1080). Un nivel alege o hartă, câți pacienți vin și cât de repede, și din ce cazuri (pasul 2 mută alegerea cazurilor în ecranul de materii). `ghid: true` arată pe secție, jos, ce ai de făcut acum (pentru primul nivel).",
+ "_citeste": "Nivelurile și hărțile sunt date. Coordonatele sunt în spațiul desenului (1920×1080). Un nivel alege o hartă, câți pacienți vin și cât de repede. Din ce cazuri vin pacienții hotărăște ecranul de alegere a materiei (js/alegere.js): jocul pornește cu `ctx.nivel.cazuri` = cazurile alese. Câmpul `cazuri` de aici rămâne doar ca rezervă pentru uneltele care rulează simularea fără ecran. `ghid: true` arată pe secție, jos, ce ai de făcut acum (pentru primul nivel).",
  "niveluri": [
   {
    "id": "n1",
