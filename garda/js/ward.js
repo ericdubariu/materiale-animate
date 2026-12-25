@@ -134,6 +134,29 @@ const Ward = (() => {
     g.restore();
   }
 
+  /* ---------- ghidul nivelului 1: ce ai de făcut acum, într-un rând, și o săgeată pe țintă ---------- */
+  function ghid(S, ctx, P) {
+    const G = Sim.geo(ctx.harta);
+    if (P.carry) {
+      const q = S.pac.find((x) => x.id === P.carry.pid && x.st === 'asteapta');
+      if (q) { const b = G.paturi[q.pat]; return { text: 'Du cutia la patul ' + (q.pat + 1), x: b.sx, y: b.sy - 250 }; }
+      return { text: 'Cutia asta nu mai are pacient. O poți arunca.' };
+    }
+    if (P.push) { const q = S.pac.find((x) => x.st === 'asteapta' && Object.values(x.probe).some((p) => p.st === 'cer')); if (!q) return null; const b = G.paturi[q.pat]; return { text: 'Du aparatul lângă patul ' + (q.pat + 1), x: b.ax, y: b.ay - 310 }; }
+    const q = S.pac.find((x) => x.st === 'asteapta' && x.doc == null);
+    if (!q) return S.pac.some((x) => x.st === 'vine') ? { text: 'Vine un pacient. Așteaptă-l la pat.' } : null;
+    const b = G.paturi[q.pat], prs = Object.values(q.probe), col = S.cer.filter((c) => c.pid === q.id), cerAp = prs.find((p) => p.st === 'cer');
+    if (cerAp && !col.some((c) => c.tip === 'aparat')) { const d = S.ap.find((a) => a.tip === cerAp.ap); if (d && d.de == null) return { text: 'Adu ' + d.nume + ' la patul ' + (q.pat + 1), x: d.x, y: d.y - 200 }; }
+    if (q.rx && !col.some((c) => c.tip === 'cutie') && G.tava) {
+      if (q.rx.st === 'farm') return { text: 'Farmacia pregătește cutia. Mergi la tejghea.', x: G.tava.x, y: G.tava.y - 130 };
+      if (q.rx.st === 'gata') return { text: 'Ia cutia de la farmacie', x: G.tava.x, y: G.tava.y - 130 };
+      return null;
+    }
+    if (col.length) return { text: 'Colegul se ocupă. Poți intra iar la pacient.' };
+    if (prs.some((p) => p.st === 'merge')) return { text: 'Proba se face. Intră la pacient să vezi rezultatul.', x: b.sx, y: b.sy - 250 };
+    return { text: prs.some((p) => p.st === 'gata') ? 'Întoarce-te la patul ' + (q.pat + 1) + ' și hotărăște' : 'Vorbește cu pacientul de la patul ' + (q.pat + 1), x: b.sx, y: b.sy - 250 };
+  }
+
   /* ---------- secția întreagă ---------- */
   function deseneaza(g, S, ctx, T, o = {}) {
     const h = ctx.harta, G = Sim.geo(h), eu = o.eu == null ? 0 : o.eu;
@@ -189,6 +212,13 @@ const Ward = (() => {
         if (o.atingere) pill(g, px, py, pr.text, { size: 24, w: 800, fill: '#111', ow: 3.5, h: 44 });
         else { keycap(g, px - 62, py, 'E'); pill(g, px - 30, py, pr.text, { al: 'left', size: 22, w: 800, fill: '#111', ow: 3.5, h: 40 }); }
       } else if (P && P.carry && !o.atingere) { const py = P.y - 270; pill(g, clamp(P.x, 200, W - 200), py, 'Spațiu: aruncă', { size: 19, w: 700, fill: '#111', c: C.gri, ow: 2.5, out: C.gri2, h: 34 }); }
+    }
+    if (!o.pip && S.faza === 'joc' && ctx.nivel.ghid) {
+      const P = S.juc[eu], gh = P && P.consult == null ? ghid(S, ctx, P) : null;
+      if (gh) {
+        pill(g, W / 2, 1046, gh.text, { size: 25, w: 700, f: FX, fill: '#111', c: C.alb, ow: 3.5, out: C.galben, h: 46, padX: 22 });
+        if (gh.x != null && Math.hypot(P.x - gh.x, P.y - (gh.y + 250)) > 230) { const yy = Math.max(120, gh.y) + Math.sin(T * 6) * 9; paint(g, POLY([[gh.x - 22, yy - 26], [gh.x + 22, yy - 26], [gh.x, yy + 6]]), C.galben, null, null, 4.5); }
+      }
     }
     // efecte
     const tv = G.tava;

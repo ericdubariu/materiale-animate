@@ -238,6 +238,8 @@ const Consult = (() => {
     const caz = ctx.cazuri[q.caz], lk = Ward.lookPac(q, caz), pr = V.ecran === 'proba' ? q.probe[V.proba] : null, def = V.ecran === 'proba' ? (caz.probe || {})[V.proba] : null;
     const brut = !!(pr && pr.st === 'gata' && pr.util && def), aparat = !!(pr && pr.ap && (pr.st === 'merge' || pr.st === 'gata')), criza = brut && def.rezultat.tip === 'eeg' && Raw.criza(T);
     const mod = V.ecran === 'fisa' ? 'bine' : V.ecran === 'gresit' ? 'rau' : 'vorba';
+    const portret = document.body.classList.contains('portret');       // tabletă în picioare: panoul e dedesubt, scena se centrează
+    g.save(); if (portret) g.translate(-398, 0);
     perdea(g); patMare(g);
     const Pp = { x: 1612, y: 520 + Math.sin(T * 1.5) * 3 }, D = { x: 1010, y: 480 + Math.sin(T * 1.3 + 1) * 3 }, clip = (T % 4.3) < 0.13;
     if (aparat) { g.save(); g.translate(1318, 852); g.scale(2.05, 2.05); cart(g, 0, 0, T, { on: true, spike: criza }); g.restore(); }
@@ -267,6 +269,7 @@ const Consult = (() => {
     else if (brut && def.ce_vezi_la_pat) dialog(g, 'CE VEZI', C.alb, def.ce_vezi_la_pat, T);
     else if (caz.pacient.replica) dialog(g, 'PACIENTUL', lk.col, '„' + caz.pacient.replica + '”', T);
     else dialog(g, 'CE VEZI', C.alb, semne || '…', T);
+    g.restore();
     fereastra(g, S, T);
     const O = coleg(S); if (O && O.zice) { const age = S.t - O.zice.t; if (age >= 0 && age < 3) { g.save(); g.globalAlpha = clamp((3 - age) / 0.25); radio(g, 1496, 170, O, O.zice.text, age); g.restore(); } }
     Ward.hud(g, S, ctx, T);

@@ -16,11 +16,11 @@
 
   function potriveste() {
     const vw = window.innerWidth, vh = window.innerHeight, sc = Math.min(vw / W, vh / H);
-    const w = Math.round(W * sc), h = Math.round(H * sc), ox = Math.floor((vw - w) / 2), oy = Math.floor((vh - h) / 2);
+    const portret = vh > vw * 1.08, w = Math.round(W * sc), h = Math.round(H * sc), ox = Math.floor((vw - w) / 2), oy = portret ? 0 : Math.floor((vh - h) / 2);
     scenaEl.style.left = ox + 'px'; scenaEl.style.top = oy + 'px'; scenaEl.style.width = w + 'px'; scenaEl.style.height = h + 'px';
     const dpr = Math.min(window.devicePixelRatio || 1, 2); canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     const rs = document.documentElement.style; rs.setProperty('--u', sc + 'px'); rs.setProperty('--ox', ox + 'px'); rs.setProperty('--oy', oy + 'px');
-    document.body.classList.toggle('compact', sc < 0.5);
+    document.body.classList.toggle('compact', sc < 0.5); document.body.classList.toggle('portret', portret);
   }
   window.addEventListener('resize', potriveste); window.addEventListener('orientationchange', () => setTimeout(potriveste, 250)); potriveste();
 

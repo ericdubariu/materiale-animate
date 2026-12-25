@@ -1,5 +1,5 @@
 {
- "_citeste": "Nivelurile și hărțile sunt date. Coordonatele sunt în spațiul desenului (1920×1080). Un nivel alege o hartă, câți pacienți vin și cât de repede, și din ce cazuri (pasul 2 mută alegerea cazurilor în ecranul de materii).",
+ "_citeste": "Nivelurile și hărțile sunt date. Coordonatele sunt în spațiul desenului (1920×1080). Un nivel alege o hartă, câți pacienți vin și cât de repede, și din ce cazuri (pasul 2 mută alegerea cazurilor în ecranul de materii). `ghid: true` arată pe secție, jos, ce ai de făcut acum (pentru primul nivel).",
  "niveluri": [
   {
    "id": "n1",
@@ -24,7 +24,8 @@
     150,
     420,
     650
-   ]
+   ],
+   "ghid": true
   }
  ],
  "harti": {
