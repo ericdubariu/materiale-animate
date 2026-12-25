@@ -8,6 +8,30 @@ const LOOKS = {
 };
 const INK = '#16101c';
 const HEADP = (() => { const p = new Path2D(); p.moveTo(-100, -8); p.bezierCurveTo(-100, -74, -60, -108, 0, -108); p.bezierCurveTo(60, -108, 100, -74, 100, -8); p.bezierCurveTo(100, 56, 62, 102, 0, 102); p.bezierCurveTo(-62, 102, -100, 56, -100, -8); p.closePath(); return p; })();
+// fața ovală: puțin mai lungă, cu bărbia mai plină
+const HEADO = (() => { const p = new Path2D(); p.moveTo(-96, -8); p.bezierCurveTo(-96, -74, -59, -108, 0, -108); p.bezierCurveTo(59, -108, 96, -74, 96, -8); p.bezierCurveTo(96, 40, 82, 78, 48, 100); p.bezierCurveTo(33, 110, 16, 114, 0, 114); p.bezierCurveTo(-16, 114, -33, 110, -48, 100); p.bezierCurveTo(-82, 78, -96, 40, -96, -8); p.closePath(); return p; })();
+/* păr ciufulit: val ridicat de pe frunte, cărare puțin spre stânga, smocuri care ies în lături și o șuviță căzută pe frunte, în dreapta.
+   Același desen la mare și la mic (ow = grosimea conturului în unitățile de aici; fin = cu firele din interior) */
+const CIUF = (() => { const p = new Path2D(); p.moveTo(-106, 8);
+  p.bezierCurveTo(-118, 4, -126, -6, -127, -18); p.bezierCurveTo(-138, -14, -152, -18, -163, -31); p.bezierCurveTo(-150, -31, -140, -36, -134, -46);
+  p.bezierCurveTo(-146, -62, -148, -84, -140, -101); p.bezierCurveTo(-149, -103, -155, -109, -158, -118); p.bezierCurveTo(-147, -115, -137, -117, -130, -122);
+  p.bezierCurveTo(-114, -146, -90, -161, -62, -159); p.bezierCurveTo(-47, -158, -36, -152, -28, -143);
+  p.bezierCurveTo(-14, -164, 24, -174, 54, -163); p.bezierCurveTo(80, -157, 99, -146, 110, -130); p.bezierCurveTo(123, -135, 137, -131, 147, -120); p.bezierCurveTo(139, -117, 134, -112, 132, -105);
+  p.bezierCurveTo(147, -90, 153, -68, 148, -45); p.bezierCurveTo(154, -35, 160, -26, 163, -11); p.bezierCurveTo(155, -16, 150, -17, 144, -15); p.bezierCurveTo(143, 2, 136, 17, 120, 30); p.bezierCurveTo(119, 21, 116, 16, 109, 13);
+  p.bezierCurveTo(105, -4, 102, -22, 94, -38); p.bezierCurveTo(84, -60, 66, -82, 40, -91);
+  p.bezierCurveTo(26, -96, 8, -98, -8, -97); p.bezierCurveTo(-32, -97, -56, -94, -72, -80); p.bezierCurveTo(-86, -66, -94, -46, -97, -24); p.bezierCurveTo(-98, -12, -100, 0, -106, 8); p.closePath(); return p; })();
+const SUVITE = [[[-2, -126], [34, -108, 60, -70, 82, -4], [91, -44, 88, -88, 70, -124]], [[-22, -118], [8, -112, 30, -86, 46, -48], [50, -76, 42, -104, 26, -126]]].map(([a, b, c]) => { const v = new Path2D(); v.moveTo(...a); v.bezierCurveTo(...b); v.bezierCurveTo(...c); return v; });
+const AFARA_CIUF = (() => { const p = new Path2D(); p.rect(-300, -300, 600, 600); p.addPath(CIUF); return p; })();       // tot ce nu e păr: acolo șuvițele au nevoie de contur
+function parCiufulit(g, hair, hsh, hhl, ow, fin) {
+  paint(g, CIUF, hair, hsh, [-150, -170, 300, 196], ow); g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+  for (const v of fin ? [SUVITE[1], SUVITE[0]] : [SUVITE[0]]) { g.fillStyle = hair; g.fill(v); g.save(); g.clip(AFARA_CIUF, 'evenodd'); g.strokeStyle = C.inl; g.lineWidth = fin ? 5 : ow * 0.42; g.stroke(v); g.restore(); }
+  // firele: de la cărare în lături, cu luciu
+  g.strokeStyle = hsh; g.lineWidth = fin ? 5.5 : ow * 0.45; g.beginPath(); g.moveTo(-28, -142); g.bezierCurveTo(-20, -128, -8, -114, 8, -104); if (fin) { g.moveTo(-31, -140); g.bezierCurveTo(-54, -132, -72, -112, -80, -84); g.moveTo(-96, -136); g.bezierCurveTo(-120, -116, -130, -90, -128, -58); g.moveTo(20, -160); g.bezierCurveTo(72, -154, 112, -124, 126, -84); g.moveTo(30, -118); g.bezierCurveTo(70, -108, 100, -76, 108, -34); } g.stroke();
+  g.strokeStyle = hhl; g.globalAlpha = 0.5; g.lineWidth = fin ? 6 : ow * 0.55; g.beginPath();
+  g.moveTo(-46, -144); g.bezierCurveTo(-82, -144, -112, -118, -119, -78); g.moveTo(-10, -140); g.bezierCurveTo(30, -154, 84, -140, 116, -94);
+  if (fin) { g.moveTo(-48, -122); g.bezierCurveTo(-76, -114, -98, -90, -106, -52); g.moveTo(18, -128); g.bezierCurveTo(66, -128, 106, -94, 118, -46); g.moveTo(132, -72); g.quadraticCurveTo(139, -44, 131, -12); g.moveTo(-122, -42); g.quadraticCurveTo(-124, -26, -115, -8); g.moveTo(22, -104); g.bezierCurveTo(48, -84, 68, -56, 78, -24); }
+  g.stroke(); g.restore();
+}
 function hairOndulat() { const p = new Path2D(); p.moveTo(-117, 8); p.bezierCurveTo(-137, -14, -131, -58, -119, -84); p.bezierCurveTo(-111, -124, -76, -153, -40, -155); p.bezierCurveTo(-22, -157, -6, -151, 4, -141); p.bezierCurveTo(14, -153, 34, -159, 52, -156); p.bezierCurveTo(84, -153, 114, -125, 121, -86); p.bezierCurveTo(133, -58, 137, -14, 117, 8);
   p.bezierCurveTo(109, 2, 101, -8, 95, -22); p.bezierCurveTo(87, -46, 71, -72, 45, -86); p.bezierCurveTo(31, -93, 17, -97, 6, -98); p.bezierCurveTo(-6, -97, -22, -93, -36, -86); p.bezierCurveTo(-62, -72, -80, -46, -90, -22); p.bezierCurveTo(-98, -8, -107, 2, -117, 8); p.closePath(); return p; }
 function hairLateral() { const p = new Path2D(); p.moveTo(-101, -2); p.bezierCurveTo(-113, -62, -93, -121, -44, -137); p.bezierCurveTo(6, -160, 86, -151, 107, -86); p.bezierCurveTo(114, -58, 108, -26, 101, -2); p.bezierCurveTo(99, -28, 94, -48, 80, -60); p.bezierCurveTo(44, -81, -16, -87, -60, -68); p.bezierCurveTo(-78, -56, -92, -32, -101, -2); p.closePath(); return p; }
@@ -66,15 +90,17 @@ function bust(g, o) {
     paint(g, ELL(ex, 12, 15, 23), skin, null, null, 7); g.fillStyle = sk2; g.beginPath(); g.ellipse(ex + sd * 1.5, 12, 6, 12, 0, 0, 7); g.fill();
   }
   g.save(); g.scale(L.wx, 1);
-  paint(g, HEADP, skin, null, null, 0);
-  g.save(); g.clip(HEADP);
+  const CAP = L.fata === 'ovala' ? HEADO : HEADP; paint(g, CAP, skin, null, null, 0);
+  g.save(); g.clip(CAP);
   g.fillStyle = mix(skin, '#8a4a2a', 0.14); g.beginPath(); g.ellipse(74, 126, 120, 62, -0.25, 0, 7); g.fill();
   if (fhk === 'ondulat') {
     g.fillStyle = mix(hair, skin, 0.4); const p = new Path2D(); p.moveTo(-78, 48); p.bezierCurveTo(-60, 100, -30, 112, 0, 112); p.bezierCurveTo(30, 112, 60, 100, 78, 48); p.lineTo(68, 56); p.bezierCurveTo(54, 86, 28, 96, 0, 96); p.bezierCurveTo(-28, 96, -54, 86, -68, 56); p.closePath(); g.fill(p);
     g.beginPath(); g.ellipse(dx * 0.5, 94, 19, 11, 0, 0, 7); g.fill();
+  } else if (fhk === 'fin') {        // barbă abia crescută, doar pe marginea bărbiei
+    g.fillStyle = mix(hair, skin, 0.42); const y1 = L.fata === 'ovala' ? 11 : 0, p = new Path2D(); p.moveTo(-60, 76 + y1); p.bezierCurveTo(-44, 90 + y1, -24, 90 + y1, dx * 0.6, 89 + y1); p.bezierCurveTo(24, 90 + y1, 44, 90 + y1, 60, 76 + y1); p.lineTo(60, 124); p.lineTo(-60, 124); p.closePath(); g.fill(p);
   } else if (fhk === 'lateral') { g.fillStyle = mix(hair, '#000000', 0.08); g.beginPath(); g.ellipse(dx * 0.6, 92, 16, 13, 0, 0, 7); g.fill(); }
   g.restore();
-  paint(g, HEADP, null, null, null, 7);
+  paint(g, CAP, null, null, null, 7);
   g.restore();
   // ---- față
   g.save(); g.globalAlpha = 0.4; g.fillStyle = C.roz; for (const sd of [-1, 1]) { g.beginPath(); g.ellipse(sd * 62 + dx * 0.8, 46, 17, 11, 0, 0, 7); g.fill(); } g.restore();
@@ -85,11 +111,20 @@ function bust(g, o) {
     if (ey === 'happy') { g.lineWidth = 8; g.beginPath(); g.moveTo(ex - 14 * k, eyy + 5); g.quadraticCurveTo(ex, eyy - 14, ex + 14 * k, eyy + 5); g.stroke(); }
     else if (ey === 'closed') { g.lineWidth = 8; g.beginPath(); g.moveTo(ex - 14 * k, eyy); g.quadraticCurveTo(ex, eyy + 10, ex + 14 * k, eyy); g.stroke(); }
     else if (ey === 'stare') { paint(g, ELL(ex, eyy, 19 * k, 21), '#FFFFFF', null, null, 5.5, INK); g.fillStyle = INK; g.beginPath(); g.arc(ex, eyy, 7, 0, 7); g.fill(); }
-    else { g.beginPath(); g.ellipse(ex + gz, eyy, 13.5 * k, 18.5, 0, 0, 7); g.fill(); g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(ex + gz - 4, eyy - 8, 5, 0, 7); g.fill(); g.beginPath(); g.arc(ex + gz + 4, eyy + 6, 2.2, 0, 7); g.fill(); g.fillStyle = INK; }
+    else { g.beginPath(); g.ellipse(ex + gz, eyy, 13.5 * k, 18.5, 0, 0, 7); g.fill(); g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(ex + gz - 4, eyy - 8, 5, 0, 7); g.fill(); g.beginPath(); g.arc(ex + gz + 4, eyy + 6, 2.2, 0, 7); g.fill(); g.fillStyle = INK;
+      if (L.ochi === 'relaxati') {         // pleoapa de sus lăsată puțin, cu linia genelor căzută spre afară
+        const lx = ex + gz * 0.7, w = 21 * k; g.save(); g.fillStyle = skin; g.fillRect(lx - w, eyy - 21, w * 2, 42); g.fillStyle = INK; g.beginPath(); g.ellipse(ex + gz, eyy + 1, 15 * k, 18.5, 0, 0, 7); g.fill();
+        const pl = new Path2D(); pl.moveTo(lx - sd * w, eyy - 7); pl.quadraticCurveTo(lx, eyy - 12, lx + sd * w, eyy - 3); pl.lineTo(lx + sd * w, eyy - 24); pl.lineTo(lx - sd * w, eyy - 24); pl.closePath(); g.fillStyle = skin; g.fill(pl);
+        g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(ex + gz - 4.5, eyy - 0.5, 4.6, 0, 7); g.fill(); g.beginPath(); g.arc(ex + gz + 4.5, eyy + 8, 2.2, 0, 7); g.fill();
+        g.lineWidth = 6; g.beginPath(); g.moveTo(lx - sd * (w - 3), eyy - 7); g.quadraticCurveTo(lx, eyy - 12, lx + sd * w, eyy - 2.5); g.stroke(); g.strokeStyle = sk2; g.lineWidth = 3.5; g.beginPath(); g.moveTo(lx - sd * (w - 9), eyy - 17); g.quadraticCurveTo(lx + sd * 2, eyy - 21, lx + sd * (w - 4), eyy - 13); g.stroke(); g.restore(); }
+    }
   }
   const br = o.brow || 0; g.strokeStyle = L.brow; g.lineWidth = L.browW;
-  for (const sd of [-1, 1]) { const ex = sd * 40 + dx; g.beginPath(); g.moveTo(ex - sd * 18, -30 - br * 8); g.lineTo(ex + sd * 19, -30 + br * 5); g.stroke(); }
-  g.strokeStyle = mix(skin, '#8a4a2a', 0.6); g.lineWidth = 5.5; g.beginPath(); g.arc(dx * 1.35, 25, 9, 0.12 * Math.PI, 0.88 * Math.PI); g.stroke();
+  if (L.ochi === 'relaxati') { g.fillStyle = L.brow; for (const sd of [-1, 1]) {        // sprâncene drepte, mai groase spre nas
+    const ex = sd * 40 + dx, yi = -27 - br * 8, yo = -24 + br * 5, p = new Path2D(); p.moveTo(ex - sd * 19, yi - 2.5); p.quadraticCurveTo(ex + sd * 4, yi - 9, ex + sd * 24, yo); p.quadraticCurveTo(ex + sd * 3, yi - 1.5, ex - sd * 18, yi + 3.5); p.closePath(); g.fill(p); g.lineWidth = 4; g.lineJoin = 'round'; g.stroke(p); } }
+  else for (const sd of [-1, 1]) { const ex = sd * 40 + dx; g.beginPath(); g.moveTo(ex - sd * 18, -30 - br * 8); g.lineTo(ex + sd * 19, -30 + br * 5); g.stroke(); }
+  g.strokeStyle = mix(skin, '#8a4a2a', 0.6); g.lineWidth = 5.5; g.beginPath(); g.arc(dx * 1.35, 25, L.fata === 'ovala' ? 10.5 : 9, 0.12 * Math.PI, 0.88 * Math.PI); g.stroke();
+  if (fhk === 'fin') { g.save(); g.fillStyle = mix(hair, skin, 0.24); for (const sd of [-1, 1]) { const x0 = dx * 1.1 + sd * 3.5, p = new Path2D(); p.moveTo(x0, 46.5); p.quadraticCurveTo(x0 + sd * 14, 41, x0 + sd * 27, 58); p.quadraticCurveTo(x0 + sd * 12, 51, x0, 52); p.closePath(); g.fill(p); } g.restore(); }
   if (fhk === 'ondulat') stache(g, dx * 1.1, 47, 30, 6.5, mix(hair, '#000000', 0.1));
   if (fhk === 'lateral') stache(g, dx * 1.1, 47, 26, 6.5, mix(hair, '#000000', 0.1));
   if (fhk === 'mustata') stache(g, dx * 1.1, 47, 31, 9, mix(hair, '#000000', 0.1));
@@ -106,7 +141,8 @@ function bust(g, o) {
   g.restore();
   // ---- păr în față
   g.save(); g.lineCap = 'round';
-  if (lk === 'ondulat') {
+  if (lk === 'ciufulit') parCiufulit(g, hair, hsh, hhl, 7, true);
+  else if (lk === 'ondulat') {
     paint(g, hairOndulat(), hair, hsh, [-137, -159, 274, 170], 7);
     g.strokeStyle = hhl; g.globalAlpha = 0.5; g.lineWidth = 6; g.beginPath();
     g.moveTo(-8, -128); g.bezierCurveTo(-50, -136, -102, -108, -116, -48); g.moveTo(-10, -112); g.bezierCurveTo(-44, -114, -84, -92, -102, -40); g.moveTo(-108, -22); g.quadraticCurveTo(-114, -8, -113, 0);

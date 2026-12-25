@@ -296,7 +296,7 @@ const Consult = (() => {
     paint(g, POLY([[x + w - 4, y + 22], [x + w + 18, y + 38], [x + w - 4, y + 54]]), C.alb, null, null, 0);
     paint(g, RR(x, y, w, h, 22), C.alb, null, null, 0);
     g.save(); g.beginPath(); g.arc(x + 40, y + 38, 30, 0, 7); g.clip(); g.fillStyle = O.col; g.fillRect(x, y, 80, 80);
-    person(g, { x: x + 40, y: y + 134, kind: 'doc', col: O.col, skin: ch.skin, hair: ch.hair, hs: ch.hs, fh: ch.fh, sc: 0.82, t: 0 }); g.restore();
+    person(g, { x: x + 40, y: y + 134, kind: 'doc', col: O.col, skin: ch.skin, hair: ch.hair, hs: ch.hs, fh: ch.fh, ochi: ch.ochi, sc: 0.82, t: 0 }); g.restore();
     paint(g, CIRC(x + 40, y + 38, 30), null, null, null, 4, '#000');
     icoMic(g, x + 92, y + 38, 0.62, '#000'); TX(g, text, x + 112, y + 48, { size: 26, w: 700, c: '#000' });
     g.restore();

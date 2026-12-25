@@ -66,8 +66,8 @@ const Alegere = (() => {
       const nr = al.map((l) => parseInt(String(l.scurt).replace(/\D+/g, ''), 10)).filter((x) => !isNaN(x)), parte = al.some((l) => sel.niv[l.id].length < l.niveluri.length);
       parti.push(m.nume + ' LP ' + (nr.length === al.length ? siruri(nr) : al.map((l) => l.scurt).join(', ')) + (parte ? ' (pe niveluri)' : ''));
     });
-    const n = cazuriAlese().length;
-    return { text: parti.length ? parti.join(' · ') : 'Nimic ales', cazuri: n, cazuriTxt: cazuriTxt(n), putine: n > 0 && n < PUTINE };
+    const n = cazuriAlese().length, tot_ = toateLp().every((l) => areLp(l.id) && sel.niv[l.id].length === l.niveluri.length);
+    return { text: tot_ ? 'Toată materia: ' + M.materii.map((m) => m.nume).join(', ') : parti.length ? parti.join(' · ') : 'Nimic ales', cazuri: n, cazuriTxt: cazuriTxt(n), putine: n > 0 && n < PUTINE };
   }
 
   /* ---------- presetări ---------- */

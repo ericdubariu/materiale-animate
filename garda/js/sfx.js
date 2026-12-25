@@ -2,10 +2,10 @@
 /* „Gardă în haos” · SUNETUL, făcut tot în cod (fără fișiere): efectele și muzica.
    Pornește după prima apăsare (așa cer browserele). Trei trepte, din buton: muzică și efecte · doar efecte · nimic.
    Muzica e scrisă pe pași de câte o șaisprezecime și se schimbă după ce se întâmplă: calmă la început, mai vioaie în tură, grăbită
-   spre sfârșit, rară noaptea, doar o bătaie de inimă când cade curentul; în consult se aude mai încet și mai înfundat, ca să poți gândi. */
+   spre sfârșit, rară noaptea, doar o bătaie de inimă când cade curentul, deloc cât vorbești (la raport, la stație); în consult se aude mai încet și mai înfundat, ca să poți gândi. */
 const Sfx = (() => {
   let ac = null, iesire = null, gFx = null, gMuz = null, filtru = null, zgomot = null, treapta = 0;
-  const st = { ecran: 'start', grabit: false, noapte: false, pana: false, consult: false, pauza: false };
+  const st = { ecran: 'start', grabit: false, noapte: false, pana: false, consult: false, pauza: false, liniste: false };
   function porneste() {
     if (!ac) {
       try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; return; }
@@ -81,7 +81,7 @@ const Sfx = (() => {
   }
   function bate() {
     if (!ac || ac.state !== 'running') return;
-    const vol = treapta || st.pauza ? (st.pauza && !treapta ? 0.08 : 0) : st.consult ? 0.2 : st.ecran === 'joc' ? 0.42 : 0.36, tn = ac.currentTime;
+    const vol = st.liniste ? 0 : treapta || st.pauza ? (st.pauza && !treapta ? 0.08 : 0) : st.consult ? 0.2 : st.ecran === 'joc' ? 0.42 : 0.36, tn = ac.currentTime;
     gMuz.gain.setTargetAtTime(vol, tn, 0.25); filtru.frequency.setTargetAtTime(st.consult ? 900 : 8000, tn, 0.2);
     if (treapta) { urm = tn + 0.1; return; }
     if (urm < tn) urm = tn + 0.05;

@@ -355,7 +355,7 @@ const Ward = (() => {
     const acts = [];
     S.juc.forEach((P) => {
       const ch = Look.mic(P.chip), qc = P.consult != null ? S.pac.find((x) => x.id === P.consult) : null, ud = G.uda.some((u) => ((P.x - u.x) / u.rx) ** 2 + ((P.y - u.y) / u.ry) ** 2 < 1);
-      const A = { x: P.x, y: P.y, kind: 'doc', col: P.col, name: nume(P, eu), skin: ch.skin, hair: ch.hair, hs: ch.hs, fh: ch.fh, acc: ch.acc, halat: ch.halat, face: P.moving ? P.face : (P.consult != null ? 1 : P.face), walk: P.walk, moving: P.moving, run: P.run, t: T, seed: P.id * 1.3 + 1,
+      const A = { x: P.x, y: P.y, kind: 'doc', col: P.col, name: nume(P, eu), skin: ch.skin, hair: ch.hair, hs: ch.hs, fh: ch.fh, ochi: ch.ochi, acc: ch.acc, halat: ch.halat, face: P.moving ? P.face : (P.consult != null ? 1 : P.face), walk: P.walk, moving: P.moving, run: P.run, t: T, seed: P.id * 1.3 + 1,
         carry: P.carry ? { label: cap(P.carry.nume), col: P.carry.col } : null, busy: P.consult != null && !P.moving ? (qc && qc.lab ? 'clip' : 'chat') : null, armsUp: Math.max(win(S.t, P.arunc - 0.02, P.arunc + 0.42, 0.08, 0.25), ud && P.moving ? 0.7 : 0), mouth: ud && P.moving ? 'open' : 'smile', eyes: ud && P.moving ? 'wide' : 'open' };
       acts.push(A); L.push({ y: P.y, f: () => { if (ud && P.moving) stropi(g, A, T); else dust(g, A); person(g, A); } });
     });

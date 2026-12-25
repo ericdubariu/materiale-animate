@@ -8,7 +8,7 @@ function drawCover(g, T, o = {}) {
   for (let i = 0; i < 28; i++) { if (i % 2) continue; const a0 = i * Math.PI * 2 / 28 - 0.03, a1 = (i + 1) * Math.PI * 2 / 28 - 0.03; g.fillStyle = '#0F0F0F'; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a0) * 1800, Math.sin(a0) * 1800); g.lineTo(Math.cos(a1) * 1800, Math.sin(a1) * 1800); g.closePath(); g.fill(); }
   g.restore();
   const b = (k) => Math.sin(T * 1.4 + k) * 8;
-  const as = o.asezare || '', lat = as !== 'portret', xS = as === 'mic' ? 128 : lat ? 232 : 600, xD = W - xS, yB = as === 'mic' ? 640 : lat ? 640 : 650, sB = as === 'mic' ? 1 : lat ? 1.12 : 1.5;
+  const as = o.asezare || '', lat = as !== 'portret', xS = as === 'mic' ? 150 : lat ? 232 : 600, xD = W - xS, yB = as === 'mic' ? 640 : lat ? 640 : 650, sB = as === 'mic' ? 1 : lat ? 1.12 : 1.5;
   icoPill(g, 150, lat ? 360 + b(1) : 430 + b(1), 1.7, C.portocaliu, -0.6 + Math.sin(T * 0.7) * 0.1); icoPill(g, 1830, lat ? 330 + b(2) : 720 + b(2), 1.3, C.verde, 0.5);
   if (!lat) icoStar(g, 112, 880 + b(3), 40, C.galben, 5); icoStar(g, lat ? 1540 : 1790, lat ? 318 + b(4) : 250 + b(4), 26, C.galben, 4);
   if (!lat) { icoClock(g, 1778, 468 + b(5), 44, C.alb); icoSiren(g, 1800, 930, 1.5, T * 0.25); }
