@@ -1,0 +1,154 @@
+{
+ "_citeste": "Cazurile jocului. Un caz spune din ce deck vine fiecare fapt (`surse`) și ce se bifează la raportul de gardă (`raport`, cu !!roșu!! pe ce dă puncte). În pasul 1 sunt cele trei cazuri-model; `gata: false` înseamnă că jocul nu îl folosește încă.",
+ "cazuri": [
+  {
+   "id": "absenta-eeg-etosuximida",
+   "materii": [
+    "fizio",
+    "farma"
+   ],
+   "lp": [
+    "fizio-lp05",
+    "farma-lp03"
+   ],
+   "surse": [
+    {
+     "deck": "fizio-lp05-anim",
+     "cauta": "vârf-undă",
+     "ce": "complex vârf-undă: vârf urmat de undă lentă; absența: câteva secunde de întrerupere a conștienței, oprirea activității în curs, privire fixă; figura EEG din deck: 4 canale (stânga frontal și parietal, dreapta frontal și parietal), traseu normal, apoi descărcare de complexe vârf-undă în toate canalele deodată, apoi normal"
+    },
+    {
+     "deck": "farma-lp03-anim",
+     "cauta": "etosuximida",
+     "ce": "etosuximida e medicamentul de elecție în absențe; carbamazepina poate agrava absențele și crizele mioclonice; Cazul 4 din LP: copil de 4 ani care se oprește brusc și privește fix câteva secunde"
+    }
+   ],
+   "pacient": {
+    "cine": "copil",
+    "replica": "Mi se spune că mă opresc brusc din ce fac și privesc în gol câteva secunde."
+   },
+   "probe": {
+    "Electroencefalograma (EEG)": {
+     "aparat": "eeg",
+     "rezultat": {
+      "tip": "eeg",
+      "model": "varf-unda-toate-canalele",
+      "canale": [
+       "frontal stâng",
+       "parietal stâng",
+       "frontal drept",
+       "parietal drept"
+      ]
+     },
+     "ce_vezi_la_pat": "S-a oprit în mijlocul propoziției. Privește fix, nu răspunde."
+    }
+   },
+   "rezolvare": {
+    "tip": "medicament",
+    "corect": [
+     "etosuximidă"
+    ],
+    "urmari": {
+     "carbamazepină": {
+      "efect": "agravare",
+      "text": "Absențele s-au înmulțit."
+     }
+    }
+   },
+   "raport": [
+    "complexe !!vârf-undă!! pe EEG",
+    "absența: !!privire fixă!!, câteva secunde, se oprește din ce făcea",
+    "!!etosuximida!!: medicamentul de elecție"
+   ],
+   "gata": true
+  },
+  {
+   "id": "supradoza-morfina-naloxona",
+   "materii": [
+    "farma"
+   ],
+   "lp": [
+    "farma-lp05"
+   ],
+   "surse": [
+    {
+     "deck": "farma-lp05-anim",
+     "cauta": "naloxon",
+     "ce": "Cazul 1 din LP: morfină după un accident de motocicletă; semnele supradozei: deprimare respiratorie, mioză, sedare; naloxona e trecută în LP la antidoturi"
+    }
+   ],
+   "fel": "urgenta",
+   "pacient": {
+    "cine": "adult internat, cu morfină în perfuzie",
+    "replica": null
+   },
+   "semne": [
+    "deprimare respiratorie",
+    "mioză",
+    "sedare"
+   ],
+   "cronometru_s": 12,
+   "rezolvare": {
+    "tip": "medicament",
+    "corect": [
+     "naloxonă"
+    ],
+    "urmari": {}
+   },
+   "raport": [
+    "semnele supradozei de opioid: !!deprimare respiratorie!!, !!mioză!!, sedare",
+    "antidotul: !!naloxona!!"
+   ],
+   "gata": false
+  },
+  {
+   "id": "leziune-cale-piramidala",
+   "materii": [
+    "fizio"
+   ],
+   "lp": [
+    "fizio-lp01"
+   ],
+   "surse": [
+    {
+     "deck": "fizio-lp01-anim",
+     "cauta": "Babinski",
+     "ce": "reflexul rotulian notat ++ = exagerat; semnul Babinski: extensia halucelui și răsfirarea celorlalte degete în evantai; patologic după 2 ani; apare în leziunea căii piramidale (accident vascular cerebral, scleroză multiplă)"
+    }
+   ],
+   "pacient": {
+    "cine": "adult",
+    "replica": "DE SCRIS DIN LP: verifică în deck cum e descris pacientul; nu inventa simptome."
+   },
+   "probe": {
+    "Reflexele osteotendinoase": {
+     "aparat": "ciocan",
+     "rezultat": {
+      "tip": "reflex",
+      "model": "rotulian-exagerat"
+     }
+    },
+    "Reflexul cutanat plantar": {
+     "aparat": "ciocan",
+     "rezultat": {
+      "tip": "reflex",
+      "model": "babinski"
+     }
+    }
+   },
+   "rezolvare": {
+    "tip": "concluzie",
+    "corect": [
+     "leziune a căii piramidale"
+    ],
+    "urmari": {}
+   },
+   "raport": [
+    "reflexe osteotendinoase !!exagerate!!",
+    "!!semnul Babinski!!: extensia halucelui, celelalte degete în evantai",
+    "!!leziune a căii piramidale!!"
+   ],
+   "gata": false
+  }
+ ]
+}

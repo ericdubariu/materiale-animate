@@ -1,5 +1,62 @@
 <!DOCTYPE html>
-<html lang="ro"><head><meta charset="utf-8"><title>Gardă în haos</title>
-<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>html,body{height:100%;margin:0;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif}main{min-height:100%;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}h1{font-size:clamp(40px,9vw,96px);margin:0 0 12px;letter-spacing:.5px}h1 b{display:inline-block;background:#FFD600;color:#000;border:6px solid #fff;border-radius:18px;padding:0 .25em;transform:rotate(-2.5deg)}p{font-size:clamp(16px,2.6vw,24px);color:#9a9a9a;margin:0}</style></head>
-<body><main><div><h1>GARDĂ ÎN <b>HAOS</b></h1><p>Jocul se construiește. Revino puțin mai târziu.</p></div></main></body></html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Gardă în haos</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="css/joc.css?v=p1">
+</head>
+<body class="in-start">
+<div id="scena"><canvas id="c"></canvas></div>
+
+<div id="panou" hidden></div>
+
+<div id="start" class="ecran">
+  <div class="start-jos">
+    <p class="nivel" id="nivel-nume"></p>
+    <button id="b-start" class="btn-mare" disabled>Se încarcă…</button>
+    <div class="cum taste"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> mergi</span><span><kbd>Shift</kbd> fugi</span><span><kbd>E</kbd> acționezi</span><span><kbd>Spațiu</kbd> arunci cutia</span><span><kbd>Q</kbd> înapoi</span></div>
+    <div class="cum degete"><span>maneta din stânga: mergi (până la capăt: fugi)</span><span>butonul din dreapta: acționezi</span></div>
+    <p class="mic" id="nivel-idee"></p>
+  </div>
+</div>
+
+<div id="final" class="ecran" hidden>
+  <div class="final-cutie">
+    <h1 id="f-titlu">Tura s-a terminat</h1>
+    <div class="stele" id="f-stele"></div>
+    <div class="scor-mare" id="f-scor">0</div>
+    <p class="record" id="f-record"></p>
+    <div class="fise" id="f-fise"></div>
+    <button id="b-iar" class="btn-mare">Încă o tură <kbd>E</kbd></button>
+  </div>
+</div>
+
+<div id="atingere">
+  <div id="maneta"><div id="maneta-umbra"></div></div>
+  <div id="maneta-baza"><div id="maneta-nod"></div></div>
+  <button id="b-arunca" hidden>Aruncă</button>
+  <button id="b-act" class="gol">E</button>
+</div>
+<button id="b-sunet" aria-label="Sunet" title="Sunet">♪</button>
+<div id="roteste"><div><b>Întoarce telefonul pe lat</b><span>Jocul se joacă cu ecranul culcat.</span></div></div>
+<div id="eroare" hidden></div>
+
+<script src="js/kit.js?v=p1"></script>
+<script src="js/actors.js?v=p1"></script>
+<script src="js/bust.js?v=p1"></script>
+<script src="js/cover.js?v=p1"></script>
+<script src="js/sim.js?v=p1"></script>
+<script src="js/bot.js?v=p1"></script>
+<script src="js/raw.js?v=p1"></script>
+<script src="js/ward.js?v=p1"></script>
+<script src="js/consult.js?v=p1"></script>
+<script src="js/input.js?v=p1"></script>
+<script src="js/sfx.js?v=p1"></script>
+<script src="js/main.js?v=p1"></script>
+</body>
+</html>

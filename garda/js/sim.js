@@ -1,0 +1,348 @@
+'use strict';
+/* „Gardă în haos” · SIMULAREA
+   Stare JSON simplă + pas fix (30 pe secundă). Fără DOM și fără desen: gazda o rulează, ceilalți primesc starea.
+   ctx = { nivel, harta, cazuri (după id), liste } vine din fișierele de date și NU face parte din stare.
+   Intrări pe jucător și pe pas: { mx, my, sprint, acts: [ {t:'E'} | {t:'arunca'} | comenzi de consult … ] }.
+   Câmpurile stării: juc (jucători), pac (pacienți), ap (aparate), farm (coada și tava farmaciei), cutii (în zbor sau pe jos),
+   cer (cereri către coleg), fise (cazurile închise), ev (evenimentele pasului curent, pentru efecte, sunet și interfață). */
+const Sim = (() => {
+  const DT = 1 / 30;
+  const V = { mers: 380, fuga: 590, impins: 320, pacient: 215 };
+  const RAZA = 26;
+  const CUL_CUTII = ['#FFD600', '#00E676', '#B14DFF', '#FF4FA3', '#00B7FF', '#FF8A00'];
+  const NIMIC = { mx: 0, my: 0, sprint: false, acts: null };
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const dist = (ax, ay, bx, by) => Math.hypot(ax - bx, ay - by);
+  const fold = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  const hashStr = (s) => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); };
+  function rnd(S) { S.seed = (S.seed + 0x6D2B79F5) | 0; let t = S.seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+
+  /* ---------- geometria unei hărți (calculată o dată) ---------- */
+  const GEO = new WeakMap();
+  function geo(h) {
+    let g = GEO.get(h); if (g) return g;
+    const c = h.camera, f = h.farmacie, l = h.laborator;
+    g = {
+      x0: c.x + 38, x1: c.x + c.w - 38, y0: c.y + 56, y1: c.y + c.h - 16, obst: [],
+      // sx,sy = unde stă pacientul · tx,ty = unde stă doctorul în consult · dx,dy = locul aparatului lângă pat · ax,ay = de unde îl pui
+      paturi: h.paturi.map((b) => ({ x: b.x, top: b.top, sx: b.x, sy: b.top + 304, tx: b.x - 98, ty: b.top + 348, dx: b.x + 148, dy: b.top + 190, ax: b.x + 148, ay: b.top + 336 })),
+      usa: { x: c.x + 24, y: h.usa.y },
+      tava: f ? { x: f.x + 175, y: f.y + 398 } : null,
+      ghiseu: f ? { x: f.x + 175, y: f.y + 462 + 64 } : null,
+    };
+    h.paturi.forEach((b) => g.obst.push({ x: b.x - 106, y: b.top - 20, w: 212, h: 268 }));
+    if (f) g.obst.push({ x: f.x, y: f.y, w: 370, h: 462 });
+    if (l) g.obst.push({ x: l.x, y: l.y - 16, w: 330, h: 116 });
+    GEO.set(h, g); return g;
+  }
+  function lovit(g, x, y) {
+    if (x < g.x0 || x > g.x1 || y < g.y0 || y > g.y1) return true;
+    for (const o of g.obst) if (x > o.x - RAZA && x < o.x + o.w + RAZA && y > o.y - 6 && y < o.y + o.h + RAZA * 0.6) return true;
+    return false;
+  }
+  const punctAparat = (g, d) => (d.pat != null ? [g.paturi[d.pat].ax, g.paturi[d.pat].ay] : [d.x, d.y + 20]);
+  const pacLaPat = (S, pat) => S.pac.find((q) => q.pat === pat && (q.st === 'asteapta' || q.st === 'bine'));
+  function aparatLaPat(S, g, tip, pat) { const b = g.paturi[pat]; return S.ap.some((d) => d.tip === tip && d.pat === pat && d.de == null && Math.abs(d.x - b.dx) < 36 && Math.abs(d.y - b.dy) < 36); }
+  const eCorect = (caz, nume) => (caz.rezolvare.corect || []).some((c) => fold(c) === fold(nume));
+  function urmare(caz, nume) { const u = caz.rezolvare.urmari || {}; for (const k in u) if (fold(k) === fold(nume)) return u[k]; return null; }
+
+  /* ---------- starea de început ---------- */
+  function creeaza(ctx, opt = {}) {
+    const n = ctx.nivel, h = ctx.harta;
+    const S = {
+      v: 1, tick: 0, t: 0, faza: 'joc', seed: (opt.seed == null ? 20261225 : opt.seed) | 0, nivel: n.id,
+      ramas: n.durata_s, scor: 0, stele: 0, bonus: 0, urmId: 1,
+      juc: [], pac: [], ap: [], farm: { coada: [], tava: [] }, cutii: [], cer: [], fise: [], ev: [],
+      sosiri: { facute: 0, urm: n.pacienti.primul_la_s, ultim: null },
+    };
+    (opt.jucatori || [{ nume: 'TU' }, { nume: 'COLEG', bot: true }]).forEach((j, i) => {
+      const st = h.start[i % h.start.length];
+      S.juc.push({ id: i, nume: j.nume, col: j.col || ['#00B7FF', '#FF8A00'][i % 2], chip: j.chip || ['ondulat', 'lateral'][i % 2], bot: !!j.bot,
+        x: st.x, y: st.y, vx: 0, vy: 0, face: i ? -1 : 1, dx: i ? -1 : 1, dy: 0, walk: 0, moving: false, run: false,
+        carry: null, push: null, consult: null, arunc: -9, zice: null });
+    });
+    h.aparate.forEach((a) => S.ap.push({ id: a.id, tip: a.tip, nume: a.nume, scurt: a.scurt || a.nume, x: a.x, y: a.y, hx: a.x, hy: a.y, de: null, pat: null }));
+    return S;
+  }
+
+  /* ---------- ce face tasta E acum, pentru jucătorul P (și ce scrie pe ecran) ---------- */
+  function indemn(S, ctx, P) {
+    if (!P || P.consult != null || S.faza !== 'joc') return null;
+    const g = geo(ctx.harta); let best = null;
+    const pune = (d, o) => { if (!best || d < best.d) { o.d = d; best = o; } };
+    if (P.carry) {
+      S.pac.forEach((q) => { if (q.st !== 'asteapta') return; const b = g.paturi[q.pat], d = dist(P.x, P.y, b.sx, b.sy); if (d < 185) pune(d, { act: { t: 'da', pat: q.pat }, text: 'Dă-i medicamentul', x: b.sx, y: b.sy - 196 }); });
+      return best;
+    }
+    if (P.push) {
+      const dv = S.ap.find((x) => x.id === P.push); if (!dv) return null;
+      g.paturi.forEach((b, i) => { if (S.ap.some((x) => x.pat === i)) return; const d = Math.min(dist(P.x, P.y, b.ax, b.ay), dist(dv.x, dv.y, b.ax, b.ay)); if (d < 150) pune(d, { act: { t: 'pune', pat: i }, text: 'Pune aparatul la pat', x: b.ax, y: b.ay - 250 }); });
+      return best || { d: 0, act: { t: 'lasa' }, text: 'Lasă aparatul', x: P.x, y: P.y - 236, peJuc: true };
+    }
+    if (g.ghiseu && S.farm.tava.length) { const d = dist(P.x, P.y, g.ghiseu.x, g.ghiseu.y); if (d < 170) pune(d * 0.5, { act: { t: 'ia' }, text: 'Ia medicamentul', x: g.tava.x, y: g.tava.y - 96 }); }
+    S.cutii.forEach((c) => { if (c.st !== 'jos') return; const d = dist(P.x, P.y, c.x, c.y); if (d < 105) pune(d * 0.5, { act: { t: 'ridica', id: c.id }, text: 'Ridică cutia', x: c.x, y: c.y - 70 }); });
+    S.pac.forEach((q) => { if (q.st !== 'asteapta' || q.doc != null) return; const b = g.paturi[q.pat], d = dist(P.x, P.y, b.sx, b.sy); if (d < 175) pune(d * 0.8, { act: { t: 'vorbeste', pat: q.pat }, text: 'Vorbește', x: b.sx, y: b.sy - 196 }); });
+    S.ap.forEach((dv) => { if (dv.de != null) return; const [ax, ay] = punctAparat(g, dv); let d = dist(P.x, P.y, ax, ay); if (d > 125) return; d += 60; if (dv.pat != null && pacLaPat(S, dv.pat)) d += 70; pune(d, { act: { t: 'apuca', ap: dv.id }, text: 'Ia ' + dv.nume, x: dv.x, y: dv.y - 176 }); });
+    return best;
+  }
+
+  /* ---------- acțiuni ---------- */
+  function intraConsult(S, P, q) { P.consult = q.id; q.doc = P.id; P.vx = P.vy = 0; S.ev.push({ t: 'consult', by: P.id, pid: q.id, pat: q.pat }); }
+  function iesiConsult(S, P) { const q = S.pac.find((x) => x.id === P.consult); if (q && q.doc === P.id) q.doc = null; P.consult = null; S.ev.push({ t: 'iesit', by: P.id }); }
+  function tratat(S, ctx, q, P, cu) {
+    const b = geo(ctx.harta).paturi[q.pat];
+    const viteza = Math.round(10 * clamp(q.rab)) * 10, prima = q.gres === 0 ? 50 : 0, pts = 100 + viteza + prima;
+    S.scor += pts; q.st = 'bine'; q.ok = true; q.ramas = 2.2; q.cu = cu; q.pts = pts; q.sec = Math.round(S.t - q.tAst);
+    S.fise.push({ pid: q.id, caz: q.caz, pat: q.pat, ok: true, pts, viteza, prima, gres: q.gres, sec: q.sec, probe: Object.keys(q.probe), cu });
+    S.cer = S.cer.filter((k) => k.pid !== q.id);
+    S.ev.push({ t: 'tratat', pid: q.id, pat: q.pat, pts, x: b.sx, y: b.sy, by: P.id, prima: !!prima });
+  }
+  function gresit(S, ctx, q, nume, P) {
+    const u = urmare(ctx.cazuri[q.caz], nume), b = geo(ctx.harta).paturi[q.pat];
+    q.gres++; q.rab = Math.max(0.04, q.rab - (u ? 0.22 : 0.12)); q.necaz = { nume, text: u ? u.text : null, efect: u ? u.efect : null, t: S.t };
+    S.ev.push({ t: 'gresit', pid: q.id, pat: q.pat, nume, text: u ? u.text : null, by: P.id, x: b.sx, y: b.sy });
+  }
+  function pleaca(S, ctx, q) {
+    const b = geo(ctx.harta).paturi[q.pat];
+    q.st = 'pleaca'; q.drum = 0; q.ok = false; q.rab = 0;
+    if (q.doc != null) { const D = S.juc[q.doc]; if (D) D.consult = null; q.doc = null; }
+    S.farm.coada = S.farm.coada.filter((c) => c.pid !== q.id); S.farm.tava = S.farm.tava.filter((c) => c.pid !== q.id);
+    S.fise.push({ pid: q.id, caz: q.caz, pat: q.pat, ok: false, pts: 0, gres: q.gres, sec: Math.round(S.t - q.tAst), probe: Object.keys(q.probe), cu: null });
+    S.ev.push({ t: 'plecat', pid: q.id, pat: q.pat, x: b.sx, y: b.sy });
+  }
+  function daMed(S, ctx, P, q) {
+    const c = P.carry; P.carry = null;
+    const r = S.pac.find((x) => x.rx && x.rx.id === c.id); if (r) r.rx = null;
+    S.cer = S.cer.filter((k) => !(k.tip === 'cutie' && k.rx === c.id));
+    const caz = ctx.cazuri[q.caz];
+    if (caz.rezolvare.tip === 'medicament' && eCorect(caz, c.nume)) tratat(S, ctx, q, P, c.nume); else gresit(S, ctx, q, c.nume, P);
+    if (!P.bot && q.doc == null) intraConsult(S, P, q);     // rezultatul îl vezi față în față
+  }
+  function arunca(S, ctx, g, P) {
+    if (!P.carry || P.consult != null) return;
+    const c = P.carry; P.carry = null; P.arunc = S.t;
+    let tx = P.x + P.dx * 430, ty = P.y + P.dy * 430, tinta = null;
+    for (const O of S.juc) {
+      if (O.id === P.id || O.consult != null || O.carry || O.push) continue;
+      const ox = O.x - P.x, oy = O.y - P.y, d = Math.hypot(ox, oy); if (d < 70 || d > 950) continue;
+      if ((ox * P.dx + oy * P.dy) / d > 0.55) { tx = O.x; ty = O.y; tinta = O.id; }
+    }
+    tx = clamp(tx, g.x0, g.x1); ty = clamp(ty, g.y0, g.y1);
+    for (let k = 0; k < 12 && lovit(g, tx, ty); k++) { tx += (P.x - tx) * 0.2; ty += (P.y - ty) * 0.2; }
+    const d = Math.hypot(tx - P.x, ty - P.y);
+    S.cutii.push({ id: c.id, nume: c.nume, col: c.col, pid: c.pid, st: 'zbor', x0: P.x, y0: P.y - 90, x1: tx, y1: ty - 70, x: P.x, y: P.y - 90, z: 0, rot: 0, u: 0, dur: clamp(d / 900, 0.34, 0.8), de: P.id, tinta });
+    S.ev.push({ t: 'aruncat', by: P.id });
+  }
+
+  function actiune(S, ctx, g, P, a) {
+    if (!a) return;
+    if (a.t === 'E') { const pr = indemn(S, ctx, P); if (pr) actiune(S, ctx, g, P, pr.act); return; }
+    const p = P.consult != null ? S.pac.find((q) => q.id === P.consult) : null;
+    switch (a.t) {
+      case 'arunca': arunca(S, ctx, g, P); break;
+      case 'zice': P.zice = { text: String(a.text).slice(0, 80), t: S.t }; S.ev.push({ t: 'zice', by: P.id, text: P.zice.text }); break;
+      case 'vorbeste': {
+        const q = pacLaPat(S, a.pat); if (!q || q.st !== 'asteapta' || q.doc != null || P.carry || P.push || P.consult != null) return;
+        const b = g.paturi[a.pat]; if (dist(P.x, P.y, b.sx, b.sy) > 200) return; intraConsult(S, P, q); break;
+      }
+      case 'iesi': if (P.consult != null) iesiConsult(S, P); break;
+      case 'proba': {
+        if (!p || p.st !== 'asteapta' || p.probe[a.nume]) return;
+        const def = (ctx.cazuri[p.caz].probe || {})[a.nume];
+        const ap = def && def.aparat && S.ap.some((d) => d.tip === def.aparat) ? def.aparat : null;
+        p.probe[a.nume] = { st: ap && !aparatLaPat(S, g, ap, p.pat) ? 'cer' : 'merge', ap, util: !!def, ramas: ctx.nivel.proba_s || 3, total: ctx.nivel.proba_s || 3, de: P.id };
+        if (!def) p.rab = Math.max(0.03, p.rab - 0.04);       // o probă care nu ajută costă răbdare
+        S.ev.push({ t: 'proba-ceruta', pid: p.id, nume: a.nume, ap, by: P.id }); break;
+      }
+      case 'rx': {
+        if (!p || p.st !== 'asteapta' || p.rx) return;
+        const id = S.urmId++, dur = ctx.nivel.farmacie_s || 3; p.rx = { id, nume: a.nume, st: 'farm', de: P.id };
+        S.farm.coada.push({ id, nume: a.nume, pid: p.id, pat: p.pat, ramas: dur, total: dur, col: CUL_CUTII[hashStr(fold(a.nume)) % CUL_CUTII.length] });
+        S.ev.push({ t: 'reteta', pid: p.id, nume: a.nume, by: P.id }); break;
+      }
+      case 'concl': {
+        if (!p || p.st !== 'asteapta') return; const caz = ctx.cazuri[p.caz];
+        if (caz.rezolvare.tip === 'concluzie' && eCorect(caz, a.nume)) tratat(S, ctx, p, P, a.nume); else gresit(S, ctx, p, a.nume, P); break;
+      }
+      case 'cere': {
+        if (!p || p.st !== 'asteapta') return;
+        if (a.ce === 'aparat') {
+          const pr = Object.values(p.probe).find((x) => x.st === 'cer'); if (!pr || S.cer.some((c) => c.tip === 'aparat' && c.pid === p.id)) return;
+          if (S.ap.some((d) => d.tip === pr.ap && d.pat === p.pat && d.de == null)) return;      // e deja pus la pat, doar se așază
+          S.cer.push({ id: S.urmId++, tip: 'aparat', ap: pr.ap, pat: p.pat, pid: p.id, de: P.id, luat: null, t: S.t });
+        } else {
+          if (!p.rx || S.cer.some((c) => c.tip === 'cutie' && c.rx === p.rx.id)) return;
+          S.cer.push({ id: S.urmId++, tip: 'cutie', rx: p.rx.id, nume: p.rx.nume, pat: p.pat, pid: p.id, de: P.id, luat: null, t: S.t });
+        }
+        S.ev.push({ t: 'cerere', de: P.id, ce: a.ce, pat: p.pat }); break;
+      }
+      case 'iau': { const k = S.cer.find((c) => c.id === a.id); if (k && k.luat == null) k.luat = P.id; break; }
+      case 'ia': {
+        if (P.carry || P.push || P.consult != null || !g.ghiseu || dist(P.x, P.y, g.ghiseu.x, g.ghiseu.y) > 180) return;
+        const i = a.id != null ? S.farm.tava.findIndex((c) => c.id === a.id) : 0; if (i < 0 || !S.farm.tava[i]) return;
+        const c = S.farm.tava.splice(i, 1)[0]; P.carry = { id: c.id, nume: c.nume, col: c.col, pid: c.pid };
+        const q = S.pac.find((x) => x.rx && x.rx.id === c.id); if (q) q.rx.st = 'dus';
+        S.ev.push({ t: 'luat', by: P.id, nume: c.nume }); break;
+      }
+      case 'ridica': {
+        if (P.carry || P.push || P.consult != null) return; const i = S.cutii.findIndex((c) => c.id === a.id && c.st === 'jos'); if (i < 0) return;
+        const c = S.cutii[i]; if (dist(P.x, P.y, c.x, c.y) > 120) return; S.cutii.splice(i, 1); P.carry = { id: c.id, nume: c.nume, col: c.col, pid: c.pid };
+        S.ev.push({ t: 'luat', by: P.id, nume: c.nume }); break;
+      }
+      case 'da': {
+        if (!P.carry || P.consult != null) return; const q = pacLaPat(S, a.pat); if (!q || q.st !== 'asteapta') return;
+        const b = g.paturi[a.pat]; if (dist(P.x, P.y, b.sx, b.sy) > 205) return; daMed(S, ctx, P, q); break;
+      }
+      case 'apuca': {
+        if (P.carry || P.push || P.consult != null) return; const d = S.ap.find((x) => x.id === a.ap); if (!d || d.de != null) return;
+        const [ax, ay] = punctAparat(g, d); if (dist(P.x, P.y, ax, ay) > 150) return;
+        d.de = P.id; d.pat = null; P.push = d.id; S.ev.push({ t: 'apucat', by: P.id, ap: d.id }); break;
+      }
+      case 'pune': {
+        if (!P.push) return; const d = S.ap.find((x) => x.id === P.push), b = g.paturi[a.pat]; if (!d || !b) return;
+        if (Math.min(dist(P.x, P.y, b.ax, b.ay), dist(d.x, d.y, b.ax, b.ay)) > 175 || S.ap.some((x) => x.pat === a.pat && x.id !== d.id)) return;
+        d.de = null; d.pat = a.pat; P.push = null; S.ev.push({ t: 'aparat-pus', ap: d.id, pat: a.pat, by: P.id });
+        const q = pacLaPat(S, a.pat);     // cine a cerut proba și a adus singur aparatul intră direct la rezultat
+        if (q && q.st === 'asteapta' && q.doc == null && !P.bot && Object.values(q.probe).some((x) => x.st === 'cer' && x.ap === d.tip && x.de === P.id)) intraConsult(S, P, q);
+        break;
+      }
+      case 'lasa': { if (!P.push) return; const d = S.ap.find((x) => x.id === P.push); if (d) d.de = null; P.push = null; break; }
+    }
+  }
+
+  /* ---------- mișcare ---------- */
+  function misca(S, ctx, g, P, I) {
+    if (P.consult != null) {
+      const q = S.pac.find((x) => x.id === P.consult);
+      if (!q || (q.st !== 'asteapta' && q.st !== 'bine')) { P.consult = null; if (q && q.doc === P.id) q.doc = null; }
+      else {
+        const b = g.paturi[q.pat], dx = b.tx - P.x, dy = b.ty - P.y, d = Math.hypot(dx, dy);
+        if (d > 4) { const s = Math.min(d, V.mers * DT); P.x += dx / d * s; P.y += dy / d * s; P.walk += s / 21; P.moving = true; if (Math.abs(dx) > 6) P.face = Math.sign(dx); }
+        else { P.moving = false; P.face = 1; }
+        P.vx = P.vy = 0; P.run = false; P.dx = 1; P.dy = 0; return;
+      }
+    }
+    let mx = clamp(+I.mx || 0, -1, 1), my = clamp(+I.my || 0, -1, 1); const m = Math.hypot(mx, my); if (m > 1) { mx /= m; my /= m; }
+    const vmax = P.push ? V.impins : (I.sprint ? V.fuga : V.mers), k = Math.min(1, 15 * DT);
+    P.vx += (mx * vmax - P.vx) * k; P.vy += (my * vmax - P.vy) * k;
+    const sp = Math.hypot(P.vx, P.vy);
+    if (sp < 10) { P.vx = P.vy = 0; P.moving = false; P.run = false; return; }
+    let nx = P.x + P.vx * DT, ny = P.y;
+    if (lovit(g, nx, ny)) { nx = P.x; P.vx = 0; }
+    ny = P.y + P.vy * DT; if (lovit(g, nx, ny)) { ny = P.y; P.vy = 0; }
+    P.walk += Math.hypot(nx - P.x, ny - P.y) / 21; P.x = nx; P.y = ny;
+    P.moving = sp > 40; P.run = sp > V.mers + 70;
+    if (m > 0.2) { P.dx = mx / m; P.dy = my / m; if (Math.abs(mx) > 0.25) P.face = Math.sign(mx); }
+  }
+  function mergiPe(p, dr, v) {
+    const tx = dr[p.drum][0], ty = dr[p.drum][1], dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy), s = v * DT;
+    if (d <= s) { p.x = tx; p.y = ty; p.drum++; if (p.drum >= dr.length) { p.moving = false; return true; } }
+    else { p.x += dx / d * s; p.y += dy / d * s; p.walk += s / 21; if (Math.abs(dx) > 6) p.face = Math.sign(dx); }
+    p.moving = true; return false;
+  }
+
+  /* ---------- pacienți, aparate, farmacie, cutii, cereri ---------- */
+  function sosiri(S, ctx, g) {
+    const n = ctx.nivel.pacienti; if (S.sosiri.facute >= n.total) return;
+    const ocupate = S.pac.filter((p) => p.st !== 'pleaca');
+    if (ocupate.length >= n.deodata) return;
+    S.sosiri.urm -= DT; if (S.sosiri.urm > 0) return;
+    const libere = g.paturi.map((_, i) => i).filter((i) => !ocupate.some((p) => p.pat === i)); if (!libere.length) return;
+    const pat = libere[Math.floor(rnd(S) * libere.length)];
+    let pool = ctx.nivel.cazuri.filter((id) => ctx.cazuri[id]); if (pool.length > 1) pool = pool.filter((id) => id !== S.sosiri.ultim);
+    const caz = pool[Math.floor(rnd(S) * pool.length)]; S.sosiri.ultim = caz;
+    const p = { id: S.urmId++, caz, pat, st: 'vine', x: g.usa.x - 60, y: g.usa.y, face: 1, walk: 0, moving: true, drum: 0, rab: 1, rabS: n.rabdare_s, doc: null, probe: {}, rx: null, gres: 0, t0: S.t, tAst: S.t, chip: Math.floor(rnd(S) * 9973), ok: null, necaz: null };
+    S.pac.push(p); S.sosiri.facute++; S.sosiri.urm = n.pauza_s; S.ev.push({ t: 'vine', pid: p.id, pat });
+  }
+  function pacienti(S, ctx, g) {
+    for (const p of S.pac) {
+      const b = g.paturi[p.pat];
+      if (p.st === 'vine') {
+        if (mergiPe(p, [[g.usa.x + 110, g.usa.y], [b.sx, b.sy + 134], [b.sx, b.sy]], V.pacient)) { p.st = 'asteapta'; p.face = 0; p.tAst = S.t; S.ev.push({ t: 'asezat', pid: p.id, pat: p.pat, x: b.sx, y: b.sy }); }
+      } else if (p.st === 'asteapta') {
+        p.rab -= DT / p.rabS;
+        for (const nume in p.probe) {
+          const pr = p.probe[nume];
+          if (pr.st === 'cer') { if (aparatLaPat(S, g, pr.ap, p.pat)) { pr.st = 'merge'; pr.ramas = pr.total; S.ev.push({ t: 'proba-merge', pid: p.id, nume }); } }
+          else if (pr.st === 'merge') {
+            if (pr.ap && !aparatLaPat(S, g, pr.ap, p.pat)) { pr.st = 'cer'; continue; }
+            pr.ramas -= DT; if (pr.ramas <= 0) { pr.st = 'gata'; S.ev.push({ t: 'proba-gata', pid: p.id, nume, util: pr.util, pat: p.pat }); }
+          }
+        }
+        if (p.rab <= 0) pleaca(S, ctx, p);
+      } else if (p.st === 'bine') {
+        p.ramas -= DT;
+        if (p.ramas < -14 && p.doc != null) { const D = S.juc[p.doc]; if (D) D.consult = null; p.doc = null; }
+        if (p.ramas <= 0 && p.doc == null) { p.st = 'pleaca'; p.drum = 0; }
+      } else if (p.st === 'pleaca') {
+        if (mergiPe(p, [[b.sx, b.sy + 134], [g.usa.x + 110, g.usa.y], [g.usa.x - 80, g.usa.y]], V.pacient * (p.ok ? 1.25 : 1.4))) p.st = 'dus';
+      }
+    }
+    if (S.pac.some((p) => p.st === 'dus')) S.pac = S.pac.filter((p) => p.st !== 'dus');
+  }
+  function aparate(S, g) {
+    for (const d of S.ap) {
+      let tx = d.x, ty = d.y, k = 0.2;
+      if (d.de != null) { const P = S.juc[d.de]; if (!P || P.push !== d.id) d.de = null; else { tx = P.x + P.dx * 80; ty = P.y + P.dy * 46 + 4; k = 0.34; } }
+      else if (d.pat != null) { tx = g.paturi[d.pat].dx; ty = g.paturi[d.pat].dy; }
+      d.x += (tx - d.x) * k; d.y += (ty - d.y) * k;
+    }
+  }
+  function farmacie(S) {
+    const c = S.farm.coada[0]; if (!c) return;
+    c.ramas -= DT; if (c.ramas > 0) return;
+    S.farm.coada.shift(); S.farm.tava.push(c);
+    const q = S.pac.find((x) => x.rx && x.rx.id === c.id); if (q) q.rx.st = 'gata';
+    S.ev.push({ t: 'cutie-gata', nume: c.nume, id: c.id });
+  }
+  function cutii(S) {
+    let prins = false;
+    for (const c of S.cutii) {
+      if (c.st !== 'zbor') continue;
+      c.u += DT / c.dur; const u = Math.min(1, c.u);
+      c.x = c.x0 + (c.x1 - c.x0) * u; c.y = c.y0 + (c.y1 - c.y0) * u; c.z = Math.sin(u * Math.PI) * 190; c.rot = u * 9;
+      if (u < 1) continue;
+      const O = S.juc.find((o) => o.id !== c.de && !o.carry && !o.push && o.consult == null && Math.hypot(o.x - c.x1, o.y - 70 - c.y1) < 135);
+      if (O) { O.carry = { id: c.id, nume: c.nume, col: c.col, pid: c.pid }; c.st = 'prins'; prins = true; S.ev.push({ t: 'prins', by: O.id, x: O.x, y: O.y }); }
+      else { c.st = 'jos'; c.z = 0; c.rot = 0.2; c.y = c.y1 + 62; S.ev.push({ t: 'cazut', x: c.x, y: c.y }); }
+    }
+    if (prins) S.cutii = S.cutii.filter((c) => c.st !== 'prins');
+  }
+  function cereri(S) {
+    if (!S.cer.length) return;
+    S.cer = S.cer.filter((k) => {
+      const q = S.pac.find((x) => x.id === k.pid); if (!q || q.st !== 'asteapta') return false;
+      if (k.tip === 'aparat') { if (S.ap.some((d) => d.tip === k.ap && d.pat === k.pat && d.de == null)) { S.ev.push({ t: 'cerere-gata', tip: 'aparat', pat: k.pat, de: k.de, luat: k.luat }); return false; } return true; }
+      return !!(q.rx && q.rx.id === k.rx);
+    });
+  }
+  function incheie(S, ctx, toti) {
+    S.faza = 'final'; S.ramas = Math.max(0, S.ramas);
+    S.bonus = toti ? Math.floor(S.ramas) * 2 : 0; S.scor += S.bonus;
+    S.stele = (ctx.nivel.stele || []).filter((x) => S.scor >= x).length;
+    S.juc.forEach((P) => { P.consult = null; P.moving = false; P.run = false; });
+    S.ev.push({ t: 'final', scor: S.scor, stele: S.stele, bonus: S.bonus });
+  }
+
+  /* ---------- un pas ---------- */
+  function pas(S, ctx, intrari) {
+    S.ev = [];
+    if (S.faza !== 'joc') return S;
+    S.tick++; S.t = S.tick * DT;
+    const g = geo(ctx.harta);
+    sosiri(S, ctx, g);
+    for (const P of S.juc) {
+      const I = (intrari && intrari[P.id]) || NIMIC;
+      if (I.acts) for (const a of I.acts) actiune(S, ctx, g, P, a);
+      misca(S, ctx, g, P, I);
+    }
+    aparate(S, g); pacienti(S, ctx, g); farmacie(S); cutii(S); cereri(S);
+    S.ramas -= DT;
+    const toti = S.sosiri.facute >= ctx.nivel.pacienti.total && !S.pac.some((p) => p.st !== 'pleaca');
+    if (S.ramas <= 0 || toti) incheie(S, ctx, toti);
+    return S;
+  }
+
+  return { DT, V, creeaza, pas, indemn, geo, fold, punctAparat, pacLaPat };
+})();
+if (typeof module !== 'undefined') module.exports = Sim;

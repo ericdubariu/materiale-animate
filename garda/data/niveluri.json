@@ -1,0 +1,107 @@
+{
+ "_citeste": "Nivelurile și hărțile sunt date. Coordonatele sunt în spațiul desenului (1920×1080). Un nivel alege o hartă, câți pacienți vin și cât de repede, și din ce cazuri (pasul 2 mută alegerea cazurilor în ecranul de materii).",
+ "niveluri": [
+  {
+   "id": "n1",
+   "nr": 1,
+   "nume": "Prima gardă",
+   "idee": "Două paturi, un pacient pe rând, timp mult. Înveți mersul, consultul și farmacia.",
+   "harta": "h1",
+   "durata_s": 240,
+   "pacienti": {
+    "total": 4,
+    "deodata": 1,
+    "primul_la_s": 1.2,
+    "pauza_s": 3.5,
+    "rabdare_s": 120
+   },
+   "farmacie_s": 3,
+   "proba_s": 2.6,
+   "cazuri": [
+    "absenta-eeg-etosuximida"
+   ],
+   "stele": [
+    150,
+    420,
+    650
+   ]
+  }
+ ],
+ "harti": {
+  "h1": {
+   "camera": {
+    "x": 70,
+    "y": 250,
+    "w": 1780,
+    "h": 760
+   },
+   "usa": {
+    "y": 745
+   },
+   "paturi": [
+    {
+     "x": 560,
+     "top": 262
+    },
+    {
+     "x": 940,
+     "top": 262
+    }
+   ],
+   "farmacie": {
+    "x": 1470,
+    "y": 150
+   },
+   "laborator": {
+    "x": 1500,
+    "y": 862
+   },
+   "aparate": [
+    {
+     "id": "eeg",
+     "tip": "eeg",
+     "nume": "căruciorul de EEG",
+     "scurt": "EEG-ul",
+     "x": 1330,
+     "y": 600
+    }
+   ],
+   "start": [
+    {
+     "x": 760,
+     "y": 790
+    },
+    {
+     "x": 1150,
+     "y": 800
+    }
+   ],
+   "decor": {
+    "plante": [
+     [
+      130,
+      330
+     ],
+     [
+      1790,
+      760
+     ]
+    ],
+    "scaune": [
+     [
+      150,
+      975
+     ],
+     [
+      250,
+      975
+     ],
+     [
+      350,
+      975
+     ]
+    ]
+   }
+  }
+ }
+}
