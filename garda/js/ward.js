@@ -23,7 +23,7 @@ const Ward = (() => {
     if (e.t === 'tratat') { fx.push({ k: 'scantei', x: e.x, y: e.y - 110, t0: T, n: 14, R: 150, col: C.verde, dur: 1 }, { k: 'cifra', x: e.x + 10, y: e.y + 70, t0: T, text: 'TRATAT  +' + e.pts, col: C.verde, size: 58, dur: 2.2 }, { k: 'confetti', x: e.x + 20, y: e.y - 120, t0: T }); scorT = T; alb = T; tremur = 10; tremurT = T; }
     else if (e.t === 'gresit') { fx.push({ k: 'cifra', x: e.x, y: e.y - 150, t0: T, text: 'Nu și-a revenit', col: C.rosu, size: 44, dur: 2 }); tremur = 16; tremurT = T; }
     else if (e.t === 'plecat') { fx.push({ k: 'cifra', x: e.x, y: e.y - 150, t0: T, text: 'A plecat', col: C.rosu, size: 48, dur: 2 }); tremur = 20; tremurT = T; }
-    else if (e.t === 'asezat') fx.push({ k: 'cifra', x: e.x, y: e.y - 200, t0: T, text: 'Pacient nou', col: C.alb, size: 34, dur: 1.6 });
+    else if (e.t === 'asezat') fx.push({ k: 'cifra', x: e.x, y: e.y - 300, t0: T, text: 'Pacient nou', col: C.alb, size: 34, dur: 1.6 });
     else if (e.t === 'prins') fx.push({ k: 'scantei', x: e.x, y: e.y - 110, t0: T, n: 8, R: 70, col: C.galben, dur: 0.6 });
     else if (e.t === 'cazut') fx.push({ k: 'scantei', x: e.x, y: e.y - 10, t0: T, n: 6, R: 46, col: C.gri, dur: 0.5 });
     else if (e.t === 'cutie-gata') fx.push({ k: 'scantei', x: e.x || 0, y: e.y || 0, t0: T, n: 8, R: 70, col: C.portocaliu, dur: 0.7, tava: true });

@@ -298,6 +298,10 @@ const Sim = (() => {
   function cutii(S) {
     let prins = false;
     for (const c of S.cutii) {
+      if (c.st === 'jos') {      // o cutie pe jos al cărei pacient nu mai așteaptă dispare singură
+        if (S.pac.some((q) => q.id === c.pid && q.st === 'asteapta')) c.ttl = 4; else { c.ttl = (c.ttl == null ? 4 : c.ttl) - DT; if (c.ttl <= 0) { c.st = 'prins'; prins = true; S.ev.push({ t: 'cazut', x: c.x, y: c.y }); } }
+        continue;
+      }
       if (c.st !== 'zbor') continue;
       c.u += DT / c.dur; const u = Math.min(1, c.u);
       c.x = c.x0 + (c.x1 - c.x0) * u; c.y = c.y0 + (c.y1 - c.y0) * u; c.z = Math.sin(u * Math.PI) * 190; c.rot = u * 9;

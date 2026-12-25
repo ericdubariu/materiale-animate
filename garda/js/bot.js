@@ -13,7 +13,8 @@ const Bot = (() => {
 
   function coleg(pid) {
     const B = { pid, sarcina: null, acasa: null };
-    B.gandeste = (S, ctx) => {
+    B.gandeste = (S, ctx) => { const I = B.gand(S, ctx); I.sprint = false; return I; };       // colegul-bot merge, nu fuge: dacă te duci tu, ajungi mai repede
+    B.gand = (S, ctx) => {
       const P = S.juc[pid], g = S_.geo(ctx.harta), I = { mx: 0, my: 0, sprint: false, acts: [] };
       if (!B.acasa) B.acasa = { x: P.x, y: P.y };
       if (P.consult != null) { I.acts.push({ t: 'iesi' }); return I; }

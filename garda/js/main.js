@@ -3,11 +3,12 @@
    Încarcă datele, ține o „gazdă” locală (simularea + boții), desenează la fiecare cadru și schimbă ecranele (start, joc, final).
    Pentru jocul în doi (pasul 3): gazda rămâne cea care cheamă Sim.pas; ceilalți îi trimit intrările lor și primesc starea S. */
 (async function () {
-  const VER = 'p1';
+  const VER = 'p1b';
   const $ = (s) => document.querySelector(s);
   const canvas = $('#c'), g = canvas.getContext('2d'), scenaEl = $('#scena');
   const demo = /[?&]demo=1/.test(location.search), viteza = Math.min(8, +(new URLSearchParams(location.search).get('viteza')) || 1);   // ?demo=1: joacă singur · ?viteza=3: pentru teste
-  let S = null, ctx = null, boti = [], mod = 'start', acc = 0, tPrev = 0, gata = false;
+  const eu = 0;                 // jucătorul de pe dispozitivul acesta (în doi, al doilea va fi 1)
+  let S = null, ctx = null, mod = 'start', tPrev = 0, gata = false;
 
   /* salvarea jocului: numai sub cheia lui */
   function citeste() { try { const o = JSON.parse(localStorage.getItem('garda.v1') || 'null'); if (o && o.v === 1) return o; } catch (e) { /* fără stocare */ } return { v: 1, niveluri: {}, sunet: true }; }
@@ -33,7 +34,7 @@
 
   const nivel = niv.niveluri[0];
   ctx = { nivel, harta: niv.harti[nivel.harta], cazuri: Object.fromEntries(caz.cazuri.map((c) => [c.id, c])), liste };
-  Consult.init({ el: $('#panou'), ctx, trimite: (a) => Input.act(a), eu: 0 });
+  Consult.init({ el: $('#panou'), ctx, trimite: (a) => Input.act(a), eu });
   Input.init({ peTasta });
   $('#nivel-nume').innerHTML = '<b>Nivelul ' + nivel.nr + '</b> · ' + nivel.nume; $('#nivel-idee').textContent = nivel.idee;
   const bs = $('#b-start'); bs.disabled = false; bs.innerHTML = 'Începe tura <kbd>E</kbd>';
@@ -46,9 +47,9 @@
   function incepe() {
     if (!gata) return;
     Sfx.porneste(); Input.golește();
-    S = Sim.creeaza(ctx, { seed: (Date.now() % 2147483647) | 0, jucatori: [{ nume: 'TU' }, { nume: 'COLEG', bot: true }] });
-    boti = [Bot.coleg(1)]; if (demo) boti.push(Bot.doctor(0));
-    acc = 0; ecran('joc'); if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    const boti = [Bot.coleg(1)]; if (demo) boti.push(Bot.doctor(eu));
+    S = Sesiune.porneste(ctx, { seed: (Date.now() % 2147483647) | 0, jucatori: [{ nume: 'TU' }, { nume: 'COLEG', bot: true }], boti });
+    ecran('joc'); if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   }
   function peTasta(e) {
     if (mod === 'joc') return false;
@@ -78,28 +79,24 @@
   function cadru(ts) {
     const T = ts / 1000, dt = Math.min(0.1, Math.max(0, T - tPrev)); tPrev = T;
     if (mod === 'joc') {
-      acc += dt * viteza;
-      while (acc >= Sim.DT && mod === 'joc') {
-        acc -= Sim.DT;
-        const I = { 0: Input.citeste() }; boti.forEach((b) => { I[b.pid] = b.gandeste(S, ctx); });
-        Sim.pas(S, ctx, I);
-        for (const e of S.ev) { Ward.eveniment(e, T); Consult.eveniment(e, S, T); Sfx.cant(e.t); if (e.t === 'final') arataFinal(); }
-      }
+      if (!demo) Sesiune.intrare(eu, Input.citeste()); else Input.citeste();
+      for (let k = 0; k < viteza; k++) Sesiune.ruleaza(dt, (e) => { Ward.eveniment(e, T); Consult.eveniment(e, S, T); Sfx.cant(e.t); if (e.t === 'final') arataFinal(); });
+      S = Sesiune.S;
     }
     g.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
     const ating = document.body.classList.contains('atingere');
     if (mod === 'start' || !S) drawCover(g, T);
     else {
       Consult.sync(S, T);
-      if (Consult.deschis) Consult.scena(g, S, T); else Ward.deseneaza(g, S, ctx, T, { eu: 0, atingere: ating });
-      if (ating && mod === 'joc') { const P = S.juc[0], pr = Sim.indemn(S, ctx, P), t = pr ? pr.text : ''; if (t !== etich) { etich = t; bAct.textContent = t || 'E'; bAct.classList.toggle('gol', !t); } bAr.hidden = !P.carry; }
+      if (Consult.deschis) Consult.scena(g, S, T); else Ward.deseneaza(g, S, ctx, T, { eu, atingere: ating });
+      if (ating && mod === 'joc') { const P = S.juc[eu], pr = Sim.indemn(S, ctx, P), t = pr ? pr.text : ''; if (t !== etich) { etich = t; bAct.textContent = t || 'E'; bAct.classList.toggle('gol', !t); } bAr.hidden = !P.carry; }
     }
     requestAnimationFrame(cadru);
   }
   requestAnimationFrame(cadru);
   /* pentru teste: conduce jucătorul spre un punct prin aceeași cale ca maneta de pe ecran */
   function mergiLa(x, y, tol = 30) {
-    return new Promise((res) => { const v = Input.virt; v.fortat = true; const pas = () => { const P = S && S.juc[0]; if (!P) return res(-1); const dx = x - P.x, dy = y - P.y, d = Math.hypot(dx, dy); if (d < tol || mod !== 'joc' || P.consult != null) { v.mx = v.my = 0; v.sprint = false; v.fortat = false; res(d); return; } v.mx = dx / d; v.my = dy / d; v.sprint = d > 220; requestAnimationFrame(pas); }; pas(); });
+    return new Promise((res) => { const v = Input.virt; v.fortat = true; const pas = () => { const P = S && S.juc[eu]; if (!P) return res(-1); const dx = x - P.x, dy = y - P.y, d = Math.hypot(dx, dy); if (d < tol || mod !== 'joc' || P.consult != null) { v.mx = v.my = 0; v.sprint = false; v.fortat = false; res(d); return; } v.mx = dx / d; v.my = dy / d; v.sprint = d > 220; requestAnimationFrame(pas); }; pas(); });
   }
   window.GARDA = { get S() { return S; }, get mod() { return mod; }, ctx, incepe, Input, mergiLa, ver: VER };
 })();

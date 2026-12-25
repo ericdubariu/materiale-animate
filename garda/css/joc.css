@@ -1,4 +1,4 @@
-@import url(fonts.css?v=p1);
+@import url(fonts.css?v=p1b);
 :root{--u:1px;--ox:0px;--oy:0px;--gri:#9A9A9A;--gri2:#5E5E5E}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
@@ -45,6 +45,7 @@ body.compact #panou{left:max(6px,env(safe-area-inset-left));top:6px;width:calc(v
 .it .verb{display:none;font:700 .76em Inter,sans-serif;font-style:normal;white-space:nowrap}
 .it.sel{background:var(--col);color:#000;font-weight:800;border-radius:.6em;border:max(2px,calc(4.5*var(--u))) solid #fff}
 .it.sel .verb{display:inline-flex;align-items:center;gap:.3em}
+@media (hover:hover){.it:not(.sel):hover{background:#1c1c1c}.rand:not(.sel):not([disabled]):hover{border-color:#8a8a8a}}
 .it.facut{color:var(--gri2)} .it.facut .verb{display:inline;color:var(--gri2)}
 .nimic{color:var(--gri);padding:.6em .7em;margin:0}
 .indicii{color:var(--gri);font-size:.9em;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:.35em .55em;margin-top:auto;padding-top:.2em}

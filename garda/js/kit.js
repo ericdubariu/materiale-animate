@@ -1,6 +1,17 @@
 'use strict';
 /* Kit de desen pentru „Gardă în haos”: contur gros alb pe negru, culori pure (aceeași temă ca deck-urile). */
 const W = 1920, H = 1080, FPS = 30;
+// browsere mai vechi (iOS sub 16) nu au roundRect: îl adăugăm aici, o dată
+(function () {
+  function rr(x, y, w, h, r) {
+    if (w < 0) { x += w; w = -w; } if (h < 0) { y += h; h = -h; }
+    r = Math.max(0, Math.min(typeof r === 'number' ? r : (Array.isArray(r) ? r[0] : 0) || 0, w / 2, h / 2));
+    this.moveTo(x + r, y); this.lineTo(x + w - r, y); this.arcTo(x + w, y, x + w, y + r, r); this.lineTo(x + w, y + h - r); this.arcTo(x + w, y + h, x + w - r, y + h, r);
+    this.lineTo(x + r, y + h); this.arcTo(x, y + h, x, y + h - r, r); this.lineTo(x, y + r); this.arcTo(x, y, x + r, y, r); this.closePath();
+  }
+  if (typeof Path2D !== 'undefined' && !Path2D.prototype.roundRect) Path2D.prototype.roundRect = rr;
+  if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = rr;
+})();
 const C = {
   negru: '#000000', alb: '#FFFFFF', gri: '#9A9A9A', gri2: '#5E5E5E', linie: '#2E2E2E', rosu: '#FF4D4D',
   albastru: '#00B7FF', verde: '#00E676', galben: '#FFD600', portocaliu: '#FF8A00', violet: '#B14DFF', roz: '#FF4FA3',
