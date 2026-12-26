@@ -38,15 +38,16 @@ const Progres = (() => {
   }
   function ziFacuta(zi, scor) { if (salvat.zile.indexOf(zi) < 0) salvat.zile.push(zi); if (salvat.zile.length > 400) salvat.zile = salvat.zile.slice(-400); const z = salvat.zi && salvat.zi.d === zi ? salvat.zi : { d: zi, scor: 0 }; z.scor = Math.max(z.scor, scor); salvat.zi = z; }
   /* ---------- albumul: ce cazuri ați rezolvat, pe LP-uri ---------- */
+  const ST = (n) => (n === 1 ? 'o stea' : n + (n % 100 >= 20 || (n % 100 === 0 && n > 0) ? ' de' : '') + ' stele'), CZ = (n) => n + (n % 100 >= 20 || (n % 100 === 0 && n > 0) ? ' de' : '') + ' cazuri';
   function deschide() {
     deschis = true; el.hidden = false; const A = salvat.album, st = stele(), u = urmatorul(), toate = cazuri.filter((c) => c.gata !== false), facute = toate.filter((c) => (A[c.id] || {}).n).length;
     let h = `<div class="al-cutie alb" role="dialog" aria-label="Albumul"><div class="al-sus"><h1>Albumul de cazuri</h1><button class="re-x" data-x aria-label="Închide">×</button></div>`;
-    h += `<p class="alb-sus"><b>${facute} din ${toate.length}</b> cazuri rezolvate · <b>${st} din 24</b> stele${u ? ` · la ${u.la} stele: ${esc(u.nume)}` : ''}${salvat.zile.length ? ` · <b>${salvat.zile.length}</b> ${salvat.zile.length === 1 ? 'gardă a zilei' : 'gărzi ale zilei'}` : ''}</p><div class="al-corp">`;
+    h += `<p class="alb-sus"><b>${facute} din ${CZ(toate.length)}</b> rezolvate · <b>${st} din ${ST(24)}</b>${u ? ` · la ${ST(u.la)} primești: ${esc(u.nume)}` : ''}${salvat.zile.length ? ` · <b>${salvat.zile.length}</b> ${salvat.zile.length === 1 ? 'gardă a zilei' : 'gărzi ale zilei'}` : ''}</p><div class="al-corp">`;
     M.materii.forEach((m) => {
       const cm = toate.filter((c) => (c.materii || [])[0] === m.k || ((c.materii || []).indexOf(m.k) >= 0 && c.materii.length === 1)); if (!cm.length) return;
       h += `<section class="al-mat" style="--col:${m.culoare || '#fff'}"><div class="alb-m"><b>${esc(m.nume)}</b><small>${cm.filter((c) => (A[c.id] || {}).n).length} din ${cm.length}</small></div>`;
       m.lp.forEach((l) => { const cl = cm.filter((c) => (c.lp || [])[0] === l.id || (c.materii.length > 1 && (c.lp || []).indexOf(l.id) >= 0)); if (!cl.length) return;
-        h += `<div class="alb-lp"><h2>${esc(l.scurt)} · ${esc(l.titlu)}</h2><div class="alb-r">` + cl.map((c) => { const a = A[c.id] || {}, nt = (c.raport || []).length, niv = l.niveluri.find((x) => ((c.niv || {})[l.id] || []).indexOf(x.id) >= 0); return a.n ? `<span class="alb-c da" title="rezolvat de ${a.n} ori"><b>${esc(cap(Raport.raspuns(c)))}</b><small>${a.p ? 'din prima' : 'după greșeli'}${a.s ? ` · ${a.s} din ${nt} noțiuni spuse` : ''}</small></span>` : `<span class="alb-c"><b>?</b><small>${esc(niv ? niv.titlu : 'nerezolvat')}</small></span>`; }).join('') + `</div></div>`; });
+        h += `<div class="alb-lp"><h2>${esc(l.scurt)} · ${esc(l.titlu)}</h2><div class="alb-r">` + cl.map((c) => { const a = A[c.id] || {}, nt = (c.raport || []).length, niv = l.niveluri.find((x) => ((c.niv || {})[l.id] || []).indexOf(x.id) >= 0); return a.n ? `<span class="alb-c da" title="rezolvat ${a.n === 1 ? 'o dată' : 'de ' + a.n + ' ori'}"><b>${esc(cap(Raport.raspuns(c)))}</b><small>${a.p ? 'din prima' : 'după greșeli'}${a.s ? ` · ${a.s} din ${nt} noțiuni spuse` : ''}</small></span>` : `<span class="alb-c"><b>?</b><small>${esc(niv ? niv.titlu : 'nerezolvat')}</small></span>`; }).join('') + `</div></div>`; });
       h += `</section>`;
     });
     el.innerHTML = h + `</div></div>`; const b = el.querySelector('[data-x]'); if (b && !document.body.classList.contains('atingere')) b.focus({ preventScroll: true });

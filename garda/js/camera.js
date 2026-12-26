@@ -176,7 +176,7 @@ const Camera = (() => {
       h += `<h1>Camera ta</h1><div class="re-codmare" aria-label="Codul camerei: ${esc(cod)}">${cod.split('').map((c) => `<b>${c}</b>`).join('')}</div>`;
       if (stare === 'deschid') h += `<div class="re-stare"><i class="rot"></i>Deschid camera…</div>`;
       else if (legat) h += `<div class="re-stare bun"><i class="re-da"></i>${esc(numeColeg())} e în cameră.</div>`;
-      else h += `<p class="re-sub">Spune-i colegului codul. El alege „În doi, online”, apoi „Am un cod”.</p><div class="re-stare"><i class="rot"></i>${coleg ? esc(numeColeg()) + ' a pierdut legătura. Îl aștept înapoi…' : 'Aștept colegul…'}</div>`;
+      else h += `<p class="re-sub">Spune-i colegului codul. El apasă „În doi” și scrie codul la „Am un cod”.</p><div class="re-stare"><i class="rot"></i>${coleg ? esc(numeColeg()) + ' a pierdut legătura. Îl aștept înapoi…' : 'Aștept colegul…'}</div>`;
       if (!semnal && stare !== 'deschid') h += `<p class="re-msg">Serverul prin care se găsesc camerele nu răspunde acum. Cine e deja în cameră rămâne; cine vrea să intre mai așteaptă puțin.</p>`;
       h += `<div class="re-but"><button class="btn-mare" data-a="inchide">Gata</button><button class="btn-doi" data-a="copiaza">Copiază linkul camerei</button><button class="btn-doi" data-a="iesi">Închide camera</button></div>`;
       h += `<p class="re-mic">Camera ține cât ții pagina asta deschisă. Poți porni tura și până intră colegul: îi ține locul botul, iar el intră pe parcurs.</p>`;

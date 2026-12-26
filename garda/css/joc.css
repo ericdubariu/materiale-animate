@@ -1,4 +1,4 @@
-@import url(fonts.css?v=p4d);
+@import url(fonts.css?v=p5a);
 :root{--u:1px;--ox:0px;--oy:0px;--gri:#9A9A9A;--gri2:#5E5E5E}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
@@ -18,8 +18,8 @@ body.compact #panou{left:max(6px,env(safe-area-inset-left));top:6px;width:calc(v
 .p-sub{margin:-.25em 0 .05em;color:var(--gri);font-weight:500}
 .cip{font:800 .82em "Bricolage Grotesque",Inter,sans-serif;letter-spacing:.08em;border:max(2px,calc(3.5*var(--u))) solid #fff;border-radius:99px;padding:.36em .9em;background:#111;white-space:nowrap}
 .cip.plin{background:var(--col);color:#000;letter-spacing:0}
-.randuri{display:flex;flex-direction:column;gap:.46em;flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#fff #262626;padding:2px}
-.rand{display:flex;align-items:center;gap:.8em;width:100%;flex:none;text-align:left;background:#161616;color:#fff;border:max(2px,calc(3*var(--u))) solid #3d3d3d;border-radius:.9em;padding:.5em .8em;cursor:pointer;min-height:3.3em}
+.randuri{display:flex;flex-direction:column;gap:.38em;flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#fff #262626;padding:2px}
+.rand{display:flex;align-items:center;gap:.8em;width:100%;flex:none;text-align:left;background:#161616;color:#fff;border:max(2px,calc(3*var(--u))) solid #3d3d3d;border-radius:.9em;padding:.36em .8em;cursor:pointer;min-height:3.05em}
 .rand b{display:block;font:700 1.36em/1.15 "Bricolage Grotesque",Inter,sans-serif}
 .rand small{display:block;color:var(--gri);font-size:.9em;font-weight:500}
 .rand .ico{flex:none;width:2.4em;height:2.4em;border-radius:50%;background:var(--col);border:max(2px,calc(4*var(--u))) solid #fff;display:grid;place-items:center}
@@ -29,13 +29,22 @@ body.compact #panou{left:max(6px,env(safe-area-inset-left));top:6px;width:calc(v
 .rand.sel{background:var(--col,#fff);border-color:#fff;color:#000}
 .rand.sel small{color:rgba(0,0,0,.75)} .rand.sel em{color:#000} .rand.sel .ico{background:#fff;border-color:#111}
 .rand.stins{opacity:.4;cursor:default;min-height:0;padding:.3em .8em} .rand.stins .ico{width:1.7em;height:1.7em} .rand.stins b{font-size:1.05em;display:inline} .rand.stins small{display:inline;margin-left:.6em} .rand.stins em{font-size:1.1em}
-.btn.doar-atingere{display:none} body.atingere .btn.doar-atingere{display:flex}
+.doar-atingere{display:none!important} body.atingere .doar-atingere{display:flex!important}
 .rand.stare{--col:#fff;min-height:0;padding:.42em .8em} .rand.stare b{font-size:1.05em}
 .pct{flex:none;width:.72em;height:.72em;border-radius:50%;background:var(--gri)}
 .stare.gata .pct{background:#00E676} .pct.port{background:#FF8A00}
 .pct.rosu{background:#FF4D4D;display:inline-block;margin-right:.55em;animation:puls 1s infinite}
 @keyframes puls{50%{opacity:.25}} @keyframes rot{to{transform:rotate(360deg)}}
-.inapoi{align-self:flex-start;background:none;border:0;color:var(--gri);font:600 .92em Inter,sans-serif;padding:.1em 0;cursor:pointer}
+.inapoi{align-self:flex-start;background:none;border:0;color:var(--gri);font:600 .92em Inter,sans-serif;padding:.1em 0;cursor:pointer} .inapoi i{font-style:normal;margin-right:.3em}
+/* capul panoului: cu taste, „‹ materii” stă deasupra titlului; pe ecran atins, e un buton rotund lângă titlu */
+.p-cap{display:contents} .p-cap.de-plecat .inapoi{display:none}
+body.atingere .p-cap{display:flex;align-items:center;gap:.6em} body.atingere .p-cap .p-sus{flex:1;min-width:0}
+body.atingere .p-cap .inapoi{display:grid;place-items:center;flex:none;align-self:center;width:48px;height:48px;border-radius:50%;background:#161616;border:max(2px,calc(3.5*var(--u))) solid #fff;color:#fff;padding:0} body.atingere .p-cap .inapoi span{display:none} body.atingere .p-cap .inapoi i{font:800 27px/1 Inter,sans-serif;margin:0 2px 4px 0}
+/* miezul derulează, capul și butonul rămân la vedere */
+.p-corp{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:.52em;scrollbar-width:thin;scrollbar-color:#fff #262626;overscroll-behavior:contain} .p-corp>*{flex:none}
+.p-unelte{display:contents}
+.ghid{margin:0;color:#FFD600;font-weight:500;line-height:1.3} .ghid b{font-weight:800}
+.abr{margin:0;color:var(--gri);font-size:.8em;line-height:1.4;font-weight:500} .abr span{margin-right:.7em} .abr b{color:#d0d0d0;font-weight:700} .card .abr{margin-top:.3em}
 .cauta{display:flex;align-items:center;gap:.6em;background:#000;border:max(2px,calc(3.5*var(--u))) solid var(--gri2);border-radius:.7em;padding:.45em .8em;color:var(--gri)}
 .cauta svg{width:1.3em;height:1.3em;flex:none}
 .cauta input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:500 1em Inter,sans-serif;-webkit-user-select:text;user-select:text;padding:0}
@@ -63,7 +72,8 @@ body.compact #panou{left:max(6px,env(safe-area-inset-left));top:6px;width:calc(v
 .rot{width:1.1em;height:1.1em;border-radius:50%;border:.2em solid #3d3d3d;border-top-color:#FF8A00;animation:rot .8s linear infinite;flex:none}
 .bara{height:.6em;background:#2A2A2A;border-radius:99px;overflow:hidden;margin-top:.6em}
 .bara i{display:block;height:100%;width:0;background:#00E676;border-radius:99px}
-.brut{flex:1;min-height:0;width:100%;border:max(3px,calc(5*var(--u))) solid #fff;border-radius:.8em;background:#03120A;display:block}
+.brut{position:relative;flex:1;min-height:6em;width:100%;border:max(3px,calc(5*var(--u))) solid #fff;border-radius:.8em;background:#03120A;overflow:hidden;cursor:zoom-in} .brut canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap-lupa{flex:none;width:48px;height:48px;align-items:center;justify-content:center;border-radius:50%;background:#fff;color:#000;border:0;padding:0;cursor:pointer} .cap-lupa svg{width:58%;height:58%}
 .rec{display:flex;justify-content:space-between;align-items:center;font-weight:600} .rec em{font-style:normal;color:var(--gri)}
 .rp{background:#fff;color:#000;border-radius:.6em;padding:.45em .9em;font:800 1.5em "Bricolage Grotesque",Inter,sans-serif;display:flex;gap:.4em;align-items:baseline} .rp small{font-size:.7em}
 .fisa{position:relative;background:#161616;border:max(2px,calc(3*var(--u))) solid #3d3d3d;border-radius:.9em;padding:.5em 3.4em .55em 1em}
@@ -73,18 +83,30 @@ body.compact #panou{left:max(6px,env(safe-area-inset-left));top:6px;width:calc(v
 .puncte{display:flex;align-items:center;justify-content:center;gap:.25em;font:800 3.5em/1 "Bricolage Grotesque",Inter,sans-serif;color:#00E676;margin-top:auto}
 .puncte .stea{width:.95em;height:.95em}
 body.atingere #panou kbd,body.atingere #panou .indicii{display:none}
-@media (pointer:coarse){.it{min-height:46px}.rand{min-height:50px}.btn{min-height:48px}.inapoi{min-height:32px}}
-body.compact .rand{min-height:44px;padding:.35em .7em} body.compact .rand .ico{width:2em;height:2em} body.compact #panou h2{font-size:1.7em} body.compact .rand b{font-size:1.15em}
-body.compact .puncte{font-size:2.4em} body.compact .fisa b{font-size:1.1em} body.compact .card{padding:.55em .8em}
+@media (pointer:coarse){.it{min-height:46px}.rand{min-height:50px}.btn{min-height:48px}}
+body.compact .rand{min-height:44px;padding:.3em .7em} body.compact .randuri{gap:5px} body.compact .rand .ico{width:2em;height:2em} body.compact #panou h2{font-size:1.65em} body.compact #panou h2.mic{font-size:1.32em} body.compact .rand b{font-size:1.15em} body.compact .rand.stins{min-height:0}
+body.compact .fisa b{font-size:1.1em} body.compact .card{padding:.5em .8em} body.compact .cip{font-size:.74em;padding:.32em .75em} body.atingere h2.mic+#cate,body.compact h2.mic+#cate{display:none}
+/* telefon pe lat: materiile pe două coloane, ca „Concluzia” să se vadă fără să derulezi; pe panoul îngust (telefon 16:9), culoarea materiei e doar o dungă */
+body.compact:not(.portret) .randuri{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-content:start} body.compact:not(.portret) .rand.stare{grid-column:1/-1} body.compact:not(.portret) .rand.mat{padding:.3em .55em;gap:.55em;min-height:52px} body.compact:not(.portret) .rand.mat small,body.compact:not(.portret) .rand.mat em,body.compact:not(.portret) .rand.stins,body.compact:not(.portret) .p-sub{display:none}
+body.ingust .rand.mat{border-left:7px solid var(--col);padding:.3em .2em .3em .5em} body.ingust .rand.mat .ico,body.ingust #cate{display:none} body.ingust .rand b{font-size:.98em!important} body.ingust #panou h2.mic{font-size:1em} #panou .p-sus h2{min-width:0;overflow-wrap:anywhere}
+/* telefon: întâi punctele, apoi fișa; ce nu ajută la citit dispare */
+body.compact .p-corp .puncte{order:-2;margin:0;font-size:2em} body.compact .p-corp .puncte+.centru{order:-1;font-size:.88em} body.compact .fisa.timp,body.compact .rec,body.compact .rec~.gri{display:none} body.compact .cip.rev~.pat,body.compact .cip.urg~.pat{display:none}
+body.compact .p-unelte{display:flex;align-items:stretch;gap:6px} body.compact .p-unelte .ob-rand{flex:none} body.compact .p-unelte .ob{padding:0 .75em;min-width:52px;white-space:nowrap} body.compact .p-unelte .cauta{flex:1;min-width:0;padding:0 .6em} body.compact .cauta{min-height:44px}
+/* rezultatul sau lama, cât tot ecranul */
+#b-lupa{display:none;position:fixed;z-index:6;transform:translate(-100%,-100%);width:52px;height:52px;margin:-4px 0 0 -4px;border-radius:50%;background:#000;border:3px solid #fff;color:#fff;padding:0;cursor:pointer;place-items:center} #b-lupa svg{width:60%;height:60%} body.atingere.in-consult #b-lupa:not([hidden]){display:grid}
+#lupa{position:fixed;inset:0;z-index:15;background:#000;display:flex;flex-direction:column;gap:6px;padding:8px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));font-size:max(15px,calc(24*var(--u)))}
+.lu-sus{display:flex;align-items:center;gap:.7em} .lu-sus b{font:800 1.15em "Bricolage Grotesque",Inter,sans-serif} .lu-file{flex:1;min-width:0;display:flex;gap:.4em;overflow-x:auto;scrollbar-width:none} .lu-file .pe-ch{flex:none} .lu-sus .re-x{position:static;flex:none}
+body.compact:not(.portret) #lupa.una .lu-sus{position:absolute;right:max(10px,env(safe-area-inset-right));top:8px;z-index:1} body.compact:not(.portret) #lupa.una .lu-file{display:none}
+.lu-corp{position:relative;flex:1;min-height:0} .lu-corp canvas,.lu-corp img{position:absolute;inset:0;width:100%;height:100%;display:block} .lu-corp img{object-fit:contain}
 
 body.portret #panou{left:8px;right:8px;width:auto;top:calc(1080*var(--u) + 8px);bottom:8px;height:auto;font-size:16px;border-radius:18px;padding:12px 14px 10px;gap:8px}
 
 /* ---------- ecranele de start și de final ---------- */
 .ecran{position:fixed;inset:0;z-index:8;display:flex;justify-content:center}
 #start{align-items:flex-end;pointer-events:none}
-#start .start-jos{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--oy) + 104*var(--u))}
+#start .start-jos{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(.3*var(--oy) + 98*var(--u))}
 .start-jos{pointer-events:auto;width:max(calc(1130*var(--u)),min(96vw,520px));padding:calc(24*var(--u)) calc(30*var(--u)) calc(26*var(--u));background:rgba(0,0,0,.9);border:max(3px,calc(5*var(--u))) solid #fff;border-radius:calc(34*var(--u));text-align:center;font-size:max(12px,calc(24*var(--u)))}
-#start>.cum{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--oy) + 24*var(--u));width:max-content;max-width:98vw;margin:0;padding:.38em 1.1em;font-size:max(12px,calc(23*var(--u)));background:rgba(0,0,0,.88);border-radius:99px}
+#start>.cum{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(.3*var(--oy) + 22*var(--u));width:max-content;max-width:98vw;margin:0;padding:.38em 1.1em;font-size:max(12px,calc(23*var(--u)));background:rgba(0,0,0,.88);border-radius:99px}
 /* linia nivelurilor */
 .niv-linie{position:relative;display:flex;justify-content:space-between;align-items:flex-start;margin:0 0 .7em;padding:0 .2em} .niv-linie::before{content:"";position:absolute;left:1.6em;right:1.6em;top:1.42em;height:max(3px,calc(6*var(--u)));background:#3d3d3d;border-radius:9px}
 .niv-p{position:relative;display:flex;flex-direction:column;align-items:center;gap:.3em;background:none;border:0;padding:0;color:#fff;cursor:pointer;min-width:2.9em}
@@ -145,7 +167,7 @@ body.in-consult #b-sunet{display:none}
 
 /* ---------- alegerea materiei (din ce vin pacienții) ---------- */
 .cipuri{display:flex;align-items:center;gap:.4em} .cip.urg{background:#FF4D4D;color:#000}
-.fisa-pac{padding:.45em .9em} .fisa-pac small{display:block} .fisa-pac p{margin:.05em 0 .25em;font-weight:500} .fisa-pac p:last-child{margin-bottom:0}
+.fisa-pac{padding:.45em .9em;line-height:1.3} .fisa-pac small{margin-right:.55em} .fisa-pac p{display:inline;font-weight:500} .fisa-pac p::after{content:"";display:block}
 .btn-alegere{display:flex;width:fit-content;align-items:center;gap:.7em;max-width:100%;margin:0 auto .75em;background:#111;color:#fff;border:max(2px,calc(4*var(--u))) solid #fff;border-radius:99px;padding:.42em 1.1em;font:600 1em Inter,sans-serif;cursor:pointer;text-align:left}
 .btn-alegere .ba-e{font:800 .72em "Bricolage Grotesque",Inter,sans-serif;letter-spacing:.1em;color:var(--gri);white-space:nowrap}
 .btn-alegere b{font-weight:700;min-width:0}
@@ -196,7 +218,7 @@ body.atingere .btn-alegere kbd,body.atingere .al-gata kbd{display:none}
 @media (max-height:560px) and (orientation:landscape){.al-cutie{padding:10px 12px;gap:6px}.al-sus h1{font-size:1.45em}.al-jos{padding-top:6px}.al-cate b{font-size:1.25em}.al-com small{display:none}}
 
 /* ---------- în doi: ecranul de start, camera, personajul, pauza, anunțurile ---------- */
-.start-but{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.65em .7em} #b-start{flex:0 0 auto} .start-but::before{content:"";order:2;flex-basis:100%;height:0} .start-but .btn-doi{order:3;padding:.55em .95em;font-size:.96em}
+.start-but{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.65em .7em} #b-start{flex:0 0 auto} .start-but::before{content:"";order:2;flex-basis:100%;height:0} .start-but .btn-doi{order:3;padding:.5em .75em;font-size:.87em}
 .btn-doi{display:inline-flex;align-items:center;justify-content:center;gap:.45em;white-space:nowrap} .btn-doi kbd{font-size:.72em;margin:0} .btn-doi:disabled{opacity:.5}
 body.atingere .btn-doi kbd,body.atingere #b-continua kbd{display:none}
 .btn-alegere.citit{border-color:var(--gri2);cursor:default} .btn-alegere.citit em{display:none} .btn-alegere:disabled{opacity:1}
@@ -226,8 +248,8 @@ button.re-mare{cursor:pointer} button.re-mare:focus-visible{border-color:#FFD600
 .re-stare{display:flex;align-items:center;justify-content:center;gap:.6em;font-weight:700;margin:.5em 0} .re-stare.bun{color:#00E676}
 .re-da{width:.8em;height:.8em;border-radius:50%;background:#00E676;flex:none}
 .re-but{display:flex;flex-wrap:wrap;gap:.6em;justify-content:center;align-items:center;margin-top:.9em} .re-but .btn-mare{font-size:1.3em}
-.pe-cutie{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"a b" "c c";gap:.7em 1em;width:min(96vw,calc(1500*var(--u)),1080px);min-width:min(96vw,560px);height:min(calc(100% - 16px),max(366px,calc(950*var(--u))));background:#0D0D0D;border:max(3px,calc(5*var(--u))) solid #fff;border-radius:max(16px,calc(30*var(--u)));padding:max(12px,calc(26*var(--u)));font-size:max(12px,calc(21*var(--u)));overflow:hidden}
-#pe-prev{grid-area:a;display:block;width:100%;height:100%;min-height:0;object-fit:contain;border:max(2px,calc(4*var(--u))) solid #fff;border-radius:1em;background:#000}
+.pe-cutie{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"a b" "c c";gap:.7em 1em;width:min(96vw,calc(1500*var(--u)),1080px);min-width:min(96vw,560px);height:min(calc(100% - 16px),max(366px,calc(950*var(--u))));background:#0D0D0D;border:max(3px,calc(5*var(--u))) solid #fff;border-radius:max(16px,calc(30*var(--u)));padding:max(12px,calc(26*var(--u)));font-size:max(12px,calc(21*var(--u)));overflow:hidden}
+#pe-prev{grid-area:a;display:block;width:100%;height:auto;aspect-ratio:560/640;max-height:100%;min-height:0;align-self:center;border:max(2px,calc(4*var(--u))) solid #fff;border-radius:1em;background:#000}
 .pe-jos{grid-area:c;display:flex;align-items:flex-end;gap:1em}
 .pe-nume{display:flex;flex-direction:column;gap:.2em;text-align:left;color:var(--gri);font-weight:600;font-size:.9em;flex:1;max-width:24em}
 #pe-nume{width:100%;background:#000;color:#fff;border:max(2px,calc(3.5*var(--u))) solid #fff;border-radius:.4em;padding:.25em .55em;font:800 1.5em "Bricolage Grotesque",Inter,sans-serif;text-transform:uppercase;-webkit-user-select:text;user-select:text;outline:0}
@@ -252,10 +274,11 @@ button.re-mare{cursor:pointer} button.re-mare:focus-visible{border-color:#FFD600
 #b-pauza i{display:block;width:13%;height:40%;background:#fff;border-radius:1px}
 body.in-consult #b-pauza,body.in-pauza #b-pauza{display:none}
 #anunt,#legatura{position:fixed;left:50%;transform:translateX(-50%);z-index:10;width:max-content;max-width:92vw;background:#111;color:#fff;border:max(2px,calc(3.5*var(--u))) solid #fff;border-radius:99px;padding:.45em 1.1em;font:700 max(13px,calc(24*var(--u))) Inter,sans-serif;text-align:center;pointer-events:none}
-#anunt{top:calc(var(--oy) + 118*var(--u));z-index:14} body.in-raport #anunt{top:max(8px,1.6vh);background:#FFD600;color:#000;border-color:#000;box-shadow:0 0 0 max(2px,calc(3.5*var(--u))) #FFD600;font-size:max(16px,calc(34*var(--u)))} #anunt.iese{animation:anunt .35s cubic-bezier(.3,1.5,.5,1)}
+#anunt{top:calc(var(--oy) + 118*var(--u));z-index:17} body.in-raport #anunt{top:max(8px,1.6vh);background:#FFD600;color:#000;border-color:#000;box-shadow:0 0 0 max(2px,calc(3.5*var(--u))) #FFD600;font-size:max(16px,calc(34*var(--u)))} #anunt.iese{animation:anunt .35s cubic-bezier(.3,1.5,.5,1)}
 @keyframes anunt{from{transform:translateX(-50%) translateY(-60%) scale(.8);opacity:0}}
 #legatura{top:calc(var(--oy) + 186*var(--u));border-color:#FF4D4D;background:#1c0505}
 #b-zi{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 172px);min-width:76px;height:48px;pointer-events:auto;touch-action:none;border:4px solid #fff;background:#fff;color:#000;font:800 15px/1.1 "Bricolage Grotesque",Inter,sans-serif;border-radius:48px;padding:0 14px}
+#b-zi.cerut{background:#FFD600;animation:cerut .9s infinite} @keyframes cerut{50%{box-shadow:0 0 0 9px rgba(255,214,0,.45)}}
 #zi-lista{position:absolute;right:calc(max(18px,env(safe-area-inset-right)) + 130px);bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;pointer-events:auto;max-width:60vw}
 #zi-lista button{min-height:48px;background:#fff;color:#000;border:3px solid #111;border-radius:14px;padding:0 16px;font:700 15px Inter,sans-serif;text-align:left;touch-action:none}
 #f-doi{margin:.5em 0 0;min-height:0}
@@ -277,7 +300,7 @@ body.portret .pa-cutie,body.portret .final-cutie{font-size:17px}
 .niv-stele{display:inline-flex;gap:.1em} .niv-stele svg{width:1em;height:1em} .niv-stele path{fill:#232323;stroke:#5E5E5E;stroke-width:3;stroke-linejoin:round} .niv-stele .plina path{fill:#FFD600;stroke:#fff}
 .niv-inchis{color:var(--gri);font-weight:600;font-size:.82em} .f-deschis{color:#FFD600;font-weight:700;margin:.4em 0 0}
 @media (pointer:coarse){.niv-sag{min-width:48px;min-height:48px}}
-@media (max-height:560px) and (orientation:landscape){#start .start-jos{bottom:calc(max(6px,var(--oy)) + 24px);padding:9px 14px 10px}#start>.cum{bottom:max(4px,var(--oy))}.niv-rand{margin-bottom:.15em}.cam-rand{margin-bottom:.3em}.btn-alegere{margin-bottom:.4em}.start-jos .nota{margin-top:.3em}.niv-linie{margin-bottom:.35em}#nivel-idee{min-height:0;margin-bottom:.5em;font-size:.95em}.niv-sag{display:none}.btn-mare{font-size:1.5em}.start-but{gap:6px}.start-but::before{display:none}.start-but .btn-doi{padding:.45em .7em;min-width:0}#b-start{padding:.42em .9em}}
+@media (max-height:560px) and (orientation:landscape){#start .start-jos{bottom:calc(max(6px,var(--oy)) + 24px);padding:9px 14px 10px}#start>.cum{bottom:max(4px,var(--oy))}.start-jos{width:max(calc(1130*var(--u)),min(96vw,560px))}body.in-camera #nivel-idee{display:none}body.in-start #anunt{top:6px}.niv-rand{margin-bottom:.15em}.cam-rand{margin-bottom:.3em}.btn-alegere{margin-bottom:.4em}.start-jos .nota{margin-top:.3em}.niv-linie{margin-bottom:.35em}#nivel-idee{min-height:0;margin-bottom:.5em;font-size:.95em}.niv-sag{display:none}.btn-mare{font-size:1.5em}.start-but{gap:6px}.start-but::before{display:none}.start-but .btn-doi{padding:.45em .7em;min-width:0;font-size:.98em}#b-start{padding:.42em .9em}}
 body.portret #start .start-jos{bottom:62px;width:min(95vw,720px);font-size:17px;padding:22px} body.portret #start>.cum{bottom:22px;font-size:15px}
 /* ---------- laboratorul și însemnele de caz ---------- */
 #c{touch-action:none}
@@ -301,7 +324,7 @@ body.compact .ob{padding:.3em .4em;font-size:.92em}
 .ra-corp{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:1em}
 .ra-st{display:flex;flex-direction:column;gap:.6em;min-height:0;overflow-y:auto;scrollbar-width:thin} .ra-pac{display:flex;gap:.8em;align-items:flex-start} .ra-pac canvas{flex:none;width:6.2em;height:6.2em;border:max(2px,calc(4.5*var(--u))) solid #fff;border-radius:50%} .ra-pac p{margin:0 0 .3em;font-weight:500;line-height:1.3}
 .ra-brut{flex:1;min-height:7em;display:flex;flex-direction:column;gap:.25em} .ra-brut canvas{flex:1;min-height:0;width:100%;border:max(2px,calc(4.5*var(--u))) solid #fff;border-radius:.7em;background:#000} .ra-brut small{color:var(--gri);font-weight:600}
-.ra-poze{flex:1;min-height:0;display:grid;grid-template-rows:1fr 1fr;gap:.5em} .ra-poze figure{position:relative;margin:0;min-height:0;border:max(2px,calc(4*var(--u))) solid #fff;border-radius:.7em;overflow:hidden} .ra-poze img{width:100%;height:100%;object-fit:cover;display:block} .ra-poze figcaption{position:absolute;left:.5em;bottom:.5em;background:#FF4FA3;color:#000;border-radius:99px;padding:.15em .7em;font:800 .8em "Bricolage Grotesque",Inter,sans-serif}
+.ra-poze{flex:1;min-height:0;display:grid;grid-template-rows:1fr 1fr;gap:.5em} .ra-poze figure,.st-img,.ra-brut canvas{cursor:zoom-in} .ra-poze figure{position:relative;margin:0;min-height:0;border:max(2px,calc(4*var(--u))) solid #fff;border-radius:.7em;overflow:hidden} .ra-poze img{width:100%;height:100%;object-fit:cover;display:block} .ra-poze figcaption{position:absolute;left:.5em;bottom:.5em;background:#FF4FA3;color:#000;border-radius:99px;padding:.15em .7em;font:800 .8em "Bricolage Grotesque",Inter,sans-serif}
 .ra-rasp{background:#0a1f13;border:max(2px,calc(3.5*var(--u))) solid #00E676;border-radius:.7em;padding:.4em .8em} .ra-rasp small{display:block;color:#00E676;font-weight:800;letter-spacing:.07em;font-size:.72em} .ra-rasp b{font:700 1.2em/1.15 "Bricolage Grotesque",Inter,sans-serif} .ra-rasp.rau{background:#1c0505;border-color:#FF4D4D} .ra-rasp.rau small{color:#FF4D4D}
 .ra-dr{display:flex;flex-direction:column;gap:.55em;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#fff #262626;overscroll-behavior:contain;padding:2px 4px 2px 2px} .ra-dr h2{font:800 1.6em/1.1 "Bricolage Grotesque",Inter,sans-serif;margin:0}
 .ra-ce{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.5em;counter-reset:n} .ra-ce li{counter-increment:n;display:flex;gap:.7em;align-items:baseline;font:600 1.3em/1.25 Inter,sans-serif} .ra-ce li::before{content:counter(n);flex:none;font:800 1em "Bricolage Grotesque",Inter,sans-serif;color:#FFD600}
@@ -323,7 +346,7 @@ body.atingere .ra-jos kbd{display:none} body.portret .ra-corp{grid-template-colu
 .pe-ch.inchis{opacity:.55;cursor:default;border-style:dashed} .pe-st{font-style:normal;color:#FFD600;font-weight:800}
 body.in-raport #b-sunet,body.in-final.compact #b-sunet{display:none}
 /* ---------- stația de examen ---------- */
-#statie{z-index:12;align-items:center;background:rgba(0,0,0,.88)} body.compact .lg{display:none}
+#statie{z-index:12;align-items:center;background:rgba(0,0,0,.88)} body.compact:not(.portret) .lg{display:none} body.compact #panou>.ob-rand .lg{display:inline}
 .st-al .re-x{position:static;flex:none} .st-reg{margin:0;color:var(--gri);font-weight:500;line-height:1.35} .st-reg b{color:#fff}
 .st-sus{display:flex;align-items:center;gap:.9em;flex-wrap:wrap} .st-sus .btn-mare{font-size:1.5em} .st-sus .al-com{margin-left:auto} .st-rol{display:flex;align-items:center;gap:.4em} .st-rol small{color:var(--gri);font-weight:800;letter-spacing:.08em;font-size:.74em;margin-right:.2em}
 .st-lista{flex:1;display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:.4em;align-content:start} .st-lista .ra-gr{grid-column:1/-1}
@@ -334,3 +357,14 @@ body.in-raport #b-sunet,body.in-final.compact #b-sunet{display:none}
 .st-ex{margin:0;color:#FFD600;font-weight:600} .st-elim{font-style:normal;font-weight:800;font-size:.74em;border-radius:99px;padding:.1em .6em;margin-left:.3em;white-space:nowrap} .st-elim{background:#FF4D4D;color:#000} .st-lips{margin:0;color:#FF4D4D;font-weight:700} .st-nota{font-size:.84em}
 .st-ord~.ra-poze{flex:1 0 auto;grid-template-rows:none;grid-template-columns:1fr 1fr;min-height:11em} .st-ord~.ra-poze figcaption{font-size:.7em}
 @media (max-height:560px) and (orientation:landscape){.st-ord~.st-img,.st-ord~.ra-poze{flex:none;height:44vh;min-height:0} .st-ceas{font-size:1.35em} .st-ord li,.st-en{font-size:1em!important} .st-reg{font-size:.92em} .st-sus .btn-mare{font-size:1.2em}}
+/* ---------- cum se joacă ---------- */
+#ajutor{z-index:16;align-items:center;background:rgba(0,0,0,.88)} .aj .al-sus{flex-wrap:nowrap} .aj .re-x{position:static;flex:none} .mi{display:none} body.compact:not(.portret) .mi{display:inline} body.compact:not(.portret) #b-cum{min-width:48px}
+.aj-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7em}
+.aj{width:min(96vw,calc(1500*var(--u)),1400px)} .aj-c canvas{height:calc(176*var(--u))} .aj-doi canvas{height:calc(172*var(--u))} body.compact .aj{width:min(96vw,880px)} body.compact .aj-c canvas,body.compact .aj-doi canvas{height:max(96px,calc(170*var(--u)))} body.portret .aj-c canvas{height:17vw} body.portret .aj-doi canvas{height:15vw}
+.aj-c canvas,.aj-doi canvas{display:block;width:100%;border:max(2px,calc(4*var(--u))) solid #fff;border-radius:.8em;background:#000} .aj-c b{display:block;font:800 1.3em/1.1 "Bricolage Grotesque",Inter,sans-serif;margin:.4em 0 .15em} .aj-c p{margin:0;font-weight:500;line-height:1.35;color:#dcdcdc}
+.aj-doi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 1.1em;align-items:center;border-top:2px solid #262626;padding-top:.8em;margin-top:.2em} .aj-doi b{font:800 1.3em/1.1 "Bricolage Grotesque",Inter,sans-serif} .aj-doi p b{font:700 1em Inter,sans-serif;color:#FFD600} .aj-doi ol{margin:.35em 0 .4em;padding-left:1.3em;font-weight:500;line-height:1.4} .aj-doi ol i{font-style:normal;font-weight:700} .aj-doi p{margin:0;font-weight:500;line-height:1.35}
+.aj-t{margin:.1em 0 0;font-weight:500;line-height:1.4;display:flex;flex-wrap:wrap;gap:.45em 1.2em} .aj-t>span{white-space:nowrap} body.atingere .aj-t{display:block}
+.al-corp>*{flex:none} #b-ecran{position:fixed;right:calc(max(8px,env(safe-area-inset-right)) + max(34px,calc(54*var(--u))) + 8px);top:calc(var(--oy) + 112*var(--u));z-index:9;width:max(34px,calc(54*var(--u)));height:max(34px,calc(54*var(--u)));border-radius:50%;background:#0D0D0D;border:max(2px,calc(3.5*var(--u))) solid #fff;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0} #b-ecran svg{width:62%;height:62%} body:not(.in-start) #b-ecran{display:none}
+@media (pointer:coarse){#b-sunet,#b-pauza,#b-ecran{min-width:44px;min-height:44px} #b-pauza,#b-ecran{right:calc(max(8px,env(safe-area-inset-right)) + 52px)} body.portret #b-ecran{right:auto;left:8px} body.compact:not(.portret) #b-ecran{right:max(8px,env(safe-area-inset-right));top:calc(var(--oy) + 112*var(--u) + 52px)}}
+@media (max-height:560px) and (orientation:landscape){.aj-c p,.aj-doi ol,.aj-doi p,.aj-t{font-size:.96em}}
+body.portret .aj-g{grid-template-columns:repeat(2,minmax(0,1fr))} body.portret .aj{font-size:16px}

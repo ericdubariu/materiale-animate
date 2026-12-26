@@ -36,6 +36,11 @@ function mix(a, b, t) { const A = hex2rgb(a), B = hex2rgb(b); return 'rgb(' + A.
 function rgba(h, a) { const [r, g, b] = hex2rgb(h); return `rgba(${r},${g},${b},${a})`; }
 
 /* ---------- forme ---------- */
+// un telefon cu un browser mai vechi (Safari dinainte de 16) nu știe roundRect; fără rândurile acestea, jocul ar rămâne negru
+if (typeof window !== 'undefined') [window.Path2D, window.CanvasRenderingContext2D].forEach((K) => {
+  if (!K || K.prototype.roundRect) return;
+  K.prototype.roundRect = function (x, y, w, h, r) { r = Math.max(0, Math.min(Array.isArray(r) ? r[0] : r || 0, Math.abs(w) / 2, Math.abs(h) / 2)); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
+});
 function RR(x, y, w, h, r) { const p = new Path2D(); p.roundRect(x, y, w, h, r); return p; }
 function CIRC(x, y, r) { const p = new Path2D(); p.arc(x, y, r, 0, Math.PI * 2); return p; }
 function ELL(x, y, rx, ry, rot = 0) { const p = new Path2D(); p.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2); return p; }

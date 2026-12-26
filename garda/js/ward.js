@@ -9,6 +9,8 @@ const Ward = (() => {
   const CUL_PAC = [C.violet, C.roz, C.verde, C.galben, C.albastru];
   const PAR_COPIL = ['#F0C75E', '#8A5A2B', '#3B2A20', '#C96A2B'];
   let fx = [], tremur = 0, tremurT = -9, scorT = -9, alb = -9, npc = [], usaD = 0, usaT = 0, unghi = {}, panaT = -9;
+  // pe telefon scena e desenată de trei ori mai mică: ce trebuie citit (cereri, îndemnuri, strigări, nume) se scrie mai mare
+  const mareTel = () => (document.body.classList.contains('compact') ? 1.65 : 1);
   const semnScurt = (s) => { s = String(s).split(':')[0].trim(); return s; };
   const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
   const jumpAt = (t, t0, h = 44, d = 0.42) => { const u = (t - t0) / d; return u > 0 && u < 1 ? Math.sin(u * Math.PI) * h : 0; };
@@ -17,8 +19,9 @@ const Ward = (() => {
   const sexul = (caz) => { const p = (caz && caz.pacient) || {}; if (p.cine === 'nou-născut') return 'f'; if (p.sex) return p.sex; const c = (caz && caz.context) || ''; return /femeie|adusă/i.test(c) ? 'f' : /bărbat/i.test(c) ? 'b' : ''; };
   function lookPac(q, caz) {
     const r = (k) => hash(q.chip * 0.731 + k * 17.3), copil = /copil/.test((caz && caz.pacient && caz.pacient.cine) || ''), sex = sexul(caz), nn = !!(caz && caz.pacient && caz.pacient.cine === 'nou-născut');
-    const batran = /v[âa]rstnic/.test((caz && caz.pacient && caz.pacient.cine) || '');
-    const hair = copil ? PAR_COPIL[Math.floor(r(3) * PAR_COPIL.length)] : batran ? '#D5D9E0' : nn ? ['#3B2A20', '#151515', '#8A5A2B', '#C96A2B'][Math.floor(r(3) * 4)] : HAIR[Math.floor(r(3) * HAIR.length)];
+    const batran = /v[âa]rstnic/.test((caz && caz.pacient && caz.pacient.cine) || ''), p = (caz && caz.pacient) || {}, tanar = /\bani\b|student|adolescent|copil|sarcin|coleg|acne|petrecere|bunic|operat/i.test(((caz && caz.context) || '') + ' ' + (p.replica || ''));
+    const PAR_ = tanar ? HAIR.filter((c) => c !== '#C9C9C9') : HAIR;      // părul alb numai când nimic din caz nu spune că e tânăr
+    const hair = copil ? PAR_COPIL[Math.floor(r(3) * PAR_COPIL.length)] : batran ? '#D5D9E0' : nn ? ['#3B2A20', '#151515', '#8A5A2B', '#C96A2B'][Math.floor(r(3) * 4)] : PAR_[Math.floor(r(3) * PAR_.length)];
     return { col: CUL_PAC[Math.floor(r(1) * CUL_PAC.length)], skin: SKIN[Math.floor(r(2) * SKIN.length)], hair, hs: copil ? (sex === 'f' ? 'long' : 'teen') : sex === 'f' ? ['long', 'bun'][Math.floor(r(4) * 2)] : sex === 'b' ? ['short', 'curly'][Math.floor(r(4) * 2)] : ['short', 'long', 'bun', 'curly'][Math.floor(r(4) * 4)], sc: copil ? 0.88 : 1, copil, bebe: nn ? ['#BFE6FF', '#FFE08A', '#C9F5D9', '#FFD0E4'][Math.floor(r(6) * 4)] : null };
   }
 
@@ -235,7 +238,7 @@ const Ward = (() => {
   }
   /* cererile dintre cei doi: cine ce a cerut și cine vine; cel căruia i se cere răspunde cu tasta 1 (sau din „Zi-i”, la atingere) */
   function cereri(g, S, T, o) {
-    const eu = o.eu || 0, sus = o.xCereri != null; let y = sus ? 144 : 962, n = 0;      // pe secție stau jos, la mijloc; în consult, sus
+    const eu = o.eu || 0, sus = o.xCereri != null, K = mareTel(), z = 21 * K; let y = sus ? 124 + 20 * K : 962, n = 0;      // pe secție stau jos, la mijloc; în consult, sus
     S.cer.forEach((c) => {
       const D = S.juc[c.de], Hh = c.luat != null ? S.juc[c.luat] : null; if (!D || n >= 3) return;
       const d = c.tip === 'aparat' ? S.ap.find((a) => a.tip === c.ap) : null, ce = c.tip === 'aparat' ? (d ? d.scurt : 'aparatul') : 'cutia', unde = ' la patul ' + (c.pat + 1);
@@ -245,11 +248,11 @@ const Ward = (() => {
       else if (Hh) return;
       else { text = numeProp(D, eu) + ' cere ' + ce + unde; tasta = true; }
       const k = outBack(seg(S.t - c.t, 0, 0.25)), pu = tasta ? 0.5 + 0.5 * Math.sin(T * 7) : 0, cuTasta = tasta && !o.atingere;
-      const lat = TW(g, text, { size: 21, w: 700, f: FX }) + 32 + (cuTasta ? 50 : 0);
+      const lat = TW(g, text, { size: z, w: 700, f: FX }) + 32 + (cuTasta ? 50 : 0);
       g.save(); g.translate(sus ? o.xCereri : W / 2 - lat / 2, y); g.scale(k, k);
-      pill(g, cuTasta ? 50 : 0, 0, text, { al: 'left', size: 21, w: 700, f: FX, fill: '#111', c: C.alb, ow: 3.5 + pu * 2.5, out: col, h: 40, padX: 16 });
+      pill(g, cuTasta ? 50 : 0, 0, text, { al: 'left', size: z, w: 700, f: FX, fill: '#111', c: C.alb, ow: (3.5 + pu * 2.5) * (K > 1 ? 1.4 : 1), out: col, h: 40 * K, padX: 16 });
       if (cuTasta) keycap(g, 20, 0, '1', 0.8);
-      g.restore(); y += sus ? 50 : -48; n++;
+      g.restore(); y += (sus ? 50 : -48) * K; n++;
     });
     return n;
   }
@@ -287,7 +290,7 @@ const Ward = (() => {
     if (st.serie >= 2 && o.xCereri == null) {       // seria fără greșeală
       const k = 1 + 0.12 * win(T, scorT - 0.8, scorT, 0.1, 0.5); g.save(); g.translate(1690, 131); g.scale(k, k); pill(g, 0, 0, 'serie ×' + st.serie, { size: 23, w: 800, fill: '#1c0e00', c: C.portocaliu, ow: 3, out: C.portocaliu, h: 36, padX: 16 }); g.restore();
     }
-    if (!Sim.curentOn(S)) { const pu = 0.5 + 0.5 * Math.sin(T * 8); pill(g, o.xCereri != null ? 1160 : 960, o.xCereri != null ? 66 + 62 : 131, 'Pană de curent: ridicați siguranța', { size: 23, w: 800, fill: C.galben, c: '#000', ow: 3 + pu * 3, h: 40, padX: 18 }); }
+    if (!Sim.curentOn(S)) { const pu = 0.5 + 0.5 * Math.sin(T * 8); pill(g, o.xCereri != null ? 1160 : 960, o.xCereri != null ? 66 + 62 : 131, 'Pană de curent: ridicați siguranța', { size: 23 * mareTel(), w: 800, fill: C.galben, c: '#000', ow: 3 + pu * 3, h: 40 * mareTel(), padX: 18 }); }
   }
 
   /* ---------- ghidul nivelului 1: ce ai de făcut acum, într-un rând, și o săgeată pe țintă ---------- */
@@ -355,7 +358,7 @@ const Ward = (() => {
     const acts = [];
     S.juc.forEach((P) => {
       const ch = Look.mic(P.chip), qc = P.consult != null ? S.pac.find((x) => x.id === P.consult) : null, ud = G.uda.some((u) => ((P.x - u.x) / u.rx) ** 2 + ((P.y - u.y) / u.ry) ** 2 < 1);
-      const A = { x: P.x, y: P.y, kind: 'doc', col: P.col, name: nume(P, eu), skin: ch.skin, hair: ch.hair, hs: ch.hs, fh: ch.fh, ochi: ch.ochi, acc: ch.acc, halat: ch.halat, face: P.moving ? P.face : (P.consult != null ? 1 : P.face), walk: P.walk, moving: P.moving, run: P.run, t: T, seed: P.id * 1.3 + 1,
+      const A = { x: P.x, y: P.y, kind: 'doc', col: P.col, name: nume(P, eu), nk: o.pip ? 1 : mareTel() > 1 ? 1.45 : 1, skin: ch.skin, hair: ch.hair, hs: ch.hs, fh: ch.fh, ochi: ch.ochi, acc: ch.acc, halat: ch.halat, face: P.moving ? P.face : (P.consult != null ? 1 : P.face), walk: P.walk, moving: P.moving, run: P.run, t: T, seed: P.id * 1.3 + 1,
         carry: P.carry ? { label: cap(P.carry.nume), col: P.carry.col } : null, busy: P.consult != null && !P.moving ? (qc && qc.lab ? 'clip' : 'chat') : null, armsUp: Math.max(win(S.t, P.arunc - 0.02, P.arunc + 0.42, 0.08, 0.25), ud && P.moving ? 0.7 : 0), mouth: ud && P.moving ? 'open' : 'smile', eyes: ud && P.moving ? 'wide' : 'open' };
       acts.push(A); L.push({ y: P.y, f: () => { if (ud && P.moving) stropi(g, A, T); else dust(g, A); person(g, A); } });
     });
@@ -365,7 +368,7 @@ const Ward = (() => {
     S.pac.forEach((q) => { if (q.urg && q.st === 'asteapta') fisaPerete(g, q, ctx.cazuri[q.caz], h.paturi[q.pat], T); });
     if (bezna > 0.02) intuneric(g, S, ctx, T, bezna, o);
     if (bezna > 0.3) S.pac.forEach((q) => { if (!q.crono || q.st !== 'asteapta') return; const b = h.paturi[q.pat], r = 190 + Math.sin(T * 6) * 18, gr = g.createRadialGradient(b.x, b.top + 40, 20, b.x, b.top + 40, r); gr.addColorStop(0, 'rgba(255,60,60,.26)'); gr.addColorStop(1, 'rgba(255,60,60,0)'); g.fillStyle = gr; g.fillRect(b.x - r, b.top + 40 - r, r * 2, r * 2); });
-    acts.forEach((A) => { if (A.carry) pill(g, A.x + (A.face || 0) * 6, A.y - 226, A.carry.label, { size: 20, w: 800, f: FT, fill: '#FFFFFF', c: '#000', ow: 0, padX: 12, h: 30 }); });
+    acts.forEach((A) => { if (A.carry) pill(g, A.x + (A.face || 0) * 6, A.y - 226, A.carry.label, { size: 20 * A.nk * 1.05, w: 800, f: FT, fill: '#FFFFFF', c: '#000', ow: 0, padX: 12, h: 30 * A.nk }); });
     // răbdarea, deasupra fiecărui pacient care așteaptă
     S.pac.forEach((q) => { if (q.st !== 'asteapta' || q.lab || q.crono) return; if (q.urg) { const b = h.paturi[q.pat]; bar(g, b.x - 46, b.top + 92, 92, 12, q.rab, patCol(q.rab), '#3a3a3a'); return; } const lk = lookPac(q, ctx.cazuri[q.caz]); bar(g, q.x - 46, q.y - 186 * lk.sc - 8, 92, 12, q.rab, patCol(q.rab), '#3a3a3a'); });
     // cutii în zbor
@@ -381,7 +384,7 @@ const Ward = (() => {
       const P = S.juc[eu], pr = Sim.indemn(S, ctx, P);
       if (pr) {
         const px = clamp(pr.peJuc ? P.x : pr.x, 220, W - 320), py = Math.max(150, pr.peJuc ? P.y - 236 : pr.y) - 6 * Math.sin(T * 5);
-        if (o.atingere) pill(g, px, py, pr.text, { size: 24, w: 800, fill: '#111', ow: 3.5, h: 44 });
+        if (o.atingere) pill(g, px, py, pr.text, { size: 24 * mareTel(), w: 800, fill: '#111', ow: 3.5, h: 44 * mareTel() });
         else { keycap(g, px - 62, py, 'E'); pill(g, px - 30, py, pr.text, { al: 'left', size: 22, w: 800, fill: '#111', ow: 3.5, h: 40 }); }
       } else if (P && P.carry && !o.atingere) { const py = P.y - 270; pill(g, clamp(P.x, 200, W - 200), py, 'Spațiu: aruncă', { size: 19, w: 700, fill: '#111', c: C.gri, ow: 2.5, out: C.gri2, h: 34 }); }
     }
@@ -404,9 +407,9 @@ const Ward = (() => {
       }
     }
     if (!o.pip && S.faza === 'joc' && ctx.nivel.ghid) {
-      const P = S.juc[eu], gh = P && P.consult == null ? ghid(S, ctx, P) : null;
+      const P = S.juc[eu], gh = P && P.consult == null && !S.cer.some((c) => c.luat === eu) ? ghid(S, ctx, P) : null;        // cât duci ceva cerut de coleg, ghidul tace: săgeata verde îți arată drumul
       if (gh) {
-        pill(g, strig ? 500 : W / 2, 1046, gh.text, { size: 25, w: 700, f: FX, fill: '#111', c: C.alb, ow: 3.5, out: C.galben, h: 46, padX: 22 });
+        const K = mareTel(); pill(g, strig ? 500 : W / 2, K > 1 ? 1036 : 1046, gh.text, { size: 25 * K, w: 700, f: FX, fill: '#111', c: C.alb, ow: 3.5 * K, out: C.galben, h: 46 * K, padX: 22 });
         if (gh.x != null && Math.hypot(P.x - gh.x, P.y - (gh.y + 250)) > 230) { const yy = Math.max(120, gh.y) + Math.sin(T * 6) * 9; paint(g, POLY([[gh.x - 22, yy - 26], [gh.x + 22, yy - 26], [gh.x, yy + 6]]), C.galben, null, null, 4.5); }
       }
     }
@@ -424,7 +427,7 @@ const Ward = (() => {
       const pan = T - panaT; if (pan >= 0 && pan < 0.5) { g.save(); g.globalAlpha = (Math.floor(pan * 16) % 2 ? 0.55 : 0) * (1 - pan); g.fillStyle = '#FFFFFF'; g.fillRect(-40, -40, W + 80, H + 80); g.restore(); }
       if (S.faza === 'joc') { const cr = S.pac.filter((q) => q.crono && q.st === 'asteapta' && q.rab < 0.5).reduce((m, q) => Math.max(m, 1 - q.rab * 2), 0); if (cr > 0) { const gr = g.createRadialGradient(W / 2, H / 2, 520, W / 2, H / 2, 1120); gr.addColorStop(0, 'rgba(255,30,30,0)'); gr.addColorStop(1, 'rgba(255,30,30,' + (0.12 + 0.3 * cr) * (0.75 + 0.25 * Math.sin(T * 7)) + ')'); g.fillStyle = gr; g.fillRect(-40, -40, W + 80, H + 80); } }
       const da = T - alb; if (da >= 0 && da < 0.22) { g.save(); g.globalAlpha = 0.4 * (1 - da / 0.22); g.fillStyle = '#FFFFFF'; g.fillRect(-40, -40, W + 80, H + 80); g.restore(); }
-      S.juc.forEach((P) => { if (!P.zice) return; const age = S.t - P.zice.t; if (age < 0 || age > 2.8) return; bubble(g, P.x, P.y - 226, P.zice.text, age, { tag: nume(P, eu), mic: true, col: '#000', a: clamp((2.8 - age) / 0.2), maxW: 380 }); });
+      S.juc.forEach((P) => { if (!P.zice) return; const age = S.t - P.zice.t; if (age < 0 || age > 2.8) return; bubble(g, P.x, P.y - 226, P.zice.text, age, { tag: nume(P, eu), mic: true, col: '#000', a: clamp((2.8 - age) / 0.2), size: mareTel() > 1 ? 44 : 28, maxW: mareTel() > 1 ? 620 : 380 }); });
     }
     g.restore();
     if (!o.pip) hud(g, S, ctx, T, o);

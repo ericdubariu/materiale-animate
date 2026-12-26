@@ -60,10 +60,10 @@ const Raw = (() => {
   const ritmV = (ch, t, hz, A) => A * Math.sin(6.2832 * hz * t + ch * 1.9) * (0.8 + 0.2 * Math.sin(t * 4.1 + ch * 2.3)) + (hs(Math.floor(t * 90) + ch * 57) - 0.5) * Math.min(3, A * 0.16);
   // cadrul comun: canale, rețea de secunde, cursor, bara de o secundă · o = { span, pagini, v(ch, t), ev: { t, text }, uV: [valoare, înălțime în unități] }
   function eegCadru(g, w, h, T, rez, o) {
-    const canale = (rez && Array.isArray(rez.canale) && rez.canale.length ? rez.canale : ['canalul 1', 'canalul 2', 'canalul 3', 'canalul 4']).slice(0, 8), n = canale.length, k = h / 560, GR = '#8CFFBE';
+    const canale = (rez && Array.isArray(rez.canale) && rez.canale.length ? rez.canale : ['canalul 1', 'canalul 2', 'canalul 3', 'canalul 4']).slice(0, 8), n = canale.length, k = Math.min(h / 560, w / 560), GR = '#8CFFBE';
     const span = o.span, per = span * o.pagini, f = bucla(T, per), pag = Math.floor(f / span), acum = f - pag * span;
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.setLineDash([]);
-    const lx = Math.max(96 * k, w * 0.25), tx0 = lx, tw = w - lx - 20 * k, pps = tw / span;
+    g.font = `600 ${Math.max(10, 22 * k)}px Inter, sans-serif`; const lx = Math.max(96 * k, w * 0.25, Math.max(...canale.map((x) => g.measureText(String(x)).width)) + 34 * k), tx0 = lx, tw = w - lx - 20 * k, pps = tw / span;
     g.fillStyle = '#03120A'; g.fillRect(0, 0, w, h);
     g.strokeStyle = '#0D3A1F'; g.lineWidth = Math.max(1, 2 * k); for (let s = 0; s <= span + 0.001; s++) { g.beginPath(); g.moveTo(tx0 + s * pps, 14 * k); g.lineTo(tx0 + s * pps, h - 54 * k); g.stroke(); }
     const pasCanal = (h - 100 * k) / n, um = pasCanal / 122;
@@ -449,9 +449,9 @@ const Raw = (() => {
     if (!R.length) return propozitie(g, w, h, rez, null);
     cadru(g, w, h, 800, 460);
     cutie(g, 30, 24, 740, 412, 22, '#0D0D0D', K.alb, 5);
-    const n = Math.min(R.length, 8), rr = R.slice(0, n); let sz = 30, plan = null;
+    const n = Math.min(R.length, 8), rr = R.slice(0, n); let sz = n < 3 ? 44 : n < 5 ? 36 : 30, plan = null;
     for (; sz >= 17; sz -= 1) {
-      g.font = `800 ${sz}px Inter, sans-serif`; const vMax = Math.max.apply(null, rr.map((r) => g.measureText(r[1]).width)), colV = cl(vMax, 60, 330), colL = 690 - colV - 24;
+      g.font = `800 ${sz}px Inter, sans-serif`; const vMax = Math.max.apply(null, rr.map((r) => g.measureText(r[1]).width)), colV = cl(vMax, 60, n < 3 ? 400 : 330), colL = 690 - colV - 24;
       plan = rr.map((r) => ({ L: rupe(g, r[0], colL, sz, 600), V: rupe(g, r[1], colV, sz, 800) }));
       const tot = plan.reduce((a, p) => a + Math.max(p.L.length, p.V.length) * sz * 1.2 + 20, 0);
       if (tot <= 396 || sz === 17) { plan.tot = tot; break; }
@@ -480,7 +480,7 @@ const Raw = (() => {
     diapazon: { deseneaza: sigur(diapazon, 'Proba cu diapazonul'), subsol: (rez) => ['proba cu diapazonul', rez && rez.ureche ? 'urechea ' + (are(rez.ureche, 'stang') ? 'stângă' : 'dreaptă') : (rez && are(rez.proba, 'weber') ? 'ambele urechi' : 'pe os')] },
     optotip: { deseneaza: sigur(optotip, 'Optotipul'), subsol: (rez) => ['optotipul', rez && rez.distanta_m != null ? 'de la ' + cifra(nr(rez.distanta_m, 5)) + ' m' : 'cu un singur ochi'] },
     camp: { deseneaza: sigur(camp, 'Câmpul vizual'), subsol: () => ['câmpul vizual', 'fiecare ochi pe rând'] },
-    valori: { deseneaza: sigur(valori, null), subsol: (rez) => ['valori măsurate', ((rez && Array.isArray(rez.randuri) && rez.randuri.length) || 0) + ' rânduri'] },
+    valori: { deseneaza: sigur(valori, null), subsol: (rez) => { const n = (rez && Array.isArray(rez.randuri) && rez.randuri.length) || 0; return ['valori măsurate', n === 1 ? 'un rând' : n + ' rânduri']; } },
   };
   return { tipuri, criza, porneste, faza, unelte: { K, cl, hs, fo, are, nr, cadru, tx, ln, cutie, cerc, rupe, sigur, bucla } };
 })();

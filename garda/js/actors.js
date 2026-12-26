@@ -142,7 +142,7 @@ function person(g, o) {
   if (o.eeg) { for (const [dx, dy] of [[-16, -22], [2, -27], [19, -20]]) paint(g, CIRC(dx, hy + dy, 5), '#FFFFFF', null, null, 3, C.inl); }
   // etichete deasupra capului
   let top = hy - 44;
-  if (o.name) { pill(g, 0, top - 12, o.name, { size: 21, w: 800, f: FT, fill: o.col, c: '#000', ow: 3.5, padX: 13, h: 32, ls: 0.5 }); top -= 44; }
+  if (o.name) { const nk = o.nk || 1; pill(g, 0, top - 12 - (nk - 1) * 14, o.name, { size: 21 * nk, w: 800, f: FT, fill: o.col, c: '#000', ow: 3.5, padX: 13, h: 32 * nk, ls: 0.5 }); top -= 44 * nk; }
   if (o.busy) {
     paint(g, CIRC(0, top - 16, 23), '#111', null, null, 4, o.col);
     if (o.busy === 'chat') icoChat(g, 0, top - 17, 0.62, C.alb); else if (o.busy === 'steto') icoStetho(g, 0, top - 18, 0.72, C.alb); else if (o.busy === 'clip') { paint(g, RR(-9, top - 28, 18, 24, 3), '#111', null, null, 3, C.alb); line(g, -4, top - 20, 4, top - 20, C.alb, 2.5); line(g, -4, top - 14, 4, top - 14, C.alb, 2.5); }

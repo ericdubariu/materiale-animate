@@ -282,34 +282,34 @@
   ],
   "histo_lame": [
    "astrocit protoplasmatic, scoarța cerebrală",
+   "celule ale țesutului conjunctiv, țesut de granulație",
    "celule endocrine dispuse în cuiburi și cordoane, glanda suprarenală",
    "celule endocrine dispuse în foliculi, glanda tiroidă",
-   "celulele țesutului conjunctiv, țesut de granulație",
    "cerebel",
-   "epiteliul pseudostratificat, trahee",
-   "epiteliul simplu cubic, rinichi",
-   "epiteliul simplu pavimentos, mezenter",
-   "epiteliul simplu prismatic (cilindric), vezica biliară",
-   "epiteliul stratificat pavimentos necheratinizat, esofag",
-   "fibrele de colagen, glanda mamară",
-   "fibrele de reticulină, splină",
+   "epiteliu pseudostratificat, trahee",
+   "epiteliu simplu cubic, rinichi",
+   "epiteliu simplu pavimentos, mezenter",
+   "epiteliu simplu prismatic (cilindric), vezica biliară",
+   "epiteliu stratificat pavimentos necheratinizat, esofag",
+   "fibre de colagen, glanda mamară",
+   "fibre de reticulină, splină",
    "ganglion vegetativ",
-   "glanda alveolară simplă (sebacee), buză",
-   "glanda tubulară simplă, colon",
-   "glanda tubulo-acinoasă, glanda submandibulară",
-   "insulele Langerhans (pancreasul endocrin)",
+   "glandă alveolară simplă (sebacee), buză",
+   "glandă tubulară simplă, colon",
+   "glandă tubulo-acinoasă, glanda submandibulară",
+   "insule Langerhans (pancreasul endocrin)",
    "măduva spinării",
    "neuron piramidal, scoarța cerebrală",
    "țesut cartilaginos hialin, trahee",
+   "țesut conjunctiv adipos alb, glanda mamară",
+   "țesut conjunctiv lax, glanda mamară",
+   "țesut conjunctiv reticular, nodul limfatic",
+   "țesut conjunctiv tendinos, tendon",
    "țesut muscular neted, jejun",
    "țesut muscular striat scheletal, limbă",
    "țesut osos haversian compact",
    "țesut osos spongios",
-   "țesutul conjunctiv adipos alb, glanda mamară",
-   "țesutul conjunctiv lax, glanda mamară",
-   "țesutul conjunctiv reticular, nodul limfatic",
-   "țesutul conjunctiv tendinos, tendon",
-   "uroteliul (epiteliul tranzițional), vezica urinară"
+   "uroteliu (epiteliu tranzițional), vezica urinară"
   ],
   "histo_col": [
    "hematoxilină ferică",
@@ -363,7 +363,7 @@
    "sindrom XYY (Jacob)",
    "tetraploidie",
    "translocație reciprocă echilibrată",
-   "translocație robertsoniană echilibrată (purtător sănătos)",
+   "translocație robertsoniană echilibrată",
    "transmitere autozomal dominantă",
    "transmitere autozomal recesivă",
    "transmitere dominantă legată de X",
@@ -1190,7 +1190,7 @@
    "translocație reciprocă echilibrată": [
     "genetica-lp04"
    ],
-   "translocație robertsoniană echilibrată (purtător sănătos)": [
+   "translocație robertsoniană echilibrată": [
     "genetica-lp03",
     "genetica-lp04"
    ],
@@ -2771,7 +2771,7 @@
      "reciproca"
     ]
    },
-   "translocație robertsoniană echilibrată (purtător sănătos)": {
+   "translocație robertsoniană echilibrată": {
     "genetica-lp03": [
      "down"
     ],

@@ -5,7 +5,7 @@
    În doi: GAZDA rulează simularea și trimite starea; OASPETELE își trimite rapoartele și desenează ce primește (js/session.js).
    Cine e în cameră și cum se ține legătura e în js/camera.js; aici se leagă mesajele de joc de sesiune și de ecrane. */
 (async function () {
-  const VER = 'p4d';
+  const VER = 'p5a';
   const STAGIAR = { piele: '#FFD2A8', par: '#C96A2B', hs: 'cret', fh: '', acc: 'ochelari', halat: '#BDF5D3' };
   const $ = (s) => document.querySelector(s);
   const canvas = $('#c'), g = canvas.getContext('2d'), scenaEl = $('#scena');
@@ -28,14 +28,14 @@
     scenaEl.style.left = ox + 'px'; scenaEl.style.top = oy + 'px'; scenaEl.style.width = w + 'px'; scenaEl.style.height = h + 'px';
     const dpr = Math.min(window.devicePixelRatio || 1, 2); canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     const rs = document.documentElement.style; rs.setProperty('--u', sc + 'px'); rs.setProperty('--ox', ox + 'px'); rs.setProperty('--oy', oy + 'px');
-    document.body.classList.toggle('compact', sc < 0.5); document.body.classList.toggle('portret', portret);
+    document.body.classList.toggle('compact', sc < 0.5); document.body.classList.toggle('portret', portret); document.body.classList.toggle('ingust', sc < 0.5 && !portret && ox + 776 * sc - 12 < 300);        // telefon 16:9: panoul consultului e îngust, materiile stau una sub alta
   }
   window.addEventListener('resize', potriveste); window.addEventListener('orientationchange', () => setTimeout(potriveste, 250)); potriveste();
 
   function eroare(msg) { const e = $('#eroare'); e.hidden = false; e.textContent = msg; }
   const J = (f) => fetch('data/' + f + '?v=' + VER).then((r) => { if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); });
-  let niv, caz, liste, materie;
-  try { [niv, caz, liste, materie] = await Promise.all([J('niveluri.json'), J('cazuri.json'), J('liste.json'), J('materie.json')]); }
+  let niv, caz, liste, materie, abrev;
+  try { [niv, caz, liste, materie, abrev] = await Promise.all([J('niveluri.json'), J('cazuri.json'), J('liste.json'), J('materie.json'), J('abrev.json')]); }
   catch (e) { eroare('Nu s-au putut încărca datele jocului (' + e.message + '). Reîncarcă pagina.'); return; }
   try { await Promise.all([document.fonts.load('800 40px "Bricolage Grotesque"'), document.fonts.load('600 20px Inter'), document.fonts.load('700 20px Inter'), document.fonts.load('500 20px Inter')]); } catch (e) { /* merge și cu fontul sistemului */ }
 
@@ -66,6 +66,9 @@
   // culorile celor doi: a gazdei rămâne; a colegului se mută pe următoarea din paletă dacă ar fi aceeași
   function culori(a, b) { const P = Look.CULORI; if (b == null) b = a === P[3] ? P[0] : P[3]; if (b === a) b = P[(P.indexOf(a) + 1) % P.length]; return [a, b]; }
 
+  // aceeași față la amândoi (nimeni n-a umblat la personaj): oaspetele o primește pe cealaltă presetare, ca să nu fie doi gemeni pe secție
+  const altaFata = (l) => { const n = Look.norm(l); return Object.assign(Look.norm(Look.eCa(l, 'lateral') ? 'ondulat' : 'lateral'), { acc: n.acc, halat: n.halat }); }, faraGemeni = (gazda, oaspete) => (Look.eCa(gazda, oaspete) ? altaFata(oaspete) : oaspete);
+  Abrev.init(abrev); Lupa.init($('#lupa')); Ajutor.init({ el: $('#ajutor'), profil: () => Personaj.profil() });
   Raport.init({ el: $('#raport'), materie, cazuri: ctx.cazuri });
   Statie.init({ el: $('#statie'), ver: VER, materie, salvat, salveaza, alese: () => Alegere.sel.niv, doi: () => !!(Camera.rol && Camera.legat), eu: () => (Camera.rol === 'oaspete' ? 1 : 0), comanda: () => Camera.rol === 'oaspete',
     trimite: (R) => Camera.trimite({ t: 'sta', R }), trimiteComanda: (c) => Camera.trimite({ t: 'stac', a: c.a, j: c.j }), culoare: (k) => (liste.materii.find((m) => m.k === k) || {}).culoare || '#FFFFFF', anunt: (t) => anunt(t, 3000),
@@ -76,10 +79,10 @@
   Camera.init({ el: $('#retea'), ver: VER, salvat, salveaza, profil: () => Personaj.profil(), site: () => Alegere.terminatPeSite(), lobby, peSchimbare: arataStart, peColeg, peLegatura, peMesaj });
   Input.init({ peTasta, peStrigat: striga, pePauza: () => punePauza(true) });
 
-  const bs = $('#b-start'), bal = $('#b-alegere'), bDoi = $('#b-doi'), bPers = $('#b-personaj'), bIar = $('#b-iar'), bRap = $('#b-raport'), bAlb = $('#b-album'), bSta = $('#b-statie');
+  const bs = $('#b-start'), bal = $('#b-alegere'), bDoi = $('#b-doi'), bPers = $('#b-personaj'), bIar = $('#b-iar'), bRap = $('#b-raport'), bAlb = $('#b-album'), bSta = $('#b-statie'), bCum = $('#b-cum');
   bs.addEventListener('click', incepe); bIar.addEventListener('click', incepe); bRap.addEventListener('click', () => { bRap.blur(); cereRaport(); }); bAlb.addEventListener('click', () => { Progres.deschide(); bAlb.blur(); }); bSta.addEventListener('click', () => { bSta.blur(); deschideStatia(); });
   bal.addEventListener('click', () => { Alegere.deschide(); bal.blur(); });
-  bDoi.disabled = bPers.disabled = bAlb.disabled = bSta.disabled = false;
+  bDoi.disabled = bPers.disabled = bAlb.disabled = bSta.disabled = bCum.disabled = false; [bCum, $('#b-pa-cum')].forEach((b) => b.addEventListener('click', () => { Ajutor.deschide(); b.blur(); }));
   function altNivel(pas) { if (Camera.rol === 'oaspete' || mod !== 'start') return; const i = nivele.indexOf(nivel) + pas; if (i < 0 || i >= nivele.length) return; nivel = nivele[i]; if (eDeschis(i)) { salvat.nivel = nivel.id; salveaza(); } arataStart(); Camera.anuntaLobby(); }
   $('#niv-linie').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b || b.disabled) return; altNivel(+b.dataset.i - nivele.indexOf(nivel)); if (b.blur) b.blur(); });
   $('#b-niv-st').addEventListener('click', (e) => { altNivel(-1); e.currentTarget.blur(); }); $('#b-niv-dr').addEventListener('click', (e) => { altNivel(1); e.currentTarget.blur(); });
@@ -93,6 +96,11 @@
   Sfx.treapta = salvat.sunet === false ? 2 : salvat.sunet === 'efecte' ? 1 : 0;
   const arataSunet = () => { bsn.dataset.t = Sfx.treapta; bsn.title = bsn.ariaLabel = SUN[Sfx.treapta]; }; arataSunet();
   bsn.addEventListener('click', () => { Sfx.treapta = (Sfx.treapta + 1) % 3; salvat.sunet = [true, 'efecte', false][Sfx.treapta]; salveaza(); arataSunet(); Sfx.porneste(); if (Sfx.treapta < 2) Sfx.cant('clic'); anunt(SUN[Sfx.treapta], 1600); bsn.blur(); });
+  // pe tot ecranul, doar pe telefoanele care știu (Android; pe iPhone browserul nu lasă): bara browserului mănâncă o bucată bună din înălțime
+  const bEc = $('#b-ecran'), peTot = () => !!(document.fullscreenElement || document.webkitFullscreenElement), D_ = document.documentElement;
+  const arataEcran = () => { bEc.hidden = !(document.fullscreenEnabled || document.webkitFullscreenEnabled) || !document.body.classList.contains('atingere') || !document.body.classList.contains('compact') || document.body.classList.contains('portret') || peTot() || (window.matchMedia && matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches); };
+  bEc.addEventListener('click', () => { try { const r = (D_.requestFullscreen || D_.webkitRequestFullscreen).call(D_); if (r && r.then) r.then(() => { const o = screen.orientation; if (o && o.lock) o.lock('landscape').catch(() => {}); }, () => {}); } catch (e) { /* rămâne în fereastră */ } bEc.blur(); });
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach((e) => document.addEventListener(e, () => { arataEcran(); setTimeout(potriveste, 120); })); window.addEventListener('resize', arataEcran); window.addEventListener('touchstart', () => setTimeout(arataEcran, 0), { once: true, passive: true }); arataEcran();
   document.addEventListener('visibilitychange', () => { if (Camera.rol === 'gazda' && Camera.legat && mod === 'joc') Camera.trimite({ t: 'ascuns', on: document.hidden }); });
 
   function deschideStatia() { if (mod !== 'start') return; if (Camera.rol === 'oaspete') { anunt('Stația o deschide gazda, de pe ecranul ei', 3200); return; } Statie.deschide(); }
@@ -106,9 +114,10 @@
     $('#alegere-eticheta').textContent = oasp ? 'GAZDA A ALES' : 'PACIENȚII VIN DIN';
     $('#alegere-rezumat').textContent = oasp ? ((leg && lb && lb.text) || '…') : fortat.length ? 'cazuri de probă: ' + fortat.join(', ') : R.text + ' · ' + R.cazuriTxt;
     bal.classList.toggle('zero', !oasp && !n); bal.classList.toggle('citit', oasp); bal.disabled = oasp;
-    if (oasp) { bs.disabled = true; bs.textContent = Camera.stare === 'legat' ? 'Gazda pornește tura' : Camera.stare === 'caut' ? 'Caut camera…' : 'Legătura a căzut…'; }
+    document.body.classList.toggle('in-camera', !!rol);
+    if (oasp) { bs.disabled = true; bs.textContent = Camera.stare === 'legat' ? (document.body.classList.contains('compact') && !document.body.classList.contains('portret') ? 'Aștepți gazda' : 'Gazda pornește tura') : Camera.stare === 'caut' ? 'Caut camera…' : 'Legătura a căzut…'; }
     else { bs.disabled = !n || !eDeschis(nivele.indexOf(nivel)); bs.innerHTML = (rol === 'gazda' && leg ? 'Începe tura în doi' : 'Începe tura') + ' <kbd>E</kbd>'; }
-    bDoi.innerHTML = rol ? 'Camera <b>' + esc(Camera.cod) + '</b> <kbd>O</kbd>' : '<span>În doi<span class="lg">, online</span></span> <kbd>O</kbd>';
+    bDoi.innerHTML = rol ? '<span>Camera<span class="lg"> <b>' + esc(Camera.cod) + '</b></span></span> <kbd>O</kbd>' : '<span>În doi<span class="lg">, online</span></span> <kbd>O</kbd>';
     const cr = $('#cam-rand'), nota = $('#start-nota'); cr.hidden = !rol;
     if (rol) {
       const cc = oasp ? culori(c ? c.col : p.col, p.col).reverse() : culori(p.col, c ? c.col : null);
@@ -146,7 +155,7 @@
   function coperta() {
     const p = Personaj.profil(), c = Camera.legat ? Camera.coleg : null, oasp = Camera.rol === 'oaspete';
     const cc = oasp && c ? culori(c.col, p.col).reverse() : culori(p.col, c ? c.col : null);
-    const b = document.body.classList; return { asezare: b.contains('portret') ? 'portret' : b.contains('compact') ? 'mic' : '', eu: { look: p.look, col: cc[0], nume: Camera.rol ? p.nume || 'TU' : p.nume }, coleg: c ? { look: c.look, col: cc[1], nume: c.nume || (oasp ? 'GAZDA' : 'COLEG') } : { look: Look.eCa(p.look, 'lateral') ? 'ondulat' : 'lateral', col: cc[1] } };
+    const b = document.body.classList, eu_ = oasp && c ? faraGemeni(c.look, p.look) : p.look; return { asezare: b.contains('portret') ? 'portret' : b.contains('compact') ? 'mic' : '', eu: { look: eu_, col: cc[0], nume: Camera.rol ? p.nume || 'TU' : p.nume }, coleg: c ? { look: oasp ? c.look : faraGemeni(p.look, c.look), col: cc[1], nume: c.nume || (oasp ? 'GAZDA' : 'COLEG') } : { look: Look.eCa(p.look, 'lateral') ? 'ondulat' : 'lateral', col: cc[1] } };
   }
   arataStart();
   gata = true;
@@ -169,7 +178,7 @@
     arataPauza(); banda();
   }
   function incepe() {
-    if (!gata || Alegere.deschis || Camera.deschis || Personaj.deschis || Raport.deschis || Progres.deschis || Statie.deschis) return;
+    if (!gata || Alegere.deschis || Camera.deschis || Personaj.deschis || Raport.deschis || Progres.deschis || Statie.deschis || Ajutor.deschis) return;
     if (Camera.rol === 'oaspete') { if (mod === 'final' && Camera.legat && !vreaIar) { vreaIar = true; Camera.trimite({ t: 'iar' }); arataIar(); } return; }
     const caz_ = alese();
     if (!caz_.length) { if (mod !== 'start') ecran('start'); Alegere.deschide(); return; }
@@ -179,7 +188,7 @@
     inDoi = !!c; ctx.nivel = nivelPentru(nivel, inDoi, caz_); ctx.harta = hartaDe(nivel); ctx.nivel.revin = (salvat.revin || []).filter((id) => caz_.indexOf(id) >= 0);
     ctx.liste = Object.assign({}, liste, { liste: fortat.length ? Alegere.listeIntregi() : Alegere.listeFiltrate() });
     Sfx.porneste(); Input.golește(); pauza = null; vreaIar = false; colegVreaIar = false; turaNr = Math.max(turaNr + 1, Date.now());       // numărul turei nu se repetă nici după o reîncărcare a paginii gazdei
-    const jucatori = [{ nume: p.nume, col: cc[0], chip: p.look }, c ? { nume: c.nume, col: cc[1], chip: c.look } : { nume: '', col: cc[1], chip: Look.eCa(p.look, 'lateral') ? 'ondulat' : 'lateral', bot: true }];
+    const jucatori = [{ nume: p.nume, col: cc[0], chip: p.look }, c ? { nume: c.nume, col: cc[1], chip: faraGemeni(p.look, c.look) } : { nume: '', col: cc[1], chip: Look.eCa(p.look, 'lateral') ? 'ondulat' : 'lateral', bot: true }];
     const boti = []; if (!c) boti.push(Bot.coleg(1)); if (demo) boti.push(Bot.doctor(0));
     if (ctx.nivel.stagiar) { jucatori.push({ nume: 'STAGIARUL', col: ['#00E676', '#FF4FA3', '#B14DFF'].find((x) => x !== cc[0] && x !== cc[1]), chip: STAGIAR, bot: true, stagiar: true }); boti.push(Bot.stagiar(2)); }
     eu = 0; Consult.eu = 0;
@@ -200,7 +209,7 @@
     if (reluare) { Sesiune.cineE(m.juc); Sesiune.deLaGazda(); }                 // aceeași tură, după o legătură căzută: starea rămâne, se pune la zi
     else { Sesiune.oaspete(ctx, { pid: 1, juc: m.juc || [] }); S = null; Input.golește(); }
     turaO = m.tura; pauza = m.pauza != null ? { de: m.pauza } : null; Sesiune.opreste(!!pauza); vreaIar = false; gazdaAscunsa = false;
-    Sfx.porneste(); if (Alegere.deschis) Alegere.inchide(); if (Camera.deschis) Camera.inchide(); if (Personaj.deschis) Personaj.inchide();
+    Sfx.porneste(); if (Alegere.deschis) Alegere.inchide(); if (Camera.deschis) Camera.inchide(); if (Personaj.deschis) Personaj.inchide(); Ajutor.inchide();
     ecran('joc'); if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     const v = inAsteptare.filter((x) => x.u === turaO); inAsteptare = []; v.forEach((x) => Sesiune.primeste(x, acum(), peEv));
   }
@@ -214,7 +223,7 @@
     if (leg) {
       anunt(numeColeg() + ' a intrat în cameră'); if (mod === 'start') Statie.colegIntors();
       if (S && mod !== 'start') {                             // tura e în mers (sau la final): intră direct în ea, pe locul ținut de bot
-        const c = Camera.coleg, P = S.juc[1]; if (P) { P.nume = c.nume; P.col = culori(S.juc[0].col, c.col)[1]; P.chip = c.look; }
+        const c = Camera.coleg, P = S.juc[1]; if (P) { P.nume = c.nume; P.col = culori(S.juc[0].col, c.col)[1]; P.chip = faraGemeni(S.juc[0].chip, c.look); }
         if (S.faza === 'joc') Sesiune.botPentru(1, false);
         trimiteStart(); if (Raport.deschis && inDoi) setTimeout(() => { if (Camera.legat && Raport.deschis) Camera.trimite({ t: 'rap', R: Raport.R }); }, 700);       // revenit în mijlocul raportului
       }
@@ -249,7 +258,7 @@
       else if (m.t === 'pauza') { pauza = m.on ? { de: m.de } : null; Sesiune.opreste(!!m.on); arataPauza(); }
       else if (m.t === 'lobby') { if (m.inapoi && mod !== 'start') acasa(); else arataStart(); }
       else if (m.t === 'ascuns') { gazdaAscunsa = !!m.on; banda(); }
-      else if (m.t === 'sta' && mod === 'start') { if (m.R) { if (Alegere.deschis) Alegere.inchide(); if (Camera.deschis) Camera.inchide(); if (Personaj.deschis) Personaj.inchide(); if (Progres.deschis) Progres.inchide(); } Statie.primeste(m.R || null); }
+      else if (m.t === 'sta' && mod === 'start') { if (m.R) { if (Alegere.deschis) Alegere.inchide(); if (Camera.deschis) Camera.inchide(); if (Personaj.deschis) Personaj.inchide(); if (Progres.deschis) Progres.inchide(); Ajutor.inchide(); } Statie.primeste(m.R || null); }
       else if (m.t === 'rap' && mod === 'final' && Fin) { if (m.R) Raport.primeste(m.R, optRaport()); else Raport.gata(); }
     }
   }
@@ -263,7 +272,7 @@
     arataPauza();
   }
   function arataPauza() {
-    const da = !!pauza && mod === 'joc'; $('#pauza').hidden = !da; document.body.classList.toggle('in-pauza', da);
+    const da = !!pauza && mod === 'joc'; $('#pauza').hidden = !da; if (!da) Ajutor.inchide(); document.body.classList.toggle('in-pauza', da);
     if (!da) return;
     $('#pa-cine').textContent = Camera.rol && Camera.legat ? (pauza.de === eu ? 'Ai pus pauză. Tura stă pe loc la amândoi.' : numeColeg() + ' a pus pauză.') : 'Tura stă pe loc.';
     $('#b-paraseste').textContent = Camera.rol === 'oaspete' ? 'Ieși din cameră' : Camera.rol === 'gazda' && Camera.legat ? 'Încheie tura pentru amândoi' : 'Ieși din tură';
@@ -289,6 +298,8 @@
 
   /* ---------- tastele din afara jocului ---------- */
   function peTasta(e) {
+    if (Ajutor.deschis) { Ajutor.tasta(e); return true; }
+    if (Lupa.deschis && !Consult.deschis) return Lupa.tasta(e);
     if (Camera.deschis) { Camera.tasta(e); return true; }
     if (Personaj.deschis) { Personaj.tasta(e); return true; }
     if (Raport.deschis) { Raport.tasta(e); return true; }
@@ -297,7 +308,8 @@
     const k = e.key.toLowerCase();
     if (mod === 'joc') {
       if (!pauza) return false;
-      if (!e.repeat && (k === 'e' || k === 'enter' || k === 'escape' || k === ' ' || k === 'p')) { e.preventDefault(); punePauza(false); }
+      if (!e.repeat && k === 'h') { e.preventDefault(); Ajutor.deschide(); }
+      else if (!e.repeat && (k === 'e' || k === 'enter' || k === 'escape' || k === ' ' || k === 'p')) { e.preventDefault(); punePauza(false); }
       return true;
     }
     if (Alegere.deschis) { Alegere.tasta(e); return true; }
@@ -308,6 +320,7 @@
     else if (k === 'p' && mod === 'start') { e.preventDefault(); Personaj.deschide(); }
     else if (k === 'a' && mod === 'start') { e.preventDefault(); Progres.deschide(); }
     else if (k === 's' && mod === 'start') { e.preventDefault(); deschideStatia(); }
+    else if (k === 'h' && mod === 'start') { e.preventDefault(); Ajutor.deschide(); }
     else if (k === 'r' && mod === 'final') { e.preventDefault(); incepe(); }
     else if (k === 'escape' && mod === 'final' && Camera.rol !== 'oaspete') { e.preventDefault(); acasa(); }
     else if (k === 'e' || k === 'enter' || (k === ' ' && mod === 'start')) { e.preventDefault(); if (mod === 'final' && !bRap.hidden && bRap.className === 'btn-mare') cereRaport(); else incepe(); }
@@ -375,7 +388,8 @@
     Sfx.cant('clic'); if (Fin.rap) { if (Fin.rap.rest) Raport.inca(); } else Raport.porneste(optRaport());
   }
   function raportGata(r) {        // punctele raportului intră în scorul turei; stelele se socotesc din nou
-    if (!Fin) return; const inainte = Fin.rap ? Fin.rap.pct : 0; Fin.scor += r.pct - inainte; Fin.rap = r;
+    if (!Fin) return; if (!r.cazuri) { randFinal(false); arataIar(); return; }        // „Ajunge” înainte de primul caz: raportul poate fi luat de la capăt
+    const inainte = Fin.rap ? Fin.rap.pct : 0; Fin.scor += r.pct - inainte; Fin.rap = r;
     if (!Fin.infinit && !Fin.zi) Fin.stele = Math.max(Fin.stele, (ctx.nivel.stele || []).filter((x) => Fin.scor >= x).length);
     Progres.dupaRaport(r.spusePe); Fin.noi = tineScor(); randFinal(false); arataIar(); if (r.spuse) Sfx.cant('final');
   }
@@ -415,10 +429,10 @@
       if (Consult.deschis) Consult.scena(g, Vz, T, o); else Ward.deseneaza(g, Vz, ctx, T, o);
       if (ating && mod === 'joc') {
         const P = Vz.juc[eu], pr = Sim.indemn(Vz, ctx, P), t = pr ? pr.text : ''; if (t !== etich) { etich = t; bAct.textContent = t || 'E'; bAct.classList.toggle('gol', !t); }
-        bAr.hidden = !P.carry; bZi.hidden = !Vz.juc.some((x) => x.id !== eu && !x.bot);
+        bAr.hidden = !P.carry; bZi.hidden = !Vz.juc.some((x) => x.id !== eu && !x.bot); bZi.classList.toggle('cerut', Vz.cer.some((c) => c.de !== eu && c.luat == null));
       }
     }
-    if (Personaj.deschis) Personaj.cadru(T); if (Raport.deschis) Raport.cadru(T); if (Statie.deschis) Statie.cadru(T);
+    if (Personaj.deschis) Personaj.cadru(T); if (Raport.deschis) Raport.cadru(T); if (Statie.deschis) Statie.cadru(T); if (Ajutor.deschis) Ajutor.cadru(T); if (Lupa.deschis) Lupa.cadru(T);
     sunetul(T);
     if (mod === 'start' && Camera.rol && Camera.ping !== pingVazut) { pingVazut = Camera.ping; const e = document.querySelector('.cam-ping'); if (e && pingVazut != null) e.textContent = Math.round(pingVazut) + ' ms'; }
     requestAnimationFrame(cadru);

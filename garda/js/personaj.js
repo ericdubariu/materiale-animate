@@ -20,7 +20,7 @@ const Personaj = (() => {
   const ch = (a, v, text, ales) => `<button class="pe-ch ${ales ? 'da' : ''}" data-a="${a}" data-v="${v}" aria-pressed="${ales}">${esc(text)}</button>`;
   function randeaza() {
     const L = P.look, pre = Object.keys(Look.PRESETARI).find((k) => Look.eCa(L, k));
-    let h = `<div class="pe-cutie" role="dialog" aria-label="Personajul tău"><canvas id="pe-prev" width="560" height="640"></canvas>`;
+    let h = `<div class="pe-cutie" role="dialog" aria-label="Personajul tău"><canvas id="pe-prev"></canvas>`;
     h += `<div class="pe-dr"><h1>Personajul tău</h1>`;
     h += `<div class="pe-g"><small>PORNEȘTE DE LA</small><div class="pe-rand">` + Object.keys(Look.PRESETARI).map((k, i) => `<button class="pe-pre ${pre === k ? 'da' : ''}" data-a="pre" data-v="${k}" aria-label="Presetarea ${i + 1}" aria-pressed="${pre === k}"><canvas class="pe-mini" data-k="${k}" width="176" height="176"></canvas></button>`).join('') + `</div></div>`;
     h += `<div class="pe-g"><small>UNIFORMA</small><div class="pe-rand">` + Look.CULORI.map((c, i) => sw('col', c, c, P.col === c, NUME_COL[i])).join('') + `</div></div>`;
@@ -49,10 +49,10 @@ const Personaj = (() => {
   // desenul de probă, la fiecare cadru cât e deschis ecranul
   function cadru(T) {
     if (!deschis || !pv) return;
-    const g = pv.getContext('2d'), w = pv.width, h = pv.height, nume = P.nume.trim() || 'TU';
-    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
-    g.save(); g.beginPath(); g.rect(0, 0, w, h); g.clip();
-    g.save(); g.translate(w / 2, h + 340); g.rotate(T * 0.05); for (let i = 0; i < 20; i += 2) { const a0 = i * Math.PI / 10, a1 = (i + 1) * Math.PI / 10; g.fillStyle = '#101010'; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a0) * 1400, Math.sin(a0) * 1400); g.lineTo(Math.cos(a1) * 1400, Math.sin(a1) * 1400); g.closePath(); g.fill(); } g.restore();
+    const rp = pv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2), W0 = Math.round(rp.width * dpr), H0 = Math.round(rp.height * dpr); if (W0 < 10 || H0 < 10) return; if (pv.width !== W0 || pv.height !== H0) { pv.width = W0; pv.height = H0; }
+    const g = pv.getContext('2d'), w = 560, h = 640, nume = P.nume.trim() || 'TU', k0 = Math.min(W0 / w, H0 / h);
+    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W0, H0); g.setTransform(k0, 0, 0, k0, (W0 - w * k0) / 2, H0 - h * k0);        // lipit de marginea de jos a ramei
+    g.save(); g.save(); g.translate(w / 2, h + 340); g.rotate(T * 0.05); for (let i = 0; i < 20; i += 2) { const a0 = i * Math.PI / 10, a1 = (i + 1) * Math.PI / 10; g.fillStyle = '#101010'; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a0) * 1400, Math.sin(a0) * 1400); g.lineTo(Math.cos(a1) * 1400, Math.sin(a1) * 1400); g.closePath(); g.fill(); } g.restore();
     const clip = (T % 4.2) < 0.13;
     bust(g, { look: Look.bust(P.look), kind: 'doc', col: P.col, x: 232, y: 250 + Math.sin(T * 1.4) * 4, s: 1.12, turn: 0.25, gaze: 0.4, mouth: 'smile', eyes: clip ? 'closed' : 'open', t: T });
     const lm = Look.mic(P.look);

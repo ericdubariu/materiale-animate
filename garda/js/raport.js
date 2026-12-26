@@ -10,7 +10,7 @@ const Raport = (() => {
   const rosu = (s) => esc(cap(s)).replace(/!!(.+?)!!/g, '<b class="ro">$1</b>'), curat = (s) => String(s).replace(/!!/g, '');
   const kbd = (k) => `<kbd>${k}</kbd>`, PCT = (c) => (c.rezolvare.tip === 'lama' ? 10 : 20), cate = (n, unu, multe) => (n === 1 ? '1 ' + unu : n + ((n % 100 >= 20 || (n % 100 === 0 && n > 0)) ? ' de ' : ' ') + multe);
 
-  function init(x) { el = x.el; M = x.materie; cazuri = x.cazuri; el.addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (!b || b.disabled) return; e.preventDefault(); apas(b.dataset.r, b.dataset.j); }); }
+  function init(x) { el = x.el; M = x.materie; cazuri = x.cazuri; el.addEventListener('click', (e) => { if (e.target.closest('[data-brut]')) return mareste(); const b = e.target.closest('[data-r]'); if (!b || b.disabled) return; e.preventDefault(); apas(b.dataset.r, b.dataset.j); }); }
 
   /* ---------- starea ---------- */
   // cazurile turei, o dată fiecare: întâi cele pierdute sau greșite, apoi cele care n-au mai fost spuse
@@ -19,6 +19,8 @@ const Raport = (() => {
     const nota = (x) => (x.ok ? 0 : 100) + Math.min(5, x.g) * 10 + ((album[x.c] || {}).s ? 0 : 3) + Math.random();
     return Object.values(v).map((x) => [nota(x), x]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
   }
+  // unele poze din deck-uri au margini albe: browserele care știu object-view-box nu le mai arată
+  const taiat = (p) => { const t = p.taie; return t ? ` style="object-view-box:inset(${[t[1], 1 - t[2], 1 - t[3], t[0]].map((x) => (x * 100).toFixed(1) + '%').join(' ')})"` : ''; };
   const areCazuri = (S) => !!S && S.fise.some((f) => cazuri[f.caz] && (cazuri[f.caz].raport || []).length);
   function porneste(x) {                    // x = { S, album, doi, eu, nume(pid), col(pid), trimite(stare), peFinal(rezultat) }
     o = x; const T_ = dinTura(x.S, x.album || {}), L = [], rest = [], max = x.doi ? 4 : 3; let lame = 0; const altele = T_.some((y) => cazuri[y.c].rezolvare.tip !== 'lama');
@@ -39,7 +41,7 @@ const Raport = (() => {
     else if (a === 'gata' && R.faza === 'bifeaza' && (!R.doi || pid !== x.v)) { x.f = 1; if (R.doi) R.faza = 'arata'; else urmator(); }
     else if (a === 'urmator' && R.faza === 'arata') urmator();
     else if (a === 'sari' && R.faza !== 'arata') { x.b = x.b.map(() => 0); urmator(); }
-    else if (a === 'ajunge') R.faza = 'gata';
+    else if (a === 'ajunge') { if (R.faza === 'bifeaza' && x.b.some(Boolean)) x.f = 1; R.faza = 'gata'; }
     else return;
     anunta(); if (R.faza === 'gata') { inchide(); o.peFinal(rezultat()); } else randeaza();
   }
@@ -70,11 +72,11 @@ const Raport = (() => {
   };
   function stanga(c, x) {
     let h = `<div class="ra-st">`; const lm = c.rezolvare.tip === 'lama', pr = Object.keys(c.probe || {}).find((n) => c.probe[n].rezultat && Raw.tipuri[c.probe[n].rezultat.tip]);
-    if (lm) h += `<div class="ra-poze">${c.lama.poze.map((p) => `<figure><img src="../../materiale-m2/${esc(p.src)}" alt=""><figcaption>${p.ob === 'mic' ? 'obiectivul mic' : 'obiectivul mare'}</figcaption></figure>`).join('')}</div>`;
+    if (lm) h += `<div class="ra-poze">${c.lama.poze.map((p) => `<figure data-mare="../../materiale-m2/${esc(p.src)}" data-nume="${p.ob === 'mic' ? 'Obiectivul mic' : 'Obiectivul mare'}"><img src="../../materiale-m2/${esc(p.src)}" alt=""${taiat(p)}><figcaption>${p.ob === 'mic' ? 'obiectivul mic' : 'obiectivul mare'}</figcaption></figure>`).join('')}</div>`;
     else {
       const spus = c.pacient.replica ? '„' + c.pacient.replica + '”' : '', sm = (c.semne || []).join(' · ');
       h += `<div class="ra-pac"><canvas id="ra-om" width="240" height="240"></canvas><div>${c.context ? `<p class="gri">${esc(c.context)}</p>` : ''}${spus ? `<p>${esc(spus)}</p>` : ''}${sm ? `<p>${esc(cap(sm))}</p>` : ''}</div></div>`;
-      if (pr) h += `<div class="ra-brut"><canvas id="ra-brut"></canvas><small>${esc(pr)}</small></div>`;
+      if (pr) h += `<div class="ra-brut"><canvas id="ra-brut" data-brut></canvas><small>${esc(pr)}</small></div>`;
     }
     return h + `<div class="ra-rasp ${x.ok ? '' : 'rau'}"><small>${x.ok ? (x.g ? (R.doi ? 'AȚI AJUNS LA' : 'AI AJUNS LA') : (R.doi ? 'AȚI HOTĂRÂT BINE' : 'AI HOTĂRÂT BINE')) : lm ? 'A RĂMAS NEIDENTIFICATĂ. ERA' : 'A PLECAT NETRATAT. ERA'}</small><b>${esc(cap(raspuns(c)))}</b></div></div>`;
   }
@@ -93,7 +95,7 @@ const Raport = (() => {
         const g = (c.raport_g || [])[j]; if (g && g !== gr) { gr = g; h += `<small class="ra-gr">${esc({ 'Ob. mic': 'OBIECTIVUL MIC', 'Ob. mare': 'OBIECTIVUL MARE', DD: 'CU CE LAMĂ SE COMPARĂ' }[g] || g.toUpperCase())}</small>`; }
         h += ar ? `<div class="ra-n ${x.b[j] ? 'da' : 'nu'}"><i></i><span>${rosu(t)}</span></div>` : `<button class="ra-n ${x.b[j] ? 'da' : ''} ${j === sel ? 'sel' : ''}" data-r="bifa" data-j="${j}" aria-pressed="${!!x.b[j]}"><i>${j < 9 && !lm ? j + 1 : ''}</i><span>${rosu(t)}</span></button>`;
       });
-      h += `</div>`;
+      h += `</div>${Abrev.linie(c.raport, (c.materii || [])[0])}`;
       if (ar && n < x.b.length) h += `<p class="ra-leg">Se învață la: ${legaturi(c).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.materie + ' ' + l.lp)} · ${esc(l.titlu)}</a>`).join(' ')}</p>`;
     }
     h += `</div></div><div class="ra-jos">`;
@@ -119,8 +121,9 @@ const Raport = (() => {
       Raw.tipuri[c.probe[n].rezultat.tip].deseneaza(br.getContext('2d'), w, h, t, c.probe[n].rezultat);
     }
   }
+  function mareste() { const c = cazuri[R.L[R.i].c], v = Object.keys(c.probe).filter((n) => c.probe[n].rezultat && Raw.tipuri[c.probe[n].rezultat.tip]); Lupa.deschide(v.map((n) => ({ nume: n, deseneaza: (g, w, h, t) => Raw.tipuri[c.probe[n].rezultat.tip].deseneaza(g, w, h, t, c.probe[n].rezultat) })), 0); }
   function arata() { deschis = true; cheie = ''; el.hidden = false; document.body.classList.add('in-raport'); randeaza(); }
-  function inchide() { deschis = false; el.hidden = true; el.innerHTML = ''; document.body.classList.remove('in-raport'); }
+  function inchide() { deschis = false; Lupa.inchide(); el.hidden = true; el.innerHTML = ''; document.body.classList.remove('in-raport'); }
   function tasta(e) {                       // W/S sau săgeți: muți · E: bifezi (sau mergi mai departe) · 1–9: bifezi direct · Enter: gata
     if (!deschis || !R) return false; const k = e.key.toLowerCase(), x = R.L[R.i], bifez = R.faza === 'bifeaza' && (!R.doi || x.v !== o.eu), ap = (a) => { const b = el.querySelector('[data-r="' + a + '"]'); if (b) b.click(); };
     if (e.repeat && k !== 'w' && k !== 's' && k !== 'arrowdown' && k !== 'arrowup') return true;
