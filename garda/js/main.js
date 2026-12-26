@@ -5,7 +5,7 @@
    În doi: GAZDA rulează simularea și trimite starea; OASPETELE își trimite rapoartele și desenează ce primește (js/session.js).
    Cine e în cameră și cum se ține legătura e în js/camera.js; aici se leagă mesajele de joc de sesiune și de ecrane. */
 (async function () {
-  const VER = 'p5a';
+  const VER = 'p5b';
   const STAGIAR = { piele: '#FFD2A8', par: '#C96A2B', hs: 'cret', fh: '', acc: 'ochelari', halat: '#BDF5D3' };
   const $ = (s) => document.querySelector(s);
   const canvas = $('#c'), g = canvas.getContext('2d'), scenaEl = $('#scena');
@@ -272,7 +272,7 @@
     arataPauza();
   }
   function arataPauza() {
-    const da = !!pauza && mod === 'joc'; $('#pauza').hidden = !da; if (!da) Ajutor.inchide(); document.body.classList.toggle('in-pauza', da);
+    const da = !!pauza && mod === 'joc'; $('#pauza').hidden = !da; if (da) Lupa.inchide(); else Ajutor.inchide(); document.body.classList.toggle('in-pauza', da);
     if (!da) return;
     $('#pa-cine').textContent = Camera.rol && Camera.legat ? (pauza.de === eu ? 'Ai pus pauză. Tura stă pe loc la amândoi.' : numeColeg() + ' a pus pauză.') : 'Tura stă pe loc.';
     $('#b-paraseste').textContent = Camera.rol === 'oaspete' ? 'Ieși din cameră' : Camera.rol === 'gazda' && Camera.legat ? 'Încheie tura pentru amândoi' : 'Ieși din tură';

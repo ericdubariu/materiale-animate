@@ -1,4 +1,4 @@
-@import url(fonts.css?v=p5a);
+@import url(fonts.css?v=p5b);
 :root{--u:1px;--ox:0px;--oy:0px;--gri:#9A9A9A;--gri2:#5E5E5E}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
@@ -368,3 +368,5 @@ body.in-raport #b-sunet,body.in-final.compact #b-sunet{display:none}
 @media (pointer:coarse){#b-sunet,#b-pauza,#b-ecran{min-width:44px;min-height:44px} #b-pauza,#b-ecran{right:calc(max(8px,env(safe-area-inset-right)) + 52px)} body.portret #b-ecran{right:auto;left:8px} body.compact:not(.portret) #b-ecran{right:max(8px,env(safe-area-inset-right));top:calc(var(--oy) + 112*var(--u) + 52px)}}
 @media (max-height:560px) and (orientation:landscape){.aj-c p,.aj-doi ol,.aj-doi p,.aj-t{font-size:.96em}}
 body.portret .aj-g{grid-template-columns:repeat(2,minmax(0,1fr))} body.portret .aj{font-size:16px}
+/* tabletă pe lat: „Zi-i” stă în banda neagră de jos, lângă butonul mare, ca să nu acopere laboratorul */
+@media (min-height:700px) and (orientation:landscape){#b-zi{right:calc(max(18px,env(safe-area-inset-right)) + 202px);bottom:max(18px,env(safe-area-inset-bottom))} #zi-lista{right:calc(max(18px,env(safe-area-inset-right)) + 202px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 60px)}}
